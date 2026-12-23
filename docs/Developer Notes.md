@@ -134,7 +134,7 @@ else:
 - **Retired 12/23, not deleted:** the Claude user version (b3c379f3…) and the User Preview (03a18b5d…). They're no longer updated, and neither was shared with anyone. They can be deleted later.
 - **Release:** Claude builds `site/` and the notes and sends a zip. You open `site/index.html` from it on your computer to check it; that's the preview.
 - **Publish:** you upload the zip's contents to GitHub, and the app updates in 1–2 minutes. Claude logs the release in `release/releases.json`.
-- **GitHub Releases (from 12/23):** after each Publish, make a Release on GitHub with tag `vX.Y`, the notes Claude gives you, and the version's zip attached (the .zip file itself). Releases so far: v2.4 (from the v2.4.3 zip) and v2.5.
+- **GitHub Releases (from 12/23):** after each Publish, make a Release on GitHub with tag `vX.Y`, the notes Claude gives you, and the version's zip attached (the .zip file itself). Releases so far: v2.4 (from the v2.4.3 zip), v2.5 and v2.6.
 - **Rolling back:** Releases › download that version's zip › unzip › upload its contents to the repository. The app goes back to that version, Database snapshot included, in 1–2 minutes. Analysts' own edits stay in their browsers. Afterward, tell Claude, so the next build starts from the right place.
 - **Reports:** by email to gschmidt@walser.com, subject "New Car Inventory Tool problem (tab)". Check Status and Review need app Phase 2.
 - **Database changes from analysts:** they download an Audit with their edits and email it. You upload it in the developer version's Database tab.
@@ -169,7 +169,7 @@ else:
   - Idle means: trims not seen, or only on a model year two or more years old; codes not seen in 90 days; dealers not seen in 180 days.
 
 ## What feeds what (replaces the File Map and Tab Map, removed 12/23)
-The tabs are hidden. Their code is still in `index.src.html` (renderMap, renderTabMap, ROUTES, tmLinks) and can be deleted later. The File Map's On/Off routes stay at their defaults, which is what every user build has always used.
+The old File Map and Tab Map code was deleted 12/23. The Routing Map replaces both; `tmLinks()` and `ROUTES` stay because it uses them. The File Map's On/Off routes stay at their defaults, which is what every user build has always used.
 
 **Files → tabs**
 | File | Dealer Comparison | Market Rarity | Lease Sheets | Age Report |
@@ -192,6 +192,10 @@ Tekion also feeds File Upload's undefined-codes check. Older lease sheets give L
 - **Comparison Rules** (Settings) → Dealer Comparison, Market Rarity: near model years, packages ignored.
 - **Market Rarity → Lease Sheets:** 1 of 1 marks. **Dealer Comparison → Market Rarity:** reuses the same run when the files match.
 
+## Cleanup 12/23
+- Removed the old File Map and Tab Map (about 18 KB of code and styles). Also lost: the File Map's "Add a file type" and add/remove route buttons, which weren't in use.
+- Fixed a nested developer-only marker. The Routing Map, Usage Map and Version History sections were being left in the app's page, empty and hidden. Now they're cut out of the app build like the other developer parts. This is in the app from the next upload (still v2.6).
+
 ## Restore points
 - **pre-phase2** (12/21/2026): the developer version before Phase 2 started.
   - Developer artifact version **1797891345-e91f**. Republish it by putting `/home/claude/restore/pre-phase2/dev-index.html` back as index.html. If that folder is gone, recover the page from version 1797891345-e91f.
@@ -202,7 +206,7 @@ Tekion also feeds File Upload's undefined-codes check. Older lease sheets give L
 - **v2.1 (12/22/2026):** the What's New button. User artifact version 1797956209-b47c (button restyled the same day, no version change); Database snapshot 817. The archived build is in release/builds/2.1. You can roll back to v2.0 (1797950471-d4fe).
 - **v2.2 (12/22/2026):** the How To Use guide, Full Reference window, Help buttons, new pop-up look and two text fixes. User artifact version 1797963755-895d (File Upload decluttered, then Database Upload and Audit choices for users the same day, no version change; the first v2.2 was 1797962193-2237); Database snapshot 817. The archived build is in release/builds/2.2. You can roll back to v2.1 (1797956209-b47c).
 - **v2.3 (12/22/2026):** + / × tabs, Audit choices and Upload for users, and What's New history. User artifact version 1797965022-ff2d; Database snapshot 817. The archived build is in release/builds/2.3. You can roll back to v2.2 (1797963755-895d).
-- **v2.6** (12/23/2026, released, not yet published): Report a Problem sends with Web3Forms, Check Status from GitHub Issues, Database Status, and the app reads `site/routing.json`. Genesis is still held back.
+- **v2.6** (12/23/2026, published to the GitHub app): Report a Problem sends with Web3Forms, Check Status from GitHub Issues, Database Status, and the app reads `site/routing.json`. Genesis is still held back.
 - **v2.5** (12/23/2026, published to the GitHub app): better Help search. Genesis is held back from the snapshot, and the user build only lists automakers that are in its snapshot. First release for the GitHub app.
 - **v2.4 touch-up** (12/23/2026): the app's Help explains email reports (no Check Status) and says settings are saved in this browser. The developer version dropped the File Map and Tab Map and got Open App ↗.
 - **v2.4** (12/22/2026): Report a Problem (Report Problem / Check Status) and the owner-only Review tab. db rules declared on the user version first. User version 1797971304-8ea4.

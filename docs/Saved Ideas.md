@@ -3,7 +3,7 @@
 What's next, what's decided, and what's already done. Last reorganized 12/22/2026.
 
 ## Where things stand
-- **Analysts use the GitHub app** (https://gschmidt9.github.io/NC-Inventory-Tool/site/), v2.5 since 12/23 (Help search). Switched to the app 12/23. The Claude user version and User Preview are retired (kept, not updated).
+- **Analysts use the GitHub app** (https://gschmidt9.github.io/NC-Inventory-Tool/site/), v2.6 since 12/23 (Report a Problem sends from the window, Check Status, Database Status). Switched to the app 12/23. The Claude user version and User Preview are retired (kept, not updated).
 - **Developer version:** your workshop, the same as v2.4 plus the Genesis baseline. The File Map and Tab Map were removed 12/23.
 - **How updates reach users (updated 12/23):**
   - **"Release"** builds the update and the What's New notes, and sends a zip. You open `site/index.html` from it to preview.
@@ -12,10 +12,10 @@ What's next, what's decided, and what's already done. Last reorganized 12/22/202
 
 ## Order from here (set 12/23)
 1. **New features (12/23):**
-   - **Built, going out in v2.6:** Report a Problem sends from the pop-up (Web3Forms), Check Status from GitHub Issues, Database Status on the Database tab.
+   - **Done (v2.6):** Report a Problem sends from the pop-up (Web3Forms), Check Status from GitHub Issues, Database Status on the Database tab.
    - **Built, developer version:** Routing Map (tree style, On/Off, download a routing file for the app) and Usage Map (tree style, from your uploads).
    - Walser Microsoft login was dropped for now: too many steps.
-2. **Cleanup:** delete the leftover File Map and Tab Map code, and the retired Claude artifacts once you're sure.
+2. **Cleanup – code done 12/23.** The File Map and Tab Map code is removed. The retired Claude artifacts are still waiting on your OK to delete.
 3. **Genesis:** fill in models, trims and codes (needs a Genesis Tekion or vAuto file and the competitor dealers), then release it.
 4. **App Phase 2:** Walser login, shared saving, review board (needs IT).
 - **Dropped 12/23:** the "Using" line ("not imperative").

@@ -17,9 +17,6 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-.fmwrap{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px}.fmwrap svg{width:100%;height:auto;display:block}
-.fmwrap .nd{cursor:pointer}.fmwrap text{font-family:inherit}
-#fmlist table td,#fmlist table th{vertical-align:top}#fmlist .on{color:#2fbf71;font-weight:700}#fmlist .off{color:var(--mute)}
 .relver{margin-left:auto;color:#60a5fa;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}.ooosrc{font-size:12px;margin-top:6px;display:block}.relver:empty{display:none}
 .edbadge:empty{display:none}
 .uvlink{color:#93c5fd;border-color:#3b82f6;background:color-mix(in srgb,#3b82f6 12%,transparent);text-decoration:none;cursor:pointer}.uvlink:hover{background:color-mix(in srgb,#3b82f6 24%,transparent)}
@@ -34,8 +31,7 @@ body.ued #view-database :is(#dladd,#stadd,#tradda,[data-caopen],[data-dlrm],[dat
 .edbadge.dev{color:#f9a8d4;border-color:#f472b6;background:color-mix(in srgb,#f472b6 12%,transparent)}.edbadge.user{color:#f9a8d4;border-color:#f472b6;background:color-mix(in srgb,#f472b6 12%,transparent)}
 .ufbox{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin-top:12px}.ufbox:has(#uhead:empty){display:none}.ufbox #ufiles{margin-top:10px}
 #ufiles li.dold{outline:2px solid var(--warn);outline-offset:-2px;border-radius:8px}
-.fmwrap .rt{cursor:pointer}.ptbl tr.ptgrp td{background:var(--card);padding-top:10px;padding-bottom:8px;border-top:1px solid var(--line)}
-.rtt .rtc{text-align:center}.rtb{min-width:96px;min-height:34px;font-size:13px;font-weight:700;border-radius:8px}.rtb.on{border-color:#2fbf71;color:#2fbf71;background:color-mix(in srgb,#2fbf71 12%,transparent)}.rtb.off{border-color:#ef4444;color:#fca5a5;background:color-mix(in srgb,#ef4444 12%,transparent)}.rtb.lock{border-color:#f97316;color:#fdba74;background:color-mix(in srgb,#f97316 16%,transparent);cursor:default}.rtw{position:relative;display:inline-block}.rtx{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:4px;opacity:0;pointer-events:none;transition:opacity .12s}.rtc:hover .rtx,.rtx:focus-visible{opacity:.75;pointer-events:auto}.rtx:hover{opacity:1}.fmrq{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.fmrq input{flex:1;min-width:200px}
+.ptbl tr.ptgrp td{background:var(--card);padding-top:10px;padding-bottom:8px;border-top:1px solid var(--line)}
 button.gdref{color:#fde047;border-color:#eab308;background:color-mix(in srgb,#eab308 14%,transparent)}button.qsbtn{color:#86efac;border-color:#22c55e;background:color-mix(in srgb,#22c55e 14%,transparent)}button.qsbtn:hover{background:color-mix(in srgb,#22c55e 26%,transparent);color:#dcfce7}#fqquick[aria-pressed=true]{background:#22c55e;border-color:#22c55e;color:#06210f}button.gdref:hover{background:color-mix(in srgb,#eab308 26%,transparent);color:#fef9c3}#mbox.faqbox{width:min(1250px,96vw);max-width:none;box-sizing:border-box;padding:24px 22px 18px;overflow:hidden}#mbox.faqbox #mtitle.ptitle{font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:28px;letter-spacing:-.01em;color:#f8fafc;margin:0}.fqhead{margin-bottom:12px}
 .fqtabs[hidden]{display:none}.fqtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px;padding:6px;background:#0b0e13;border:1px solid var(--line);border-radius:12px}.fqtab{background:#161b22;border:1px solid #2a3140;border-radius:8px;color:#dbe3f1;font-weight:600;font-size:14.5px;padding:8px 13px;min-height:0;box-shadow:inset 0 3px 0 color-mix(in srgb,var(--acc) 35%,transparent)}.fqtab:hover:not([aria-pressed=true]){background:#1d2430;box-shadow:inset 0 3px 0 color-mix(in srgb,var(--acc) 70%,transparent)}.fqtab[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 18%,#161b22);border-color:var(--acc);color:#fff;box-shadow:inset 0 3px 0 var(--acc)}
 .faq{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:16px;height:min(64vh,680px);margin-bottom:4px}.faql{display:flex;flex-direction:column;gap:10px;min-height:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px}.faql input{width:100%;box-sizing:border-box;min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}.faql input:focus{outline:none;border-color:#60a5fa}#fql{overflow:auto;min-height:0;padding-right:4px}.fqg{margin-bottom:8px}.fqgh{margin:10px 0 4px;padding:0 10px 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}.fqq{display:block;width:100%;text-align:left;min-height:0;padding:7px 10px;margin-top:2px;border:0;border-radius:8px;background:transparent;font-weight:500;line-height:1.35;color:#d7deea;box-shadow:none}.fqq:hover{background:#ffffff0d}.fqq.on{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}.faqa{overflow:auto;min-height:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 20px;box-shadow:inset 0 3px 0 var(--acc,transparent)}.fqh{margin:0 0 6px;font-family:'Source Serif 4',Georgia,serif;font-weight:500;font-size:22px;color:#f8fafc}.fqt{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc,#94a3b8)}.faqa .gdbody{margin-top:4px}.fqq.fqall{font-weight:700;border:1px solid var(--line);margin-bottom:6px}
@@ -781,20 +777,7 @@ button.small{min-height:34px;font-size:13px;padding:0 12px;white-space:nowrap;fl
     <div class="sgsec"><h3 class="sgroup" id="dbsthd">Database Status</h3><div class="box" id="dbsttile"></div><h3 class="sgroup">Models &amp; Trims</h3><div class="box" id="trimtile"></div><h3 class="sgroup">Option Codes</h3><div class="box" id="domtile"></div><div class="box" id="imptile"></div></div>
   </div>
 </section>
-<!--DEV--><section class="band" id="view-file-map" hidden>
-  <h2 class="ptitle" style="margin-bottom:10px">File Map</h2>
-  <p class="saved" style="margin:0 0 14px">Which kind of file feeds which tab. Only routes that are On are drawn: colored once that kind of file is loaded, gray dotted until then. Turn routes on or off in the table below (or click a line to turn it off); the tabs update right away. Click a file type to follow only its routes.</p>
-  <div id="fmfilter" class="seg" style="margin-bottom:12px"></div>
-  <div id="fmsvg" class="fmwrap"></div>
-  <div id="fmlist" style="margin-top:16px"></div>
-</section>
-<!--DEV--><section class="band" id="view-tab-map" hidden>
-  <h2 class="ptitle" style="margin-bottom:10px">Tab Map</h2>
-  <p class="saved" style="margin:0 0 14px">What each tab draws on besides its files: the Database, shared Settings, and other tabs. These links are built into how the tool works, so they can't be switched off. A line is colored while it's carrying something right now and gray dotted when it isn't. Hover a line for what it carries; click a line or a row in the list to see exactly what's in it.</p>
-  <div id="tmsvg" class="fmwrap"></div>
-  <div id="tmlist" style="margin-top:16px"></div>
-</section><!--/DEV-->
-<section class="band" id="view-routing-map" hidden>
+<!--DEV--><section class="band" id="view-routing-map" hidden>
   <div class="hrow"><div><h2 class="ptitle">Routing Map</h2><p class="saved" style="margin:4px 0 0">Which file feeds which tab, and what each tab takes from it. Click a tab box under a file to turn that route On or Off (gray is Off). The developer version changes right away. For the app, click <b>Download routing file</b> and upload it to the <code>site</code> folder on GitHub; the app picks it up in 1–2 minutes.</p></div>
   <div class="row" style="gap:8px"><button class="small" id="rmreset">Reset to standard</button><button class="primary" id="rmdl">Download routing file</button></div></div>
   <p class="saved" id="rmstate" style="margin:10px 0 0"></p><p class="saved" id="rmmsg"></p>
@@ -976,7 +959,7 @@ button.go{background:#008A00;color:#fff;border-color:transparent;font-size:18px;
 <script>
 {
 /*EDITION*/const EDITION = 'dev', RELEASE = null;/*/EDITION*/
-const STUBS = {}, DEVONLY = new Set(['#view-file-map', '#fmfilter', '#fmsvg', '#fmlist', '#view-versions', '#vhout']);
+const STUBS = {}, DEVONLY = new Set(['#view-versions', '#vhout', '#view-routing-map', '#view-usage-map']);
 const $ = s => document.querySelector(s) || (EDITION === 'user' && DEVONLY.has(s) ? (STUBS[s] = STUBS[s] || document.createElement('div')) : null);   // user build: developer-only sections are left out of the page
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const L = window.LeaseCore;
@@ -1017,12 +1000,12 @@ const TOOLS = [
   { id: 'review', name: 'Review', owner: true },
   { id: 'routing-map', name: 'Routing Map' },
   { id: 'usage-map', name: 'Usage Map' },
-  { id: 'versions', name: 'Version History' }].filter(x => EDITION === 'user' ? !['file-map', 'tab-map', 'routing-map', 'usage-map', 'versions'].includes(x.id) : !x.user);   // developer: no How To Use; user: no File Map or Version History
+  { id: 'versions', name: 'Version History' }].filter(x => EDITION === 'user' ? !['routing-map', 'usage-map', 'versions'].includes(x.id) : !x.user);   // developer: no How To Use; user: no File Map or Version History
 function renderTabs() { const shown = TOOLS.filter(x => (x.id !== 'review' || (EDITION === 'user' && IS_OWNER)) && (EDITION !== 'user' || !WORK_TABS.includes(x.id) || OPEN_TABS.has(x.id)));
-  const TACC = { 'routing-map': '#c084fc', 'usage-map': '#facc15', 'how-to-use': '#94a3b8', 'file-upload': '#3b82f6', 'dealer-comparison': '#14b8a6', 'one-of-one-finder': '#a855f7', 'lease-sheets': '#f97316', 'age-report': '#eab308', settings: '#22c55e', database: '#f472b6', review: '#f87171', 'file-map': '#a78bfa', 'tab-map': '#c084fc', versions: '#818cf8' };
-  const UX = EDITION === 'user', tab = x => `<a href="#${x.id}" style="--acc:${TACC[x.id] || '#3b82f6'}" ${x.id === CUR ? 'aria-current="page"' : ''}${UX && WORK_TABS.includes(x.id) ? ' class="tclosable"' : ''}>${esc(x.name)}${x.id === 'review' && RP_OPEN ? `<small class="rvcount">${RP_OPEN}</small>` : ''}${x.soon ? `<small>(${esc(x.soon)})</small>` : ''}${UX && WORK_TABS.includes(x.id) ? `<span class="tx" data-tclose="${x.id}" role="button" title="Close ${esc(x.name)}" aria-label="Close ${esc(x.name)}">\u00d7</span>` : ''}</a>`, SETUP = EDITION === 'user' ? [] : ['file-map', 'tab-map', 'versions'];   // the color bar is for the developer tabs only
+  const TACC = { 'routing-map': '#c084fc', 'usage-map': '#facc15', 'how-to-use': '#94a3b8', 'file-upload': '#3b82f6', 'dealer-comparison': '#14b8a6', 'one-of-one-finder': '#a855f7', 'lease-sheets': '#f97316', 'age-report': '#eab308', settings: '#22c55e', database: '#f472b6', review: '#f87171', versions: '#818cf8' };
+  const UX = EDITION === 'user', tab = x => `<a href="#${x.id}" style="--acc:${TACC[x.id] || '#3b82f6'}" ${x.id === CUR ? 'aria-current="page"' : ''}${UX && WORK_TABS.includes(x.id) ? ' class="tclosable"' : ''}>${esc(x.name)}${x.id === 'review' && RP_OPEN ? `<small class="rvcount">${RP_OPEN}</small>` : ''}${x.soon ? `<small>(${esc(x.soon)})</small>` : ''}${UX && WORK_TABS.includes(x.id) ? `<span class="tx" data-tclose="${x.id}" role="button" title="Close ${esc(x.name)}" aria-label="Close ${esc(x.name)}">\u00d7</span>` : ''}</a>`, SETUP = EDITION === 'user' ? [] : ['routing-map', 'usage-map', 'versions'];   // the color bar is for the developer tabs only
   const plus = UX && OPEN_TABS.size < WORK_TABS.length ? `<button class="tplus" id="tplus"${ALLF.length ? '' : ' disabled'} title="${ALLF.length ? 'Open a tab' : 'Upload a file to open tabs'}" aria-label="Open a tab">+</button>` : '', main = shown.filter(x => !SETUP.includes(x.id)), cut = main.findIndex(x => x.id === 'settings');
-  $('#tabs').innerHTML = main.map(tab).join('') + plus + (shown.some(x => SETUP.includes(x.id)) ? `<span class="tgrp" title="${EDITION === 'user' ? 'Database (read-only)' : 'Developer: File Map, Tab Map and Version History'}">${shown.filter(x => SETUP.includes(x.id)).map(tab).join('')}</span>` : '');   /* Settings and Database share a bar */
+  $('#tabs').innerHTML = main.map(tab).join('') + plus + (shown.some(x => SETUP.includes(x.id)) ? `<span class="tgrp" title="${EDITION === 'user' ? 'Database (read-only)' : 'Developer: Routing Map, Usage Map and Version History'}">${shown.filter(x => SETUP.includes(x.id)).map(tab).join('')}</span>` : '');   /* Settings and Database share a bar */
 }
 function route() {
   let id = location.hash.slice(1) || 'file-upload'; if (id === 'how-to-use' && EDITION !== 'user') id = 'file-upload'; if (id === 'dealer-pulls' || id === 'dealer-data-upload') { id = 'file-upload'; history.replaceState(null, '', '#file-upload'); }
@@ -1041,8 +1024,6 @@ function route() {
   $('#view-settings').hidden = t.id !== 'settings'; if (t.id === 'settings') { ldDraft = null; mrDraft = null; mrOpen = false; svOpen = false; dlOpen = false; stOpen = false; ldOpen = false; skOpen = false; renderSettings(); }
   if ($('#view-review')) { $('#view-review').hidden = t.id !== 'review'; if (t.id === 'review') renderReview(); }
   $('#view-database').hidden = t.id !== 'database'; if (t.id === 'database') { svOpen = false; dlOpen = false; stOpen = false; skOpen = false; vgOpen = false; renderSettings(); }
-  $('#view-file-map').hidden = t.id !== 'file-map'; if (t.id === 'file-map') renderMap();
-  if ($('#view-tab-map')) { $('#view-tab-map').hidden = t.id !== 'tab-map'; if (t.id === 'tab-map') renderTabMap(); }
   if ($('#view-routing-map')) { $('#view-routing-map').hidden = t.id !== 'routing-map'; if (t.id === 'routing-map') renderRoutingMap(); }
   if ($('#view-usage-map')) { $('#view-usage-map').hidden = t.id !== 'usage-map'; if (t.id === 'usage-map') renderUsageMap(); }
   $('#view-versions').hidden = t.id !== 'versions'; if (t.id === 'versions') renderVersions();
@@ -1071,7 +1052,7 @@ function tabPicker() {
     <div class="tpk">${L.map(([id, n, d]) => { const miss = tabNeed(id), ok = !miss.length; return `<label class="tpr${ok ? '' : ' dis'}"><input type="checkbox" data-tpk="${id}"${ok && OPEN_TABS.has(id) ? ' checked' : ''}${ok ? '' : ' disabled'}><span><b>${esc(n)}</b> <span class="saved">${esc(d)}</span><br><small class="${ok ? 'tpok' : 'tpno'}">${ok ? '\u2713 Files loaded' : `Needs ${esc(TAB_NEEDS[id])}. Missing: ${esc(miss.join(', '))}.`}</small></span></label>`; }).join('')}</div>
     <div class="acts"><button id="mno">Back</button><button class="primary" id="myes">Done</button></div>`;
   modalGuard = null; $('#modal').hidden = false; $('#mno').onclick = closeModal;
-  $('#myes').onclick = () => { OPEN_TABS.clear(); document.querySelectorAll('[data-tpk]').forEach(c => { if (c.checked) OPEN_TABS.add(c.dataset.tpk); }); closeModal(); route(); if (CUR === 'file-map') renderMap(); };
+  $('#myes').onclick = () => { OPEN_TABS.clear(); document.querySelectorAll('[data-tpk]').forEach(c => { if (c.checked) OPEN_TABS.add(c.dataset.tpk); }); closeModal(); route(); };
   $('#myes').focus(); }
 let tabsHadPulls = null;
 function syncTabs() { const has = PULLS.length > 0; if (has !== tabsHadPulls) { tabsHadPulls = has; route(); } }
@@ -1658,7 +1639,7 @@ function distribute() {   // hand each tab the files its routes allow
   if (EDITION === 'user' && OPEN_TABS.size) { const gone = [...OPEN_TABS].filter(id => tabNeed(id).length);   /* a tab never stays open without its files */
     if (gone.length) { gone.forEach(id => OPEN_TABS.delete(id)); route();
       if ($('#ptabnote')) $('#ptabnote').textContent = ALLF.length ? gone.map(id => `${(TOOLS.find(x => x.id === id) || {}).name} closed: it needs ${TAB_NEEDS[id]}.`).join(' ') : ''; } }
-  tabBtn(); renderUploads(); run(); runPulls(); renderAge(); if (CUR === 'file-map') renderMap(); if (CUR === 'tab-map') renderTabMap(); if (CUR === 'routing-map') renderRoutingMap(); if (CUR === 'usage-map') renderUsageMap();
+  tabBtn(); renderUploads(); run(); runPulls(); renderAge(); if (CUR === 'routing-map') renderRoutingMap(); if (CUR === 'usage-map') renderUsageMap();
 }
 const TKDB = () => ALLF.filter(e => e.type === 'tek' && e.pull && routeOn('tek', 'db')).map(e => e.pull);   // Tekion reports checked for undefined codes
 async function rereadTekion() { for (const e of ALLF) if (e.type === 'tek' && e.file) { const r = await toPull(e.file); if (r.table) { if (e.pull) { e.pull.parsed = r.table; e.pull.tekion = r.tekion; e.pull.info = null; } if (e.age) { e.age.table = r.table; e.age.tekion = r.tekion; } } } }
@@ -1711,58 +1692,11 @@ const ROUTES = [
   ['oth', 'mr', "Each dealer's inventory: the market Walser's 1 of 1s are found against"],
   ['oth', 'lease', 'Walser website pulls only: packages and drive, matched by stock #'],
   ['one', 'lease', 'Older lease sheets only: 1 of 1 marks, colors and packages (when 1 of 1s included is on)']];
-let fmPick = null;
 // switch a route on or off; turning on one that isn't a standard route adds it
 function setRoute(key, on) { const [t, k] = key.split('|'), X = Object.assign({}, S.routeX || {}), R = Object.assign({}, S.routes || {});
   if (on && !routeHas(t, k)) { if ((RT0[t] || {})[k] != null) delete X[key]; else X[key] = 'added'; }
   R[key] = !!on; S.routeX = X; S.routes = R; }
-function renderMap() {
-  const nOf = k => ALLF.filter(e => e.type === k).length, tabName = k => (FM_TABS.find(x => x.k === k) || {}).name || k;
-  $('#fmfilter').innerHTML = [['', 'All files']].concat(FM_FILES.map(f => [f.k, f.name])).map(([k, n]) => { const sel = (fmPick || '') === k, c = k ? TYPE_COL[k] : '#60a5fa';   // the picked file type lights up in its own color
-    return `<button aria-pressed="${sel}" data-fmp="${k}"${sel ? ` style="background:color-mix(in srgb,${c} 28%,#0f172a);color:#fff;box-shadow:inset 0 -3px 0 ${c}"` : ''}>${esc(n)}</button>`; }).join('');
-  const W = 1050, H = 470, rowY = (i, n) => 64 + (H - 94) * (n === 1 ? .5 : i / (n - 1)), X = [30, 400, 770], NW = 200, NH = 46;
-  const pos = {}; pos.up = [X[0], H / 2]; FM_FILES.forEach((f, i) => pos['f' + f.k] = [X[1], rowY(i, FM_FILES.length)]); FM_TABS.forEach((t, i) => pos['t' + t.k] = [X[2], rowY(i, FM_TABS.length)]);
-  const added = Object.entries(S.routeX || {}).filter(([, v]) => v === 'added').map(([key]) => key.split('|')).filter(([t, k]) => FM_FILES.some(f => f.k === t) && RT_TO[k]).map(([t, k]) => [t, k, 'Added route']);
-  const show = ROUTES.filter(r => routeHas(r[0], r[1])).concat(added).filter(r => routeOn(r[0], r[1]) && (!fmPick || r[0] === fmPick)), req = [];   // Off routes aren't drawn
-  const curve = (a, b, col, on, w, key, dash) => { const [x1, y1] = [a[0] + NW, a[1]], [x2, y2] = [b[0], b[1]], mx = (x1 + x2) / 2, d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
-    return `<path d="${d}" fill="none" stroke="${on ? col : '#64748b'}" stroke-width="${on ? w : 1.4}" ${dash ? `stroke-dasharray="${dash}"` : on ? '' : 'stroke-dasharray="2 6" stroke-linecap="round"'} opacity="${on ? .9 : .5}"/>${key ? `<path class="rt" data-rt="${key}" d="${d}" fill="none" stroke="transparent" stroke-width="14"><title>${esc(key)}</title></path>` : ''}`; };
-  let paths = ''; const seenF = new Set(), liveT = new Set();
-  show.forEach(([t, k]) => { const on = routeOn(t, k), col = TYPE_COL[t];
-    const lit = nOf(t) > 0 || fmPick === t;   // nothing loaded: gray dotted, until the file type is picked in the bar or its files are uploaded
-    if (!seenF.has(t)) { seenF.add(t); paths += curve(pos.up, pos['f' + t], col, lit, 2.6); }   // File Upload branches out to each kind of file
-    RT_TO[k].forEach(tab => { paths += curve(pos['f' + t], pos['t' + tab], col, on && lit, 2, t + '|' + k); if (on && nOf(t)) liveT.add('t' + tab); }); });   // each file's routes into the tabs (click to turn on or off)
-  req.forEach(r => { if (pos['f' + r.t]) (RT_TO[r.tab] || [r.tab]).forEach(tab => { if (pos['t' + tab]) paths += curve(pos['f' + r.t], pos['t' + tab], '#eab308', true, 1.6, '', '2 5'); }); });
-  const used = new Set(show.flatMap(([t, k]) => ['f' + t].concat(RT_TO[k].map(x => 't' + x)))); req.forEach(r => (RT_TO[r.tab] || [r.tab]).forEach(x => used.add('t' + x)));
-  const inUse = id => id === 'up' ? ALLF.length > 0 : id[0] === 'f' ? nOf(id.slice(1)) > 0 || fmPick === id.slice(1) : liveT.has(id) || (fmPick && used.has(id));
-  const node = (id, label, sub, col, attr) => { const [x, y] = pos[id], dim = fmPick && id !== 'up' && !used.has(id), on = inUse(id);
-    return `<g class="nd" ${attr || ''} opacity="${dim ? .3 : 1}"><rect x="${x}" y="${y - NH / 2}" width="${NW}" height="${NH}" rx="10" fill="${on ? `color-mix(in srgb,${col} 16%,#0f172a)` : '#0f172a'}" stroke="${on ? col : '#475569'}" stroke-width="${on ? 2.5 : 1.5}"${on ? ` style="filter:drop-shadow(0 0 6px ${col}66)"` : ''}/>
-      <text x="${x + 12}" y="${y - (sub ? 3 : -5)}" fill="#f8fafc" font-size="14" font-weight="700">${esc(label)}</text>${sub ? `<text x="${x + 12}" y="${y + 14}" fill="${/^[1-9]/.test(sub) ? '#2fbf71' : '#94a3b8'}" font-size="11.5">${esc(sub)}</text>` : ''}</g>`; };
-  const TC = { 'dealer-comparison': '#14b8a6', 'one-of-one-finder': '#a855f7', 'lease-sheets': '#f97316', 'age-report': '#eab308', database: '#f472b6' };
-  { // Market Rarity → Lease Sheets: lit while 1 of 1s are being carried over (1 of 1s included? is on and Market Rarity has results)
-    const a = pos['tone-of-one-finder'], b = pos['tlease-sheets'], live = S.oneofone !== false && PULLS.length > 0 && !!COMP_MR, sx = a[0] + NW, bx = sx + 34;
-    paths += `<path d="M${sx},${a[1]} C${bx},${a[1]} ${bx},${b[1]} ${sx},${b[1]}" fill="none" stroke="${live ? '#a855f7' : '#64748b'}" stroke-width="${live ? 2.4 : 1.4}" ${live ? '' : 'stroke-dasharray="2 6" stroke-linecap="round"'} opacity="${live ? .95 : .5}"><title>Market Rarity → Lease Sheets: 1 of 1s ${live ? 'are being carried over' : 'carry over when ‘1 of 1s included?’ is on and Market Rarity has results'}</title></path>
-      <text x="${bx + 4}" y="${(a[1] + b[1]) / 2 + 4}" fill="${live ? '#c4b5fd' : '#64748b'}" font-size="11" font-weight="700">1 of 1s</text>`; }
-  const heads = [['Upload', X[0]], ['Files', X[1]], ['Used by', X[2]]].map(([t, x]) => `<text x="${x}" y="16" fill="#94a3b8" font-size="12" font-weight="700" letter-spacing=".08em">${t.toUpperCase()}</text>`).join('');
-  $('#fmsvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="File Map">${heads}${paths}
-    ${FM_FILES.map(f => node('f' + f.k, f.name, nOf(f.k) ? nOf(f.k) + ' loaded' : 'none loaded', TYPE_COL[f.k], `data-fmp="${f.k}"`)).join('')}
-    ${node('up', 'File Upload', ALLF.length + ' file' + (ALLF.length === 1 ? '' : 's'), '#60a5fa')}
-    ${FM_TABS.map(t => node('t' + t.k, t.name, '', TC[t.k])).join('')}</svg>`;
-  // the routing table: one row per kind of file, one column per tab. Each cell is On (green) or Off (red); locked routes are an orange On
-  const COLS = [['cmp', 'Dealer Comparison'], ['mr', 'Market Rarity'], ['lease', 'Lease Sheets'], ['age', 'Age Report'], ['db', 'Database (code check)']];
-  const what = (t, k) => (ROUTES.find(r => r[0] === t && r[1] === k) || [])[2] || 'Added route';
-  const cell = (t, k) => { const key = t + '|' + k, lock = RT_LOCK[key];
-    if (lock) return `<td class="rtc"><button class="rtb lock" data-rt="${key}" title="Locked: ${esc(lock)}">On</button></td>`;
-    const on = routeOn(t, k); return `<td class="rtc"><button class="rtb ${on ? 'on' : 'off'}" data-rt="${key}" title="${esc(what(t, k))}${on ? '' : ' · click to turn on'}">${on ? 'On' : 'Off'}</button></td>`; };
-  const fileRows = FM_FILES.concat((S.fileReq || []).map((f, i) => ({ k: 'ft' + i, name: f.name, note: f.note, custom: i })));
-  const rows = fileRows.filter(f => !fmPick || f.k === fmPick).map(f => `<tr><td><b style="color:${TYPE_COL[f.k] || '#eab308'}">${esc(f.name)}</b><br><span class="saved">${f.custom != null ? 'Added file type' + (f.note ? ' · ' + esc(f.note) : '') : nOf(f.k) ? nOf(f.k) + ' loaded' : 'none loaded'}</span></td>${COLS.map(([k]) => cell(f.k, k)).join('')}
-      <td style="white-space:nowrap"><button class="small" data-rtall="${f.k}|on">All on</button> <button class="small" data-rtall="${f.k}|off">All off</button>${f.custom != null ? ` <button class="x" data-ftrm="${f.custom}" aria-label="Remove this file type" title="Remove this file type">×</button>` : ''}</td></tr>`).join('');
-  $('#fmlist').innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:8px;align-items:center"><b>Routes</b><button class="small" id="fmreset"${Object.keys(S.routes || {}).length || Object.keys(S.routeX || {}).length ? '' : ' disabled'}>Reset to standard</button></div>
-    <div class="dt"><table class="rtt"><thead><tr><th>File</th>${COLS.map(([, n]) => `<th class="rtc">${esc(n)}</th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="saved" style="margin:8px 0 0">Click a cell to switch it: <b style="color:#2fbf71">On</b> sends that file type to the tab, <b style="color:#fca5a5">Off</b> doesn't. An <b style="color:#fdba74">orange On</b> is locked: that tab can't work without it. Hover a cell to see what it carries. Market Rarity results also reach Lease Sheets through ‘1 of 1s included?’.</p>
-    <div class="fmrq"><b>Add a file type</b><input type="text" id="ftname" placeholder="File type, e.g. DealerSocket report" style="max-width:280px"><input type="text" id="ftnote" placeholder="What's in it (optional)"><button class="small" id="ftadd">Add file type</button></div>`;
-}
-// ---------- Tab Map (developer only): what each work tab draws on besides files ----------
-// Each link: from, to (tab ids), where to change it, one sentence, whether it's live, and the table shown on click.
+/* What each work tab draws on besides files (Database, Settings, other tabs): used by the Routing Map's view-only branches */
 function tmReady(id) { return !tabNeed(id).length; }
 function tmLinks() {
   const any = o => Object.keys(o || {}).length > 0, hasTek = ALLF.some(e => e.type === 'tek');
@@ -1812,50 +1746,6 @@ function tmLinks() {
       table: () => [['Item', 'Now'], [['Dealer Comparison files', String(cmpInputs('cmp').pulls.length)], ['Market Rarity files', String(cmpInputs('mr').pulls.length)], ['Run shared', COMP && COMP_MR === COMP ? 'Yes' : 'No']]] }
   ].map(l => Object.assign(l, { on: l.to.map(t => l.live && tmReady(t)) }));
 }
-const TM_TABS = [['dealer-comparison', 'Dealer Comparison', '#14b8a6'], ['one-of-one-finder', 'Market Rarity', '#a855f7'], ['lease-sheets', 'Lease Sheets', '#f97316'], ['age-report', 'Age Report', '#eab308']];
-const TM_SRC = { db: '#f472b6', set: '#22c55e', tab: '#a855f7' };
-function renderTabMap() {
-  const L = tmLinks(), src = L.filter(l => l.src !== 'tab'), W = 1110, H = 520, NW = 230, NH = 40, X = [30, 700];
-  const yS = i => 50 + (H - 80) * i / (src.length - 1), yT = i => 80 + (H - 160) * i / (TM_TABS.length - 1), tY = id => yT(TM_TABS.findIndex(t => t[0] === id));
-  let paths = '';
-  src.forEach((l, i) => l.to.forEach((t, j) => { const on = l.on[j], col = TM_SRC[l.src], x1 = X[0] + NW, y1 = yS(i), x2 = X[1], y2 = tY(t), mx = (x1 + x2) / 2, d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
-    paths += `<path d="${d}" fill="none" stroke="${on ? col : '#64748b'}" stroke-width="${on ? 2.2 : 1.3}" ${on ? '' : 'stroke-dasharray="2 6" stroke-linecap="round"'} opacity="${on ? .85 : .5}"/><path class="rt" data-tml="${l.k}" d="${d}" fill="none" stroke="transparent" stroke-width="12"><title>${esc(l.from)} \u2192 ${esc(TM_TABS.find(x => x[0] === t)[1])}: ${esc(l.what)}</title></path>`; }));
-  L.filter(l => l.src === 'tab').forEach((l, n) => { const a = tY(l.k === 'ooo' ? 'one-of-one-finder' : 'dealer-comparison'), b = tY(l.to[0]), sx = X[1] + NW, bx = sx + 40 + n * 50, on = l.on[0], col = l.k === 'ooo' ? '#a855f7' : '#14b8a6';
-    const d = `M${sx},${a} C${bx},${a} ${bx},${b} ${sx},${b}`;
-    paths += `<path d="${d}" fill="none" stroke="${on ? col : '#64748b'}" stroke-width="${on ? 2.4 : 1.4}" ${on ? '' : 'stroke-dasharray="2 6" stroke-linecap="round"'} opacity="${on ? .95 : .5}"/><path class="rt" data-tml="${l.k}" d="${d}" fill="none" stroke="transparent" stroke-width="12"><title>${esc(l.from)} \u2192 ${esc(TM_TABS.find(x => x[0] === l.to[0])[1])}: ${esc(l.what)}</title></path>
-      <text x="${bx - 2}" y="${(a + b) / 2 + 4}" fill="${on ? '#e2e8f0' : '#64748b'}" font-size="11" font-weight="700">${l.k === 'ooo' ? '1 of 1s' : 'shared run'}</text>`; });
-  const box = (x, y, label, sub, col, on, attr) => `<g class="nd" ${attr || ''}><rect x="${x}" y="${y - NH / 2}" width="${NW}" height="${NH}" rx="10" fill="${on ? `color-mix(in srgb,${col} 16%,#0f172a)` : '#0f172a'}" stroke="${on ? col : '#475569'}" stroke-width="${on ? 2.3 : 1.4}"/>
-    <text x="${x + 12}" y="${y - 3}" fill="#f8fafc" font-size="13.5" font-weight="700">${esc(label)}</text><text x="${x + 12}" y="${y + 13}" fill="#94a3b8" font-size="11">${esc(sub)}</text></g>`;
-  const heads = [['From', X[0]], ['Used by', X[1]]].map(([t, x]) => `<text x="${x}" y="16" fill="#94a3b8" font-size="12" font-weight="700" letter-spacing=".08em">${t.toUpperCase()}</text>`).join('');
-  $('#tmsvg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tab Map">${heads}${paths}
-    ${src.map((l, i) => box(X[0], yS(i), l.from, l.src === 'db' ? 'Database' : 'Settings', TM_SRC[l.src], l.on.some(Boolean), `data-tml="${l.k}" style="cursor:pointer"`)).join('')}
-    ${TM_TABS.map(([id, n, c]) => box(X[1], tY(id), n, tmReady(id) ? 'files loaded' : 'no files', c, tmReady(id) && L.some(l => l.on[l.to.indexOf(id)]))).join('')}</svg>`;
-  const tn = id => TM_TABS.find(t => t[0] === id)[1];
-  $('#tmlist').innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:8px;align-items:center"><b>Connections</b><span class="saved"><b style="color:${TM_SRC.db}">Pink</b>: Database \u00b7 <b style="color:${TM_SRC.set}">Green</b>: Settings \u00b7 <b style="color:${TM_SRC.tab}">Purple</b>: tab to tab</span></div>
-    <div class="dt"><table class="rtt"><thead><tr><th>From</th><th>Used by</th><th>What it carries</th><th>Where to change it</th><th>Now</th><th></th></tr></thead><tbody>
-    ${L.map(l => `<tr><td><b style="color:${TM_SRC[l.src]}">${esc(l.from)}</b></td><td style="white-space:normal;max-width:200px">${l.to.map(tn).map(esc).join(', ')}</td><td style="white-space:normal;min-width:260px;max-width:360px">${esc(l.what)}</td><td class="saved" style="white-space:normal;max-width:220px">${esc(l.where)}</td><td>${l.on.some(Boolean) ? '<b style="color:#2fbf71">Live</b>' : '<span class="saved">Idle</span>'}</td><td><button class="small" data-tml="${l.k}">View</button></td></tr>`).join('')}</tbody></table></div>`;
-}
-function tmShow(k) { const l = tmLinks().find(x => x.k === k); if (!l) return; const [head, rows] = l.table();
-  $('#mbox').classList.add('wide');
-  $('#mbox').innerHTML = `<h3 id="mtitle">${esc(l.from)} \u2192 ${esc(l.to.map(t => TM_TABS.find(x => x[0] === t)[1]).join(', '))}</h3><p class="saved" style="font-size:15px;margin:4px 0 6px">${esc(l.what)}</p><p class="saved" style="margin:0 0 10px">Change it in: <b>${esc(l.where)}</b></p>
-    <div class="dt" style="max-height:55vh;overflow:auto"><table class="rtt"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${head.length}" class="saved">Nothing here yet.</td></tr>`}</tbody></table></div>
-    <div class="acts"><button id="mno">Back</button></div>`;
-  modalGuard = null; $('#modal').hidden = false; $('#mno').onclick = closeModal; $('#mno').focus(); }
-document.addEventListener('click', e => { if (CUR !== 'tab-map') return; const t = e.target.closest('[data-tml]'); if (t) tmShow(t.dataset.tml); });
-document.addEventListener('click', e => { if (CUR !== 'file-map') return;
-  const p = e.target.closest('[data-fmp]'); if (p) { const k = p.dataset.fmp || null; fmPick = fmPick === k ? null : k; renderMap(); return; }
-  const r = e.target.closest('[data-rt]'); if (r) { const key = r.dataset.rt; if (RT_LOCK[key]) { $('#mbox').innerHTML = `<h3>This route is locked</h3><p>${esc(RT_LOCK[key])}, so it can't be turned off.</p><div class="row" style="justify-content:flex-end"><button id="mno">OK</button></div>`; $('#modal').hidden = false; $('#mno').onclick = closeModal; return; }
-    const [t, k] = key.split('|'); setRoute(key, !routeOn(t, k)); saveSettings(); distribute(); renderMap(); return; }
-  const all = e.target.dataset.rtall; if (all) { const [t, v] = all.split('|'), R = Object.assign({}, S.routes || {}); S.routes = R; ['cmp', 'mr', 'lease', 'age', 'db'].forEach(k => { if (!RT_LOCK[t + '|' + k]) setRoute(t + '|' + k, v === 'on'); }); saveSettings(); distribute(); renderMap(); return; }
-  const ad = e.target.dataset.rtadd; if (ad) { const X = Object.assign({}, S.routeX || {}), [t, k] = ad.split('|'); if ((RT0[t] || {})[k] != null) delete X[ad]; else X[ad] = 'added'; S.routeX = X; const R = Object.assign({}, S.routes || {}); delete R[ad]; S.routes = R; saveSettings(); distribute(); renderMap(); return; }
-  const rm = e.target.dataset.rtrm; if (rm) { const X = Object.assign({}, S.routeX || {}), [t, k] = rm.split('|'); if ((RT0[t] || {})[k] != null) X[rm] = 'removed'; else delete X[rm]; S.routeX = X; const R = Object.assign({}, S.routes || {}); delete R[rm]; S.routes = R; saveSettings(); distribute(); renderMap(); return; }
-  if (e.target.id === 'ftadd') { const n = $('#ftname').value.trim(); if (!n) { $('#ftname').focus(); return; } S.fileReq = (S.fileReq || []).concat([{ name: n, note: $('#ftnote').value.trim(), at: Date.now() }]); saveSettings(); renderMap(); return; }
-  const fr = e.target.dataset.ftrm; if (fr != null) { const i = +fr; S.fileReq = (S.fileReq || []).filter((_, j) => j !== i);   // drop its routes too, and renumber the later file types
-    const ren = key => { const [t, k] = key.split('|'); if (!t.startsWith('ft')) return key; const n = +t.slice(2); return n === i ? null : (n > i ? 'ft' + (n - 1) : t) + '|' + k; };
-    for (const name of ['routes', 'routeX']) { const o = {}; Object.entries(S[name] || {}).forEach(([key, v]) => { const nk = ren(key); if (nk) o[nk] = v; }); S[name] = o; }
-    saveSettings(); renderMap(); return; }
-  if (e.target.id === 'fmreset') { S.routes = null; S.routeX = null; saveSettings(); distribute(); renderMap(); return; }
-});
 const RELEASE_LOG = /*RELLOG*/[]/*/RELLOG*/;   // filled in at build time from the release log
 /* releases from v2.4 on are on GitHub Releases (tag vX.Y), where each has its zip for rolling back */
 const vhOnGh = v => { const [a, b] = String(v).split('.').map(Number); return a > 2 || (a === 2 && b >= 4); };
@@ -2946,7 +2836,7 @@ function runCompare() {   // Dealer Comparison and Market Rarity each run on the
       R.brandAuto = auto; R.brands = brands; R.audits = audits.map(a => a.name); return R; } }; };
   const A = one('cmp'), B = one('mr');
   try { if (A.R) COMP = A.R(); if (B.R) COMP_MR = B.sig === A.sig && COMP ? COMP : B.R(); } catch (e) { COMP_ERR = e.message; }
-  renderCompare(); renderFinder(); run(); renderCrTile(); if (CUR === 'tab-map') renderTabMap();
+  renderCompare(); renderFinder(); run(); renderCrTile();
 }
 function liveRefresh() { run(); compareSoon(); if (AGERES) { renderAge.run = true; renderAge(); } }   // re-read everything after a Settings change
 function compareSoon() { clearTimeout(cmpT); cmpT = setTimeout(runCompare, 250); }

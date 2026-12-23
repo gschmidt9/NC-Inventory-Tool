@@ -251,7 +251,7 @@
  {
   "version": "2.6",
   "date": "12/23/2026",
-  "live": false,
+  "live": true,
   "notes": [
    "Report a Problem now sends right from the window: type what went wrong and click Send. No email app needed.",
    "Check Status shows problems that have been reviewed: open ones first, then ones fixed or closed in the last 60 days, with a reason when something can't be fixed.",
@@ -266,6 +266,7 @@
   "codes": 1255,
   "dealers": 80,
   "file": "release-2.6.json",
-  "target": "app"
+  "target": "app",
+  "userVersion": "GitHub app"
  }
 ]
