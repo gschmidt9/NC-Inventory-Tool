@@ -2,6 +2,7 @@
    It stands in for the one Claude feature the app needs today (downloads).
    Saving falls back to this browser; Report a Problem opens an email. */
 window.NCIT_APP = { reportTo: 'gschmidt@walser.com' };
+document.documentElement.classList.add('ncapp');
 (function () {
   if (window.claude && window.claude.use) return;
   const downloads = {

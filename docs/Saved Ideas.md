@@ -3,11 +3,11 @@
 What's next, what's decided, and what's already done. Last reorganized 12/22/2026.
 
 ## Where things stand
-- **User version:** v2.4, published 12/22.
-- **Developer version:** the same as v2.4.
-- **How updates reach users (decided 12/22):** changes go to the developer version and the User Preview first.
-  - **"Release"** builds the update, puts it in the User Preview and shows you the What's New notes. Nothing reaches users yet.
-  - **"Publish"** sends it to the user version.
+- **Analysts use the GitHub app** (https://gschmidt9.github.io/NC-Inventory-Tool/site/), v2.4, decided 12/23. The Claude user version and User Preview are retired (kept, not updated).
+- **Developer version:** your workshop, the same as v2.4 plus the Genesis baseline. The File Map and Tab Map were removed 12/23.
+- **How updates reach users (updated 12/23):**
+  - **"Release"** builds the update and the What's New notes, and sends a zip. You open `site/index.html` from it to preview.
+  - **"Publish"** means you upload the zip to GitHub, and the app updates in 1–2 minutes.
 - **Version numbers:** a big step gets a new whole number (2.0). Smaller updates go up by a tenth (2.1, 2.2). Style-only touch-ups keep the same number.
 
 ## Plan from here
@@ -38,16 +38,8 @@ What's next, what's decided, and what's already done. Last reorganized 12/22/202
 - **Where each file comes from (12/22):** Tekion › Vehicle Inventory (export); vAuto › NC Inventory Tool (export); Fullpath › Dynamic Payments (export the offers); other dealer files from the website scrape. This is in File Upload's short steps, its Full Reference section and a "Where do I get each file?" question. Analysts run the website scrape themselves (12/22); doing it inside the tool was asked about but not wanted.
 - Start Here and the Full Reference now point to the Help buttons, with a "Where do I get help on a tab?" question (12/22).
 
-### 4. The big test: can a Contributor save? (moved to the very end, 12/22: everything gets built first)
-- Do this after steps 5–7 are built, so it tests the finished tool.
-- Share the User Preview with one coworker as a **Contributor**. They change a setting and edit a trim or a code, then reload the page (ideally on a second computer or browser) to check that the changes stayed.
-- Settings, Database edits, and later submissions and usage tracking all depend on this.
-- **Found 12/22: Viewers can't save.** Tested on the User Preview's storage:
-  - A write at view level was refused, even to the user's own private settings.
-  - The same write at interact level (Contributor) worked.
-  - Viewers (and Commenters) fall back to "Saved in this browser only", so their setup is lost on another computer or browser, or when browser data is cleared.
-  - No code change is needed. Share analysts as **Contributor** (Team plan: Share › add people › role Contributor). Contributors change the tool's data, not the tool itself. Editor is too much access.
-- **After this step, the user version is ready to show and hand to analysts.**
+### 4. The big test – no longer needed (12/23)
+- It tested Contributor saving in the Claude user version. Analysts now use the GitHub app, and a second person confirmed the link works.
 
 ### 5. Report a Problem, and sending Database changes to the developer
 - **Report a Problem – Done (v2.4, 12/22):**
@@ -56,7 +48,8 @@ What's next, what's decided, and what's already done. Last reorganized 12/22/202
   - Suggestions were dropped: they go through normal messages.
   - How To Use and the Full Reference point to it: the "Still stuck?" line, a Report a Problem section in the Full Reference, and the questions "How do I report a problem?" and "Has my problem already been reported?".
 - **Review tab – Done (v2.4, 12/22):** it lives in the **user version** and only the owner sees it. The developer version can't read the user version's storage, so it can't live there. It has a Reports section now. Later it gets Database submissions and the usage lights, which moves those out of Step 7.
-- **Still to plan: sending Database changes.** "Change submitted", Request removal, Withdraw, and Pending / Accepted / Declined for users, with Accept / Decline in the Review tab. Accepted changes reach the developer version as an Audit file you upload.
+- **Parked until app Phase 2 (12/23): sending Database changes inside the tool.** For now, analysts email you an Audit with their edits and you upload it in the developer version. In the app, Report a Problem is an email to you (no Check Status or Review).
+- **Original idea:** "Change submitted", Request removal, Withdraw, and Pending / Accepted / Declined for users, with Accept / Decline in the Review tab. Accepted changes reach the developer version as an Audit file you upload.
 - This needs analysts shared as **Contributors**.
 
 ### 6. Add Genesis (added 12/22)
@@ -70,7 +63,7 @@ What's next, what's decided, and what's already done. Last reorganized 12/22/202
 - **Still to do:** Genesis models and trims, color codes, and competitor Genesis dealers and groups. This needs a Genesis Tekion and/or vAuto file. It goes to users with the next Release.
 
 ### 7. Developer-only work, no deadline
-- **Redo parts of the Tab Map (added 12/22):** you want to change some of how it works. The details are still to plan.
+- **Tab Map and File Map – removed 12/23.** "What feeds what" is in the Developer Notes instead.
 - **"Using" line:** each tab in the developer version shows which files it's using, for example "Using: Bloomington offers, vAuto 12/16".
 - **Full Review tab** (now in the user version, owner only; see Step 5):
   - Submissions grouped by brand or analyst, each with Accept, Decline (with a note) or Edit, then accept.
@@ -88,7 +81,7 @@ What's next, what's decided, and what's already done. Last reorganized 12/22/202
 
 ### Standalone app (started 12/23)
 - **Goal:** a usability test outside Claude, open to Walser employees with Walser Microsoft accounts.
-- **Phase 1 – built 12/23:** the user version as its own app (`site/`), hosted on Cloudflare Pages from the GitHub repository and locked with Cloudflare Access to @walser.com (email code). Saving is per browser. Report a Problem emails gschmidt@walser.com. Setup steps are in `docs/App Setup.md`.
+- **Phase 1 – built 12/23:** the user version as its own app (`site/`), hosted on GitHub Pages at https://gschmidt9.github.io/NC-Inventory-Tool/site/. It's public, with no lock: you chose simple over locked for the test, and a second person confirmed the link works. Cloudflare was tried and dropped as too much setup. Saving is per browser. Report a Problem emails gschmidt@walser.com. Setup steps are in `docs/App Setup.md`.
 - **Phase 2:** Walser Microsoft login (most likely needs IT to register the app once), a database (Supabase, Firebase or Azure) for settings that follow you, the shared Database, Report a Problem with Check Status, and the Review tab. Mention to IT that settings, Database edits and reports would be stored there; inventory files never leave the computer.
 - **Phase 3:** email alerts for new reports, and better Help search.
 - The Claude artifacts keep running the whole time.

@@ -54,6 +54,7 @@ button.primary{background:var(--navy2);color:#fff;border-color:transparent}butto
    shows the same layout about 10% smaller, so tables, tiles and tabs fit without crowding. Nothing to switch. */
 @media (max-width:1599px){html{zoom:.9}}
 @media (max-width:1279px){html{zoom:.85}}
+.appx{display:none}html.ncapp .appx{display:inline}html.ncapp .noappx{display:none}
 </style>
 </head>
 <body>
@@ -166,7 +167,7 @@ input[type=text],input[type=number],.store select{padding-inline:8px!important;w
 <h4>Good to know</h4>
 <ul>
 <li>Files are <b>not saved</b>. If you close or reload the page, upload them again.</li>
-<li>Your settings and edits <b>are saved</b> to your account.</li>
+<li>Your settings and edits <b>are saved</b> in this browser (on this computer).</li>
 <li><b>Stuck on a tab?</b> Click its yellow <b>Help</b> button (top right). It explains that tab, lists common questions, and its green <b>Quick Start</b> button shows the short steps.</li>
 </ul>
 </section>
@@ -276,7 +277,7 @@ input[type=text],input[type=number],.store select{padding-inline:8px!important;w
   <template id="faqsrc"><section data-t="Start Here" data-q="What does this tool do?"><p>It takes the inventory files you already download (Tekion, vAuto, Dynamic Payments and competitor dealer files) and makes four things from them: a <b>Dealer Comparison</b> against other dealer groups, a <b>Market Rarity</b> list of cars only one or a few dealers have, printable <b>Lease Sheets</b> for each Walser store, and an <b>Age Report</b> of how long cars have been in stock.</p></section>
 <section data-t="Start Here" data-q="Why do I only see four tabs?"><p>The tool starts with <b>How To Use</b>, <b>File Upload</b>, <b>Settings</b> and <b>Database</b>. The work tabs (Dealer Comparison, Market Rarity, Lease Sheets, Age Report) appear once you upload files and open them with the <b>+</b> at the end of the tab bar.</p></section>
 <section data-t="Start Here" data-q="Where do I get help on a tab?"><p>Every tab has a yellow <b>Help</b> button at the top right. It opens help for that tab only: everything about the tab, its common questions and a search box. The green <b>Quick Start</b> button shows the short steps from How To Use, and <b>Close</b> closes the window.</p><p>For every tab at once, open <b>How To Use</b> and click <b>Full Reference</b>.</p></section>
-<section data-t="Start Here" data-q="Are my files saved?"><p><b>No.</b> Files stay loaded only while the page is open. If you close or reload it, upload them again.</p><p>What <b>is</b> saved to your account: Settings, your stores, saved name matches and your Database edits.</p></section>
+<section data-t="Start Here" data-q="Are my files saved?"><p><b>No.</b> Files stay loaded only while the page is open. If you close or reload it, upload them again.</p><p>What <b>is</b> saved, in this browser on this computer: Settings, your stores, saved name matches and your Database edits.</p></section>
 
 <section data-t="File Upload" data-q="Which files does each tab need?"><ul><li><b>Dealer Comparison</b>: a Tekion or vAuto report, plus other dealer files.</li><li><b>Market Rarity</b>: a Tekion or vAuto report, plus other dealer files.</li><li><b>Lease Sheets</b>: a Dynamic Payments file, plus a Tekion or vAuto report.</li><li><b>Age Report</b>: a Tekion or vAuto report.</li></ul><p>For the best results, upload the Tekion <b>and</b> vAuto reports for every store you're working on. The tool combines them: each car counts once, and blanks in one file are filled from the other.</p></section>
 <section data-t="File Upload" data-q="Where do I get each file?"><ul>
@@ -312,7 +313,7 @@ input[type=text],input[type=number],.store select{padding-inline:8px!important;w
 <section data-t="Market Rarity" data-q="What does whole car mean?"><p>A <i>whole car</i> 1 of 1 has no match anywhere: the strongest kind. One that's unique only by color or package has the same trim at another dealer.</p></section>
 <section data-t="Market Rarity" data-q="How do I download the list?"><p>Pick a dealer with the buttons above the car list, then click <b>Download PDF</b>.</p></section>
 
-<section data-t="Lease Sheets" data-q="How do I add a store?"><ol><li>Under <b>Walser Stores</b>, choose the store from <b>Choose a store…</b>.</li><li>Check <b>Stock # starts with (if applicable)</b>.</li><li>Click <b>Add store</b> for each additional store.</li></ol><p>Stores are saved to your account, so this is a one-time job.</p></section>
+<section data-t="Lease Sheets" data-q="How do I add a store?"><ol><li>Under <b>Walser Stores</b>, choose the store from <b>Choose a store…</b>.</li><li>Check <b>Stock # starts with (if applicable)</b>.</li><li>Click <b>Add store</b> for each additional store.</li></ol><p>Stores are saved in this browser, so this is a one-time job on each computer.</p></section>
 <section data-t="Lease Sheets" data-q="What does Stock # starts with do?"><p>It tells the tool which cars belong to which store, by how their stock numbers start (for example <i>9H</i>). The tool usually fills it in. If a store's stock numbers start more than one way, click <b>Add Stock #</b> for another box. Leave it empty only if you have one store; that store then gets every car no other store matches.</p></section>
 <section data-t="Lease Sheets" data-q="Why are some offers left off with no store?"><p>A message saying offer stock numbers <i>match no store rule and are left off</i> means those cars belong to a store you haven't added, or a stock # start is missing. Add the store or the stock # start.</p></section>
 <section data-t="Lease Sheets" data-q="What do the options at the top do?"><ul><li><b>1 of 1s included?</b>: <b>Yes</b> marks Walser's 1 of 1s on the sheets.</li><li><b>In Transit included?</b>: <b>Yes</b> includes cars that haven't arrived yet.</li><li><b>Highlight Orange at</b>: cars this many days old or older are highlighted orange.</li><li><b>Offers on the sheet</b>: which offer types to show. The list comes from your offers file.</li></ul></section>
@@ -344,8 +345,8 @@ input[type=text],input[type=number],.store select{padding-inline:8px!important;w
 <section data-t="Troubleshooting" data-q="My files are gone after I closed the page."><p>Files are never saved. Upload them again; your settings and edits are still there.</p></section>
 <section data-t="Troubleshooting" data-q="The results look wrong. What should I check?"><ul><li>Are all files from the <b>same day</b>?</li><li>Does every dealer on File Upload have the right <b>Group</b>, with Walser's stores in <b>Walser</b>?</li><li>Is <b>Similar Names to Review</b> done?</li><li>Does each store have the right <b>Stock # starts with</b>?</li><li>Are there <b>⚠ Undefined</b> codes on File Upload to name?</li></ul></section>
 <section data-t="Troubleshooting" data-q="What is the pink dot next to What's New?"><p>There's an update you haven't looked at yet. Click <b>What's New</b> to see what was added and fixed; the dot goes away.</p></section>
-<section data-t="Troubleshooting" data-q="Has my problem already been reported?"><p>Click <b>Report a Problem</b>, then <b>Check Status</b>. It shows every reported problem and whether it's <b>Open</b>, <b>Fixed</b> or <b>Unable to be fixed</b>.</p></section>
-<section data-t="Troubleshooting" data-q="How do I report a problem?"><p>Click the red <b>Report a Problem</b> button at the top right, then <b>Report Problem</b>. Type your name and what went wrong; details about what you were doing are added for you. Click <b>Check Status</b> first to see if it's already been reported, and later to see whether it's been fixed.</p></section>
+<section data-t="Troubleshooting" data-q="What happens after I report a problem?"><p>Your report goes to the person who manages the tool by email. Fixes show up in <b>What's New</b> after the next update.</p></section>
+<section data-t="Troubleshooting" data-q="How do I report a problem?"><p>Click the red <b>Report a Problem</b> button at the top right, then <b>Report Problem</b>. Type your name and what went wrong, then click <b>Open email</b>. Your email app opens with the report filled in, including details about what you were doing; click <b>Send</b> there to finish.</p></section>
 </template>
   <template id="refsrc">
 <section data-g="Start Here: What This Tool Does">
@@ -374,7 +375,7 @@ input[type=text],input[type=number],.store select{padding-inline:8px!important;w
 <h4>Two things to know before you start</h4>
 <ul>
 <li><b>Your files are not saved.</b> They stay loaded only while this page is open. If you close or reload the page, upload them again.</li>
-<li><b>Your choices are saved.</b> Settings, stores, saved name matches and your Database edits are saved to your account and are there next time.</li>
+<li><b>Your choices are saved.</b> Settings, stores, saved name matches and your Database edits are saved in this browser and are there next time, as long as you use the same computer and browser.</li>
 </ul>
 <h4>Getting help</h4>
 <ul>
@@ -509,7 +510,7 @@ Each button shows how many cars it holds.</li>
 <li>If a store's stock numbers start more than one way, click <b>Add Stock #</b> for a second box.</li>
 <li>Click <b>Add store</b> for each additional store.</li>
 </ol>
-<p>Your stores are saved to your account, so you only do this once. If a message says some offer stock numbers <i>match no store rule and are left off</i>, those cars belong to a store you haven't added yet (or a stock # start is missing).</p>
+<p>Your stores are saved in this browser, so you only do this once on each computer. If a message says some offer stock numbers <i>match no store rule and are left off</i>, those cars belong to a store you haven't added yet (or a stock # start is missing).</p>
 <h4>Choose what goes on the sheets</h4>
 <ul>
 <li><b>1 of 1s included?</b>: <b>Yes</b> marks Walser's 1 of 1s on the sheets.</li>
@@ -616,11 +617,11 @@ Each button shows how many cars it holds.</li>
 <li>Are there <b>⚠ Undefined</b> codes on File Upload to name?</li>
 </ul></li>
 <li><b>A tab disappeared?</b> A file it needs was removed. Upload it again, then open it with <b>+</b>.</li>
-<li><b>Everything is gone after closing the page?</b> Files are never saved. Upload them again; your settings and edits are still there.</li>
+<li><b>Everything is gone after closing the page?</b> Files are never saved. Upload them again; your settings and edits are still there, on the same computer and browser.</li>
 <li><b>Something broken?</b> Click the red <b>Report a Problem</b> button (top right, next to What's New):
 <ul>
-<li><b>Check Status</b> first. It lists every problem anyone has reported, newest first, so you can see if yours is already there. Each one shows <b>Open</b>, <b>Fixed</b> or <b>Unable to be fixed</b>; "Unable to be fixed" comes with a reason.</li>
-<li>If it's not there, click <b>Report Problem</b>, type your name and what went wrong, and click <b>Send</b>. The version, the tab you're on, your file names, stores and any errors are added for you. Your name is remembered on that computer.</li>
+<li>Type your name and what went wrong, and click <b>Open email</b>. The version, the tab you're on, your file names, stores and any errors are added for you. Your name is remembered on that computer.</li>
+<li>Your email app opens with the report filled in. Click <b>Send</b> there to finish. If nothing opens, email the person who manages the tool.</li>
 </ul></li>
 </ul>
 </section>
@@ -815,7 +816,7 @@ button.small{min-height:34px;font-size:13px;padding:0 12px;white-space:nowrap;fl
       <div id="stores"></div>
       <div style="margin:2px 0 14px"><button id="add">Add store</button></div>
       <p class="saved" id="saved" style="margin:6px 0 0"></p>
-      <p class="saved" style="margin-top:10px">Use Add Stock # for a 2nd or 3rd box when a store's stock numbers start more than one way. Your stores and settings are saved to your account.</p>
+      <p class="saved" style="margin-top:10px">Use Add Stock # for a 2nd or 3rd box when a store's stock numbers start more than one way. Your stores and settings are saved <span class="appx">in this browser</span><span class="noappx">to your account</span>.</p>
     </div>
   </div>
 </section>
@@ -945,6 +946,7 @@ button.go{background:#008A00;color:#fff;border-color:transparent;font-size:18px;
    It stands in for the one Claude feature the app needs today (downloads).
    Saving falls back to this browser; Report a Problem opens an email. */
 window.NCIT_APP = { reportTo: 'gschmidt@walser.com' };
+document.documentElement.classList.add('ncapp');
 (function () {
   if (window.claude && window.claude.use) return;
   const downloads = {
@@ -2514,8 +2516,6 @@ const TOOLS = [
   { id: 'settings', name: 'Settings' },
   { id: 'database', name: 'Database' },
   { id: 'review', name: 'Review', owner: true },
-  { id: 'file-map', name: 'File Map' },
-  { id: 'tab-map', name: 'Tab Map' },
   { id: 'versions', name: 'Version History' }].filter(x => EDITION === 'user' ? !['file-map', 'tab-map', 'versions'].includes(x.id) : !x.user);   // developer: no How To Use; user: no File Map or Version History
 function renderTabs() { const shown = TOOLS.filter(x => (x.id !== 'review' || (EDITION === 'user' && IS_OWNER)) && (EDITION !== 'user' || !WORK_TABS.includes(x.id) || OPEN_TABS.has(x.id)));
   const TACC = { 'how-to-use': '#94a3b8', 'file-upload': '#3b82f6', 'dealer-comparison': '#14b8a6', 'one-of-one-finder': '#a855f7', 'lease-sheets': '#f97316', 'age-report': '#eab308', settings: '#22c55e', database: '#f472b6', review: '#f87171', 'file-map': '#a78bfa', 'tab-map': '#c084fc', versions: '#818cf8' };
@@ -4350,7 +4350,7 @@ function renderCompare() { applyLy();
       ${rvOpen ? '' : `<p class="saved" style="margin:8px 0 0">${(S.matches || '').split('\n').filter(l => /=/.test(l)).length} match line${(S.matches || '').split('\n').filter(l => /=/.test(l)).length === 1 ? '' : 's'}${savedUsed(R).n ? ` · ${savedUsed(R).n} saved in the Database` : ''}</p>`}
       <div${rvOpen ? '' : ' hidden'}>
       <div class="mbtns"><button class="savebtn small" id="msave">Save Matches</button><button class="reset small" id="mclear">Clear Matches</button><span class="saved" id="msavemsg" style="align-self:center">${esc(saveNote)}</span></div>
-      <p class="saved" style="margin:0 0 6px">One per line, applied before matching: <code>- Model: "Corvette" = "Corvette Stingray"</code> or with a model first: <code>- Acadia Trim: "AT4 X" = "AT4X"</code>. Saved to your account.</p>
+      <p class="saved" style="margin:0 0 6px">One per line, applied before matching: <code>- Model: "Corvette" = "Corvette Stingray"</code> or with a model first: <code>- Acadia Trim: "AT4 X" = "AT4X"</code>. Saved <span class="appx">in this browser</span><span class="noappx">to your account</span>.</p>
       <textarea id="matches" spellcheck="false">${esc(S.matches || '')}</textarea>${applied}${savedUsed(R).n ? `<p class="saved" style="margin:6px 0 0">Also using ${savedUsed(R).n} saved match${savedUsed(R).n === 1 ? '' : 'es'} for ${esc(savedUsed(R).brands.join(', '))} (see the Database).</p>` : ''}
       <details class="nchg" style="margin-top:12px"><summary><b>Name changes the comparison made</b> <span class="saved">(${R.nameCheck.length})</span></summary>
         <p class="saved" style="margin:6px 0">Every name the comparison changed on its own or from your matches, and why.</p><div class="dt" style="max-height:340px"><table><thead><tr><th>Type</th><th>Group</th><th>Field</th><th>Model / scope</th><th>From</th><th>To</th><th class="r">Vehicles</th></tr></thead><tbody>${

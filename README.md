@@ -7,7 +7,7 @@ Walser Automotive Group's new car inventory tool. It takes the inventory files a
 - **Lease Sheets:** printable lease sheets for each Walser store
 - **Age Report:** how long cars have been in stock
 
-The tool runs as Claude artifacts, and as a standalone test app (the `site/` folder, hosted on Cloudflare and locked to @walser.com; see `docs/App Setup.md`). This repository is the source code and release history.
+The tool runs as Claude artifacts, and as a standalone test app (the `site/` folder, live at https://gschmidt9.github.io/NC-Inventory-Tool/site/ through GitHub Pages; see `docs/App Setup.md`). This repository is the source code and release history.
 
 ## The three artifacts
 
@@ -32,8 +32,8 @@ Saved data (settings, the Database, reports) lives in each artifact's storage, n
   - `releases.json`: the release log
   - `builds/X.Y/index.html`: the exact page each release shipped
   - `make_preview.py`: builds the User Preview
-- `site/`: the standalone app (built; Cloudflare serves this folder)
-- `docs/`: `App Setup.md` (Cloudflare steps), `Developer Notes.md` (how everything works and the release steps) and `Saved Ideas.md` (the plan)
+- `site/`: the standalone app (built; GitHub Pages serves this folder)
+- `docs/`: `App Setup.md` (how the app is hosted), `Developer Notes.md` (how everything works and the release steps) and `Saved Ideas.md` (the plan)
 
 ## Building
 

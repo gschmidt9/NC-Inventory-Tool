@@ -125,8 +125,41 @@ else:
 - `--app` adds `app/app-shim.js` before the other scripts. It sets `window.NCIT_APP = { reportTo: 'gschmidt@walser.com' }` and stands in for Claude's downloads (a normal browser download). Without Claude storage, saving falls back to this browser (`leasedesk.settings`).
 - Report a Problem in the app goes straight to the form, and **Open email** builds a mailto: to reportTo with the details. Check Status and Review need Phase 2.
 - Code paths check `window.NCIT_APP`; it's undefined in the Claude versions, so they're unchanged.
-- Hosting: Cloudflare Pages from GitHub, output folder `site`, with Cloudflare Access (emails ending in @walser.com, one-time PIN). See `docs/App Setup.md`.
+- Hosting: GitHub Pages from the public repository; live at https://gschmidt9.github.io/NC-Inventory-Tool/site/ (12/23). Cloudflare was tried and dropped. See `docs/App Setup.md`.
 - Rebuild `site/` on every Release and Publish.
+
+## Setup from 12/23: developer artifact + GitHub app
+- **Developer (Claude artifact):** your workshop. Edit the Database here, plan changes, and use Version History. Each release takes its Database snapshot from here. The header's **Open App ↗** opens the GitHub app.
+- **GitHub app** (https://gschmidt9.github.io/NC-Inventory-Tool/site/): what analysts use, built from the user version with `--app`.
+- **Retired 12/23, not deleted:** the Claude user version (b3c379f3…) and the User Preview (03a18b5d…). They're no longer updated, and neither was shared with anyone. They can be deleted later.
+- **Release:** Claude builds `site/` and the notes and sends a zip. You open `site/index.html` from it on your computer to check it; that's the preview.
+- **Publish:** you upload the zip's contents to GitHub, and the app updates in 1–2 minutes. Claude logs the release in `release/releases.json`.
+- **Reports:** by email to gschmidt@walser.com, subject "New Car Inventory Tool problem (tab)". Check Status and Review need app Phase 2.
+- **Database changes from analysts:** they download an Audit with their edits and email it. You upload it in the developer version's Database tab.
+
+## What feeds what (replaces the File Map and Tab Map, removed 12/23)
+The tabs are hidden. Their code is still in `index.src.html` (renderMap, renderTabMap, ROUTES, tmLinks) and can be deleted later. The File Map's On/Off routes stay at their defaults, which is what every user build has always used.
+
+**Files → tabs**
+| File | Dealer Comparison | Market Rarity | Lease Sheets | Age Report |
+|---|---|---|---|---|
+| Tekion (Vehicle Inventory) | Walser cars: model, trim, drive, engine, cab/bed, colors, packages, days in stock | same as Dealer Comparison | age, price, colors, packages, drive | age, model, trim, in transit, option details |
+| vAuto (NC Inventory Tool) | Walser cars: no engine or packages, basic colors; decides which Walser cars count for imports | same as Dealer Comparison | age, price, colors, drive | age, model, trim, in transit |
+| Dynamic Payments (Fullpath) | – | – | lease and finance offers, model, trim | – |
+| Other dealer files (website scrape) | each dealer's inventory, the market | the market for 1 of 1s | Walser website pulls only: packages and drive by stock # | – |
+
+Tekion also feeds File Upload's undefined-codes check. Older lease sheets give Lease Sheets 1 of 1 marks when "1 of 1s included?" is on.
+
+**Database and Settings → tabs**
+- **Dealer List and Groups** → Dealer Comparison, Market Rarity, Lease Sheets: each dealer's group. The Walser group is Walser's rows.
+- **Walser Store List** → all four work tabs: store names.
+- **Stock Numbers** → Lease Sheets, Age Report: which store a car belongs to.
+- **Models / Trims** → Dealer Comparison, Market Rarity, Lease Sheets: Walser's names that others are matched to, and pickups.
+- **Option / Color Codes** → all four, through Tekion: what each code means.
+- **Import / Domestic** → Dealer Comparison, Market Rarity: how strictly colors count.
+- **Saved Name Matches** (Settings) → Dealer Comparison, Market Rarity: decisions already made.
+- **Comparison Rules** (Settings) → Dealer Comparison, Market Rarity: near model years, packages ignored.
+- **Market Rarity → Lease Sheets:** 1 of 1 marks. **Dealer Comparison → Market Rarity:** reuses the same run when the files match.
 
 ## Restore points
 - **pre-phase2** (12/21/2026): the developer version before Phase 2 started.
@@ -138,4 +171,5 @@ else:
 - **v2.1 (12/22/2026):** the What's New button. User artifact version 1797956209-b47c (button restyled the same day, no version change); Database snapshot 817. The archived build is in release/builds/2.1. You can roll back to v2.0 (1797950471-d4fe).
 - **v2.2 (12/22/2026):** the How To Use guide, Full Reference window, Help buttons, new pop-up look and two text fixes. User artifact version 1797963755-895d (File Upload decluttered, then Database Upload and Audit choices for users the same day, no version change; the first v2.2 was 1797962193-2237); Database snapshot 817. The archived build is in release/builds/2.2. You can roll back to v2.1 (1797956209-b47c).
 - **v2.3 (12/22/2026):** + / × tabs, Audit choices and Upload for users, and What's New history. User artifact version 1797965022-ff2d; Database snapshot 817. The archived build is in release/builds/2.3. You can roll back to v2.2 (1797963755-895d).
+- **v2.4 touch-up** (12/23/2026): the app's Help explains email reports (no Check Status) and says settings are saved in this browser. The developer version dropped the File Map and Tab Map and got Open App ↗.
 - **v2.4** (12/22/2026): Report a Problem (Report Problem / Check Status) and the owner-only Review tab. db rules declared on the user version first. User version 1797971304-8ea4.
