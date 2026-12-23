@@ -1,0 +1,13 @@
+## Done – Phase 0: Developer version and User version (12/17)
+- **Developer version:** "New Car Inventory Tool - Developer", this tool. It has a pink DEVELOPER badge in the header, and every fix and feature lands here first.
+- **User version:** "New Car Inventory Tool", a separate artifact, currently release v1.0 · 12/17/2026, shown in its header. It's private until you share it from its Share menu. Sharing is managed by you; Claude can't change who has access.
+- **Manual releases.** Updates reach users only when you say "release" in chat. Claude takes a fresh snapshot of your Database, builds the user version from the same code with the developer-only parts left out, tests it with a full click-through and updates the user artifact.
+- **Rollback.** Every version is kept, so the user version can be put back to the previous release if a release causes a problem.
+- **Removed from the user build, not just hidden:** the Database and File Map tabs and their pages. Later developer-only parts (Review tab, "Using" lines, locked settings) will be left out the same way.
+- **The Database travels with each release.** Each release carries a snapshot of your Database: option and color codes, trims, dealers and groups, the Walser store list, stock # rules and name matches. Release 1.0 had 1,232 codes and 80 dealers. Database edits reach users only at release, the same as code.
+- **What users keep on their own, across releases:**
+  - Codes they name in the uploader's Undefined Option / Color Codes box. These are kept as "their additions". If a release has the same code, the release version is used.
+  - Group choices for dealers the tool didn't know.
+  - Saved Name Matches. A release only adds matches that are new in that release, and never changes or removes one of the user's.
+  - Their own settings: tile defaults, Lease Sheet stores, Age Report defaults and so on.
+- **Release steps** are kept with the build files (RELEASES.md): snapshot → user build → click-through test → update the user artifact.

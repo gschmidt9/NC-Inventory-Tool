@@ -1,0 +1,268 @@
+<!-- How To Use guide: one <section data-g="Title"> per collapsible tile. Built into the How To Use tab (user version only). -->
+<section data-g="Start Here: What This Tool Does">
+<p>The New Car Inventory Tool takes the inventory reports you already download (Tekion, vAuto, Dynamic Payments and competitor dealer files) and turns them into four things:</p>
+<ul>
+<li><b>Dealer Comparison</b>: how Walser's new inventory compares with other dealer groups selling the same brand.</li>
+<li><b>Market Rarity</b>: which cars only one dealer has (a <b>1 of 1</b>) or only a few dealers have (<b>Scarce in Market</b>).</li>
+<li><b>Lease Sheets</b>: printable PDF lease sheets for each Walser store.</li>
+<li><b>Age Report</b>: how long Walser's cars have been in stock, and which ones need attention.</li>
+</ul>
+<h4>The tabs you see when you first open the tool</h4>
+<ul>
+<li><b>How To Use</b>: this guide.</li>
+<li><b>File Upload</b>: where every file goes in. <b>Always start here.</b></li>
+<li><b>Settings</b>: how each tab starts when you open the page.</li>
+<li><b>Database</b>: Walser's model, trim and code lists that the tool reads from.</li>
+</ul>
+<p>The other four tabs (Dealer Comparison, Market Rarity, Lease Sheets, Age Report) stay hidden until you upload files and open them. That's on purpose: you only see the tabs you need.</p>
+<h4>The basic routine, every time</h4>
+<ol>
+<li>Go to <b>File Upload</b> and add your files.</li>
+<li>Click <b>Open Tabs</b> and tick the tabs you want.</li>
+<li>Click the tab you opened and work in it.</li>
+<li>Download what you need (PDF, Excel or PowerPoint, depending on the tab).</li>
+</ol>
+<h4>Two things to know before you start</h4>
+<ul>
+<li><b>Your files are not saved.</b> They stay loaded only while this page is open. If you close or reload the page, upload them again.</li>
+<li><b>Your choices are saved.</b> Settings, stores, saved name matches and your Database edits are saved to your account and are there next time.</li>
+</ul>
+<p>Every section of this guide opens and closes with the ▼ / ▲ button on its right, like the tiles on the other tabs. <b>Expand All</b> and <b>Collapse All</b> at the top open or close them all at once.</p>
+</section>
+
+<section data-g="File Upload: Adding Your Files">
+<h4>The file types</h4>
+<p>The tool recognizes five kinds of files. You don't need all of them; each tab needs only some (see <b>Which files each tab needs</b> below).</p>
+<ul>
+<li><b>Tekion Report</b>: Walser's own inventory from Tekion, one CSV per store (for example <i>BP_Hyundai_12.17.26.csv</i>). This is Walser's main inventory file.</li>
+<li><b>vAuto Report</b>: the vAuto New Car Price Audit / NC Inventory Tool Excel file, one per store (for example <i>New_Car_Price_Audit_V2-Walser_Hyundai-….xlsx</i>). It adds online prices and price-vs-market numbers.</li>
+<li><b>Dynamic Payments</b>: the lease offers CSV from Dynamic Payments, one per store (for example <i>dynamic-payments-offers-new-2026-12-17_BP_Hyundai.csv</i>). Only Lease Sheets uses it.</li>
+<li><b>Other dealer files</b>: competitor inventory CSVs from the multi-dealer pull (for example <i>Luther_Burnsville_Hyundai_17-12-26.csv</i>).</li>
+<li><b>1 of 1 list</b> (optional): a PDF or Excel list of 1 of 1s, if you have one.</li>
+</ul>
+<h4>How to upload</h4>
+<ol>
+<li>Click the <b>File Upload</b> tab.</li>
+<li>Drag all your files onto the box that says <b>Drop every file here or click to choose</b>, or click that box and pick the files. You can add them all at once or a few at a time.</li>
+<li>Look at the <b>Files</b> list that appears. Each file shows its name, its date, which tabs it goes to (after the →) and its type tag (for example <b>Tekion Report</b>). Check that every file got the right type.</li>
+<li>To remove one file, click the <b>×</b> on its row.</li>
+</ol>
+<h4>Notices you might see</h4>
+<ul>
+<li><b>Mismatched dates</b>: if your files aren't all from the same day, the tool asks about it. Click <b>OK, that's intended</b> if you meant to mix dates, or <b>Fix files</b> to go back and replace the wrong ones. Results built on files from different days can be off.</li>
+<li><b>⚠ Undefined Color Codes</b> (or Option Codes): your Tekion file has codes the Database doesn't know yet. Until they're named, those cars may show a code instead of a color or package. To fix it:
+<ol><li>Click <b>Review</b>. A table opens listing each code, with an example stock # you can look up.</li>
+<li>For each code, check the <b>Type</b> (for colors: <b>Exterior</b> or <b>Interior</b>) and the <b>Name</b>. Both start from what's in the Tekion file; change them if they're wrong. Choose <b>Skip</b> for codes that don't matter (emissions, tracking, discounts) so they never come up again.</li>
+<li>Click <b>Save to Color Codes</b> (or <b>Save to Option Codes</b>). <b>Hide</b> closes the table without saving.</li></ol></li>
+</ul>
+<h4>The dealer table</h4>
+<p>Under the files you'll see a table with every dealer found in your files. Check two columns:</p>
+<ul>
+<li><b>Group</b>: which dealer group each dealer belongs to. The tool fills in the ones it knows. If a dealer shows no group, pick its group from the list, or choose <b>Other (type)…</b> and type the group name. Walser's own stores must be in the <b>Walser</b> group.</li>
+<li><b>Left Out</b>: cars the tool skipped on purpose (for example <i>Transferred Out</i>, <i>Cancelled</i>, <i>Sent to CPO</i>). This is normal.</li>
+</ul>
+<h4>Brand type (Import / Domestic)</h4>
+<p>Above the dealer table is <b>Brand type</b> with <b>Domestic</b> and <b>Import</b>. The tool picks this for you from the brand in your files. It changes how cars are matched: imports are matched closely on color; domestics are matched on option codes and packages. Leave it as it is unless the tool picked the wrong one.</p>
+<h4>Open Tabs</h4>
+<ol>
+<li>Once at least one file is loaded, the <b>Open Tabs</b> button next to the File Upload title lights up. (Before that it's gray and says <i>Upload a file to open tabs</i>.)</li>
+<li>Click <b>Open Tabs</b>. A window lists the four work tabs.</li>
+<li>Tick each tab you want, then click <b>Done</b>. The tabs appear in the tab bar.</li>
+<li>A tab whose files aren't loaded is grayed out and can't be ticked. Its line says what it needs and what's missing, for example <i>Missing: Dynamic Payments</i>. Upload the missing file, then open <b>Open Tabs</b> again.</li>
+<li>To close a tab, open <b>Open Tabs</b>, untick it and click <b>Done</b>. Closing only hides it; nothing in it is lost.</li>
+</ol>
+<p>If you remove a file a tab needs, that tab closes on its own and a note under the File Upload title tells you why.</p>
+<h4>Clear Files</h4>
+<p>The red <b>Clear Files</b> button removes every uploaded file and closes the work tabs, so you can start fresh with a new set of files. It asks you to confirm first. Your settings and Database edits are not affected.</p>
+<h4>Which files each tab needs</h4>
+<ul>
+<li><b>Dealer Comparison</b>: a Tekion or vAuto report, plus other dealer files.</li>
+<li><b>Market Rarity</b>: a Tekion or vAuto report, plus other dealer files.</li>
+<li><b>Lease Sheets</b>: a Dynamic Payments file, plus a Tekion or vAuto report.</li>
+<li><b>Age Report</b>: a Tekion or vAuto report.</li>
+</ul>
+<p>For the best results, upload the Tekion <b>and</b> vAuto reports for every store you're working on. The tool combines them: each car counts once, and blanks in one file are filled from the other.</p>
+</section>
+
+<section data-g="Dealer Comparison">
+<p>Compares Walser's inventory with every other dealer group in your files, using Walser's names for models, trims and colors as the standard.</p>
+<p><b>Needs:</b> a Tekion or vAuto report, plus other dealer files.</p>
+<h4>Reading the top of the tab</h4>
+<ul>
+<li><b>Brand type</b>: shows Import or Domestic. To change it, go back to File Upload.</li>
+<li><b>⚠ Data Notes</b>: missing or blank data that could change the results (for example cars with no trim). Click <b>Review</b> to see the details. Worth a look before you trust the numbers.</li>
+<li><b>Walser 1 of 1s</b>: how many cars only Walser has, by <b>Trim</b>, <b>Exterior</b> color and <b>Color Combo</b> (exterior + interior). <i>to check</i> means a few still depend on name decisions (next section).</li>
+<li><b>Other groups' 1 of 1s</b>: the same count for each competitor group.</li>
+<li><b>Groups</b>: each group's vehicle count, snapshot date and duplicates removed.</li>
+</ul>
+<h4>Similar Names to Review (do this first)</h4>
+<p>Other dealers often name things differently from Walser (<i>'Limited'</i> vs <i>'Limited 7P'</i>). This tile lists each name the tool wasn't sure about, next to the closest Walser name, with example stock numbers so you can look the cars up.</p>
+<ol>
+<li>Open <b>Similar Names to Review</b> with its ▼ button.</li>
+<li>For each row, decide whether the two names mean the same thing:
+<ul><li>Click <b>Same</b> if they do. The other dealer's name is renamed to Walser's, and the match is saved.</li>
+<li>Click <b>Not the same</b> if they're different things.</li></ul></li>
+<li>Results update right away. Your decisions are remembered for next time (see <b>Saved Name Matches</b> in Settings).</li>
+</ol>
+<p><b>Known Name Matches</b> (under it) is where you can type matches yourself, one per line, then click <b>Save Matches</b>. The tile shows the format to use. <b>Clear Matches</b> removes them.</p>
+<h4>Comparison Results</h4>
+<p>Two views at the top of the tile: <b>Summary</b> and <b>Model Breakup</b>.</p>
+<p><b>Summary</b> shows a <b>Labels</b> table. Every trim, exterior color and color combo gets one label:</p>
+<ul>
+<li><b>Walser</b>: only Walser has it.</li>
+<li><b>Walser Leads</b>: Walser has clearly more than its share.</li>
+<li><b>Shared</b>: Walser and some other groups have it, with no clear leader.</li>
+<li><b>All Dealers</b>: every group has it, with no clear leader.</li>
+<li><b>Group Leads</b>: the other groups have clearly more than their share.</li>
+<li><b>Group</b>: only other groups have it; Walser has none.</li>
+</ul>
+<p>The exact rules for "clearly more" are written under the table on the tab.</p>
+<p><b>Model Breakup</b> breaks the same results down by model. Click a model in <b>Model Mix</b> to narrow the tiles to it, then a trim to see its color combinations.</p>
+<h4>Level Detail</h4>
+<p>Every trim, color and color combo with its label and counts. Click <b>Export to Excel</b> to download it as a spreadsheet.</p>
+<h4>Top 10 Walser priced vs market</h4>
+<p>Ranks Walser's trims by price compared with the market, with <b>Lowest vs Market</b> and <b>Highest vs Market</b> views. It only fills in when a vAuto report with <i>Percent of Market</i> is uploaded.</p>
+</section>
+
+<section data-g="Market Rarity">
+<p>Finds cars that no other dealer has (<b>1 of 1</b>) or that only a few dealers have (<b>Scarce in Market</b>), across every dealer in your files.</p>
+<p><b>Needs:</b> a Tekion or vAuto report, plus other dealer files.</p>
+<h4>Step by step</h4>
+<ol>
+<li>Choose an <b>Age cutoff</b> in days (for example 60). Nothing shows until you pick one. Choose <b>Custom…</b> to type your own number.</li>
+<li>Pick a page:
+<ul><li><b>New Arrivals</b>: rare cars <b>under</b> the cutoff, before they age.</li>
+<li><b>Aged Review</b>: rare cars <b>at or over</b> the cutoff, and why they're still here.</li></ul>
+Each button shows how many cars it holds.</li>
+<li>Pick <b>1 of 1</b> or <b>Scarce in Market</b>. For Scarce in Market, the <b>Scarce Range</b> sets how few counts as scarce: <b>Standard (2-3)</b> or <b>Custom</b>.</li>
+<li>If you see <b>⚠ decisions to make</b>, click <b>Review</b>. Each row is a name difference between a car and its closest match at another dealer. Choose <b>1 of 1</b> if the names are different things, or <b>Same Name</b> if they mean the same. Your choice is saved and used from now on.</li>
+</ol>
+<h4>Reading the results</h4>
+<ul>
+<li><b>Model Breakup</b>: use the <b>Dealership</b> buttons to look at everyone or one dealer. <b>Summary</b>, <b>Model Mix</b>, <b>All Trims</b> and <b>Color Combos</b> tiles describe the rare cars. Click a model in Model Mix to narrow everything below to it, then a trim to see its colors.</li>
+<li><b>The car list</b>: pick a dealer with the dealer buttons above the list. Each car shows its rarity (for example <i>1 of 1 · whole car</i>), age, stock #, VIN, setup, colors and why it's rare in <b>Details</b>. A <i>whole car</i> 1 of 1 is the strongest; one that's unique only by color or package has the same trim somewhere else.</li>
+<li>Click <b>Download PDF</b> to save the list.</li>
+</ul>
+<p><b>Reset</b> puts the tab back to your Market Rarity Defaults (set in Settings). It doesn't remove files.</p>
+</section>
+
+<section data-g="Lease Sheets">
+<p>Builds printable lease sheet PDFs for each Walser store from the Dynamic Payments offers.</p>
+<p><b>Needs:</b> a Dynamic Payments file, plus a Tekion or vAuto report.</p>
+<h4>First time: set up your stores</h4>
+<ol>
+<li>Under <b>Walser Stores</b>, choose your store from <b>Choose a store…</b>.</li>
+<li>In <b>Stock # starts with (if applicable)</b>, type how that store's stock numbers start (for example <i>9H</i>). The tool usually fills this in for you. Leave it empty only if you have just one store; then that store gets every car no other store matches.</li>
+<li>If a store's stock numbers start more than one way, click <b>Add Stock #</b> for a second box.</li>
+<li>Click <b>Add store</b> for each additional store.</li>
+</ol>
+<p>Your stores are saved to your account, so you only do this once. If a message says some offer stock numbers <i>match no store rule and are left off</i>, those cars belong to a store you haven't added yet (or a stock # start is missing).</p>
+<h4>Choose what goes on the sheets</h4>
+<ul>
+<li><b>1 of 1s included?</b>: <b>Yes</b> marks Walser's 1 of 1s on the sheets.</li>
+<li><b>In Transit included?</b>: <b>Yes</b> includes cars that haven't arrived yet.</li>
+<li><b>Highlight Orange at</b>: cars this many days old or older are highlighted orange.</li>
+<li><b>Offers on the sheet</b>: tick which offer types to show (for example <b>First and Fees</b>, <b>10% MSRP</b>). The list comes from your offers file.</li>
+</ul>
+<h4>Check each store's card</h4>
+<p>Each store gets a card with its car count, page count and a table of every car and its payments.</p>
+<ul>
+<li>The <b>Check</b> column flags problems on a car: no online price, no age, or not found in the report.</li>
+<li><b>Drop Missing Cars?</b> (far right of the card's numbers): <b>Yes</b> keeps flagged cars in the table but leaves them off the PDFs. They're marked <i>Not printed</i>.</li>
+<li>Payments come straight from the offers file. The tool never recalculates them.</li>
+</ul>
+<h4>Download</h4>
+<ol>
+<li>On the store's card, click <b>Download PDF</b>.</li>
+<li>Choose <b>Full Page</b> (one table with every column) or <b>Split Page</b> (two tables side by side in smaller text, fewer pages).</li>
+<li>Click <b>Preview</b> to look first, or <b>Download</b> to save it.</li>
+</ol>
+<p><b>Reset</b> puts the tab back to your Lease Sheet Defaults (set in Settings). It doesn't remove files.</p>
+</section>
+
+<section data-g="Age Report">
+<p>Shows how long Walser's new cars have been in stock, by model and trim, and lists the ones getting old.</p>
+<p><b>Needs:</b> a Tekion or vAuto report.</p>
+<h4>Step by step</h4>
+<ol>
+<li>Under <b>Walser Stores</b>, choose a store from <b>Choose a store…</b> (and check <b>Stock # starts with</b>, as on Lease Sheets). Use <b>Add store</b> for more stores.</li>
+<li>Choose <b>In Transit included?</b> (<b>Yes</b> or <b>No</b>) and an <b>Age Breakout</b>: <b>Standard</b> age bands, or <b>Custom</b> to set your own.</li>
+<li>Click <b>Run</b>.</li>
+</ol>
+<p>The numbers at the top show <b>Cars in files</b>, <b>Dropped</b> and <b>In transit</b>, with the reasons cars were dropped. <i>In both reports (counted once)</i> means a car was in Tekion and vAuto and is only counted once, which is normal.</p>
+<h4>The sections</h4>
+<ul>
+<li><b>⚠ Watch List</b> (at the top): every car 60 days or older, oldest first, split into <b>Watch</b> (60–89 days), <b>Aged</b> (90–119) and <b>Critical</b> (120+), with total MSRP. Click a band to show only it, <b>All</b> to show every band, or <b>Hide</b> to fold the list away.</li>
+<li><b>Summary</b>: the store's totals.</li>
+<li><b>Age Breakout</b>: how many cars fall in each age band.</li>
+<li><b>Model Aging</b>: each model's age. Click a model (▸) to see its trims.</li>
+<li><b>Vehicle Report</b>: every car by model, then trim and age, oldest first. <b>Full</b>, <b>Last 8</b> or <b>Both</b> sets how VINs are shown. <b>Expand all</b> / <b>Collapse all</b> open or close every model.</li>
+</ul>
+<h4>Download</h4>
+<ol>
+<li>Click <b>Download</b>.</li>
+<li>If you ran more than one store, pick one store or both.</li>
+<li>Tick the parts you want (<b>Summary</b>, <b>Age Breakout</b>, <b>Model Aging</b>, <b>Watch List</b>, <b>Vehicle Report</b>) and click <b>Next</b>.</li>
+<li>For each part, choose its format (PDF, Excel, or PowerPoint where offered). Click <b>Preview</b> to check a part, then <b>Next</b>.</li>
+<li>On the last part, click <b>Download</b>. Parts with the same format are saved together: one PDF, one Excel workbook and one PowerPoint per store.</li>
+</ol>
+<p><b>Reset</b> puts the tab back to your Age Report Defaults (set in Settings). It doesn't remove files.</p>
+</section>
+
+<section data-g="Settings">
+<p>Settings decide how things <b>start</b>. You can always change them again on the tab itself. Changes in a Settings tile take effect when you click its <b>Save</b>. A tile with changes you haven't saved shows <i>Unsaved changes</i>.</p>
+<h4>Default Settings</h4>
+<ul>
+<li><b>Lease Sheet Defaults</b>: what Lease Sheets starts with (1 of 1s, In Transit, Drop missing cars, Highlight Orange at, Stock # boxes, offers, and <b>Starting stores</b>).</li>
+<li><b>Market Rarity Defaults</b>: the starting Age cutoff, Page, Cars and Scarce Range. Leave the cutoff on <b>Choose…</b> to pick it every time.</li>
+<li><b>Age Report Defaults</b>: the starting stores, Age Breakout, In Transit, VIN display, which parts are ticked in Download, and each part's starting format.</li>
+</ul>
+<p>A tab's <b>Reset</b> button goes back to these defaults.</p>
+<h4>Layout &amp; Rules</h4>
+<ul>
+<li><b>Tiles: Open or Collapsed</b>: which sections start open (▲) or closed (▼) on each tab, including this guide.</li>
+<li><b>Comparison Rules</b>: extra rules for 1 of 1s on Dealer Comparison and Market Rarity. <b>Next or previous model year counts as a match</b>: <b>Yes</b> means a 2027 isn't a 1 of 1 if another group has the same setup as a 2026 or 2028. <b>Packages that never make a car unique</b>: packages listed here are ignored when deciding 1 of 1s. Changing these changes your results, so change them only if you mean to.</li>
+</ul>
+<h4>Name Matches</h4>
+<p><b>Saved Name Matches</b> lists every <b>Same</b> / <b>Not the same</b> choice you've made, by automaker. They're applied automatically every time you compare that brand. <b>Clear Saved Memory</b> erases them.</p>
+</section>
+
+<section data-g="Database">
+<p>The lists the tool reads from: Walser's models and trims, and the option and color codes. You can look things up and make your own edits here.</p>
+<h4>Your edits</h4>
+<ul>
+<li>Your changes apply right away and are kept as <b>your own</b>. Other people don't see them.</li>
+<li>They stay when the tool is updated. If an update adds new trims or codes, you get those too.</li>
+</ul>
+<h4>Models &amp; Trims</h4>
+<ol>
+<li>Open <b>Models / Trims</b> with its ▼ button, then open an automaker.</li>
+<li>To edit one model, click <b>Trims</b> on its row. A window opens with the model's trims. To add one, type it in <b>Add trims</b> and click <b>Add</b>. To remove one, click the <b>×</b> next to it. Tick <b>Pickup</b> if the model is a pickup (pickups are also compared on Cab Style and Bed Length). <b>Remove model</b> deletes the whole model. Click <b>Save</b> when you're done, or <b>Close</b> to leave without saving.</li>
+<li>To add new models to an automaker, click <b>Add models</b> on the automaker's row.</li>
+</ol>
+<p>Walser's trim names are the standard: other dealers' names are matched to these.</p>
+<h4>Option Codes</h4>
+<ul>
+<li><b>Domestic</b> brands (Buick, GMC, Chevrolet, Jeep, Ram…) use <b>option codes</b>: packages, engines, drivetrains and so on.</li>
+<li><b>Import</b> brands (Honda, Hyundai, Kia, Toyota…) use <b>color codes</b>.</li>
+</ul>
+<p>Open <b>Domestic</b> or <b>Import</b>, then a brand's Codes list to add, edit or remove codes. When File Upload shows <b>⚠ Undefined Color Codes</b> (or Option Codes), naming them there adds them here.</p>
+<p><b>Audit</b> (top right) downloads an Excel copy of the Database lists. Tick the lists you want (or <b>All</b>) and click <b>Download</b>.</p>
+</section>
+
+<section data-g="What's New, Questions and Fixes">
+<ul>
+<li><b>What's New</b> (top right, under <i>Last Updated</i>) shows what was added and fixed in the latest update. A pink dot next to it means there's something you haven't looked at yet.</li>
+<li><b>Something looks wrong?</b> Check these first:
+<ul>
+<li>Are all your files from the <b>same day</b>?</li>
+<li>Does every dealer on File Upload have the right <b>Group</b>, with Walser's stores in <b>Walser</b>?</li>
+<li>Did you work through <b>Similar Names to Review</b> on Dealer Comparison?</li>
+<li>On Lease Sheets and Age Report, does each store have the right <b>Stock # starts with</b>?</li>
+<li>Are there <b>⚠ Undefined</b> codes on File Upload to name?</li>
+</ul></li>
+<li><b>A tab disappeared?</b> A file it needs was removed. Upload it again, then use <b>Open Tabs</b>.</li>
+<li><b>Everything is gone after closing the page?</b> Files are never saved. Upload them again; your settings and edits are still there.</li>
+<li>Still stuck? Contact the person who manages the tool.</li>
+</ul>
+</section>

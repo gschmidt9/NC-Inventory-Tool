@@ -1,0 +1,12 @@
+{
+ "added": [
+  "How To Use: a short, step-by-step guide to every tab, starting with a Quick Start. It also lists where to get each file (Tekion, vAuto, Fullpath and the website scrape).",
+  "Full Reference: the yellow button on How To Use opens a searchable list of common questions, plus the full details for each tab.",
+  "Help on every tab: a yellow Help button at the top right opens help for that tab. Its green Quick Start button shows the short steps.",
+  "A new look for pop-up windows, to match the rest of the tool."
+ ],
+ "fixed": [
+  "File Upload no longer mentions the File Map, which isn't part of your version.",
+  "The Database description no longer mentions dealers and stores, which aren't shown in your version."
+ ]
+}

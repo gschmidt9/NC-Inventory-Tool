@@ -1,0 +1,10 @@
+{
+ "added": [
+  "Open tabs with the + at the end of the tab bar, and close them with the \u00d7 on each tab. The Open Tabs button on File Upload is gone.",
+  "Database: Audit now lets you pick which lists to download, and Upload takes an edited Audit file back, so you can make a lot of changes at once in Excel."
+ ],
+ "fixed": [
+  "File Upload is less cluttered: shorter summary, a slimmer undefined-codes bar, and Import / Domestic now always comes from the Database.",
+  "The Database tab no longer shows the long note at the top."
+ ]
+}

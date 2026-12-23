@@ -1,0 +1,46 @@
+<style>
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:96px;background:transparent}
+.seg button[aria-pressed=true]{background:var(--navy2);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:18px}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;min-width:0}
+.box h3{font-size:18px;margin-bottom:10px}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0;font-size:15px}
+.box table{font-size:13px}.box td,.box th{white-space:normal}
+.big{font-family:Archivo,sans-serif;font-size:34px;font-weight:800;line-height:1}
+.kpis{display:flex;flex-wrap:wrap;gap:22px}.kpis div span{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+.subtabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:26px 0 0}
+.subtabs button{border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--mute);min-height:42px}
+.subtabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 -3px 0 #4d8dff}
+.subtabs button small{font-weight:500;margin-left:6px;opacity:.75}
+.pane{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:14px;background:var(--card)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.tools input,.tools select{min-height:40px;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.dt{max-height:65vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.dt td{white-space:nowrap}.dt td.w{white-space:normal;min-width:220px}
+textarea{width:100%;min-height:130px;font:14px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rv .btns{display:flex;flex-wrap:wrap;gap:6px}.rv button{min-height:36px;font-size:13px;padding:0 10px}
+.lab{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;color:#141a26;white-space:nowrap}
+.lab.Walser{background:#FFF200}.lab.WL{background:#ffe680}.lab.Shared{background:#c9d4ea}.lab.All{background:#d9d9d9}.lab.GL{background:#ffb4a8}.lab.Group{background:#8a94a6}
+.finder{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+.finder .subtabs{margin:0;padding:8px 8px 0;background:var(--card);overflow-x:auto;flex-wrap:nowrap}
+.finder .subtabs button{white-space:nowrap}
+.finder .pane{border:0;border-radius:0}
+.subtabs button.chk{color:#ffb46b}
+</style>
+<section class="band" id="view-dealer-comparison" hidden>
+  <div class="row" style="justify-content:space-between;align-items:flex-end;gap:16px">
+    <div><h2 style="font-size:28px">Dealer Comparison</h2><p class="saved" style="margin:6px 0 0">Walser against every other group in your Dealer Data Upload, with the same rules as your comparison script.</p></div>
+    <div class="row">
+      <span class="saved">Brand type</span>
+      <div class="seg" role="group" aria-label="Brand type"><button type="button" data-brand="domestic">Domestic</button><button type="button" data-brand="import">Import</button></div>
+    </div>
+  </div>
+  <div id="cmpout"></div>
+</section>
+<section class="band" id="view-one-of-one-finder" hidden>
+  <h2 style="font-size:28px">1 of 1 Finder</h2>
+  <p class="saved" style="margin:6px 0 0">Vehicles no other group has, from the Dealer Comparison. One tab per dealer, plus the ones to check by eye.</p>
+  <div id="fout"></div>
+</section>

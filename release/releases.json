@@ -1,0 +1,232 @@
+[
+ {
+  "version": "1.0",
+  "date": "12/17/2026",
+  "live": false,
+  "notes": [
+   "First user version.",
+   "Developer-only tabs (File Map, Version History) are left out; the Database is read-only for users."
+  ],
+  "codes": 1232,
+  "dealers": 80,
+  "file": "release-1.0.json",
+  "userVersion": "1797520025-f117"
+ },
+ {
+  "version": "1.1",
+  "date": "12/17/2026",
+  "live": false,
+  "notes": [
+   "Database tab added, read-only: look through everything, add new option or color codes, and download an Audit.",
+   "Saved Name Matches moved to Settings, where you can edit them.",
+   "Version number moved to the top right of the header."
+  ],
+  "codes": 1232,
+  "dealers": 80,
+  "file": "release-1.1.json",
+  "userVersion": "1797520892-4827"
+ },
+ {
+  "version": "1.2",
+  "date": "12/17/2026",
+  "live": false,
+  "notes": [
+   "Database tab shown as a plain tab, without the color bar above it."
+  ],
+  "codes": 1232,
+  "dealers": 80,
+  "file": "release-1.2.json",
+  "userVersion": "1797521019-4934"
+ },
+ {
+  "version": "1.3",
+  "date": "12/17/2026",
+  "live": false,
+  "notes": [
+   "Option and color codes can now be added, edited and deleted in each brand's Codes list (with Recently deleted to undo). The rest of the Database stays read-only."
+  ],
+  "codes": 1232,
+  "dealers": 80,
+  "file": "release-1.3.json",
+  "userVersion": "1797521519-7cef"
+ },
+ {
+  "version": "1.4",
+  "date": "12/17/2026",
+  "live": false,
+  "notes": [
+   "Deleting a code is now Remove: it's only hidden for you and stays in the tool. The Removed list in each Codes pop-up brings any removed code back."
+  ],
+  "codes": 1232,
+  "dealers": 80,
+  "file": "release-1.4.json",
+  "userVersion": "1797535378-4d26"
+ },
+ {
+  "version": "1.5",
+  "date": "12/21/2026",
+  "live": false,
+  "notes": [
+   "One File Upload for every file. Drop in Tekion, vAuto, Dynamic Payments and dealer pulls together, and each tab uses what it needs.",
+   "Walser files for the same store are combined by VIN, so each car counts once.",
+   "Lease Sheets: a Lease Mi/Yr column, tax wording that follows the offers file, a Drop Missing Cars switch on each store, and split sheets that never cut numbers.",
+   "Market Rarity: Scarce in Market with a Scarce Range, a Color Combos tile and a Reset button.",
+   "Dealer Comparison: Top 10 Walser now shows how Walser is priced against the vAuto market (Lowest / Highest vs Market).",
+   "Similar Names to Review is shorter: models and trims are checked by VIN, and short color names are matched when only one color fits.",
+   "Works in narrow windows: tabs wrap and nothing scrolls sideways."
+  ],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-1.5.json",
+  "userVersion": "1797886274-7010"
+ },
+ {
+  "version": "1.6",
+  "date": "12/21/2026",
+  "live": false,
+  "notes": [
+   "Competitor colors match better: a plain color like \"Green\" is matched using vAuto's color groups too (Robust Emerald Pearl is a Green), so it isn't matched to the wrong color.",
+   "Walser cars that only had vAuto's plain color (\"White\", \"Red\") now get their full color name when only one fits.",
+   "Coon Rapids cars Tekion lists as Draft with location In Transit now count as In Transit, like Brooklyn Park's."
+  ],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-1.6.json",
+  "userVersion": "1797889627-dfff"
+ },
+ {
+  "version": "1.7",
+  "date": "12/21/2026",
+  "live": false,
+  "notes": [
+   "Age Report fix: a car in both the Tekion and the vAuto report now counts once (it was counted twice). Counts, bands, MSRP totals and the Watch List are correct again.",
+   "Age Report: one Download button for the whole report. Pick one store or both, then any of Summary, Age Breakout, Model Aging, Watch List (with its labels) and Vehicle Report (Full or Split page), then PDF, Excel or PowerPoint. The PDF puts everything you picked in one file per store.",
+   "Age Report: the Watch List now sits above Results."
+  ],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-1.7.json",
+  "userVersion": "1797890506-2b24"
+ },
+ {
+  "version": "1.8",
+  "date": "12/21/2026",
+  "live": false,
+  "notes": [
+   "Age Report Download: after picking the parts, each part gets its own step to choose its format (PDF, Excel or PowerPoint where it fits), then everything downloads together.",
+   "Summary, Age Breakout and Model Aging can now be saved to Excel too. Parts with the same format are saved together: one PDF, one Excel workbook and one PowerPoint per store.",
+   "Settings \u203a Age Report Defaults: each part has a starting format."
+  ],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-1.8.json",
+  "userVersion": "1797890828-cf9a"
+ },
+ {
+  "version": "2.0",
+  "date": "12/22/2026",
+  "live": false,
+  "notes": [
+   "Open Tabs: the tool now starts with How To Use, File Upload, Settings and Database. Once a file is uploaded, the Open Tabs button on File Upload lets you open or close Dealer Comparison, Market Rarity, Lease Sheets and Age Report.",
+   "A tab can only be opened once its files are loaded; the picker says what\u2019s missing. If you remove a tab\u2019s files, that tab closes. Clear Files closes every opened tab.",
+   "Database: Models / Trims can now be edited (models, trims, other trim names and the pickup setting), the same way as option and color codes. Your edits are kept as your own and stay through new releases.",
+   "Database now shows Models & Trims and Option Codes across the full page.",
+   "\"Dealer Data Upload\" is now called File Upload everywhere."
+  ],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-2.0.json",
+  "userVersion": "1797950471-d4fe",
+  "added": [
+   "The tool now starts with How To Use, File Upload, Settings and Database. The work tabs (Dealer Comparison, Market Rarity, Lease Sheets, Age Report) open only when you need them.",
+   "A tab can only be opened once its files are loaded, and it says what's missing. If you remove a tab's files, that tab closes. Clear Files closes every opened tab.",
+   "Database: Models / Trims can now be edited (models, trims, other trim names and the pickup setting), the same way as option and color codes. Your edits are kept as your own and stay through new releases."
+  ],
+  "fixed": [
+   "Database now shows Models & Trims and Option Codes across the full page.",
+   "\"Dealer Data Upload\" is now called File Upload everywhere."
+  ]
+ },
+ {
+  "version": "2.1",
+  "date": "12/22/2026",
+  "live": false,
+  "notes": [
+   "A What's New button under Last Updated at the top. It shows what was added and fixed in the latest update. A pink dot next to it means there's something you haven't looked at yet; it goes away once you open it."
+  ],
+  "added": [
+   "A What's New button under Last Updated at the top. It shows what was added and fixed in the latest update. A pink dot next to it means there's something you haven't looked at yet; it goes away once you open it."
+  ],
+  "fixed": [],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-2.1.json",
+  "userVersion": "1797956209-b47c"
+ },
+ {
+  "version": "2.2",
+  "date": "12/22/2026",
+  "live": false,
+  "notes": [
+   "How To Use: a short, step-by-step guide to every tab, starting with a Quick Start. It also lists where to get each file (Tekion, vAuto, Fullpath and the website scrape).",
+   "Full Reference: the yellow button on How To Use opens a searchable list of common questions, plus the full details for each tab.",
+   "Help on every tab: a yellow Help button at the top right opens help for that tab. Its green Quick Start button shows the short steps.",
+   "A new look for pop-up windows, to match the rest of the tool.",
+   "File Upload no longer mentions the File Map, which isn't part of your version.",
+   "The Database description no longer mentions dealers and stores, which aren't shown in your version."
+  ],
+  "added": [
+   "How To Use: a short, step-by-step guide to every tab, starting with a Quick Start. It also lists where to get each file (Tekion, vAuto, Fullpath and the website scrape).",
+   "Full Reference: the yellow button on How To Use opens a searchable list of common questions, plus the full details for each tab.",
+   "Help on every tab: a yellow Help button at the top right opens help for that tab. Its green Quick Start button shows the short steps.",
+   "A new look for pop-up windows, to match the rest of the tool."
+  ],
+  "fixed": [
+   "File Upload no longer mentions the File Map, which isn't part of your version.",
+   "The Database description no longer mentions dealers and stores, which aren't shown in your version."
+  ],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-2.2.json",
+  "userVersion": "1797963755-895d"
+ },
+ {
+  "version": "2.3",
+  "date": "12/22/2026",
+  "live": true,
+  "notes": [
+   "Open tabs with the + at the end of the tab bar, and close them with the \u00d7 on each tab. The Open Tabs button on File Upload is gone.",
+   "Database: Audit now lets you pick which lists to download, and Upload takes an edited Audit file back, so you can make a lot of changes at once in Excel.",
+   "File Upload is less cluttered: shorter summary, a slimmer undefined-codes bar, and Import / Domestic now always comes from the Database.",
+   "The Database tab no longer shows the long note at the top."
+  ],
+  "added": [
+   "Open tabs with the + at the end of the tab bar, and close them with the \u00d7 on each tab. The Open Tabs button on File Upload is gone.",
+   "Database: Audit now lets you pick which lists to download, and Upload takes an edited Audit file back, so you can make a lot of changes at once in Excel."
+  ],
+  "fixed": [
+   "File Upload is less cluttered: shorter summary, a slimmer undefined-codes bar, and Import / Domestic now always comes from the Database.",
+   "The Database tab no longer shows the long note at the top."
+  ],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-2.3.json",
+  "userVersion": "1797965022-ff2d"
+ },
+ {
+  "version": "2.4",
+  "date": "12/22/2026",
+  "live": true,
+  "notes": [
+   "Report a Problem: a button at the top (next to What's New) to tell us when something goes wrong. Type your name and what happened; details about what you were doing are added for you. Check Status shows every reported problem and whether it's Open, Fixed or Unable to be fixed, so you can see if it's already been reported."
+  ],
+  "added": [
+   "Report a Problem: a button at the top (next to What's New) to tell us when something goes wrong. Type your name and what happened; details about what you were doing are added for you. Check Status shows every reported problem and whether it's Open, Fixed or Unable to be fixed, so you can see if it's already been reported."
+  ],
+  "fixed": [],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-2.4.json",
+  "userVersion": "1797971304-8ea4"
+ }
+]
