@@ -1,0 +1,10 @@
+# build outputs (rebuilt by build.py)
+app/dist/index.html
+app/dist_preview/
+app/dist_user/
+release/release-preview.json
+# library copies inside each release build (same as app/dist/lib)
+release/builds/*/lib/
+__pycache__/
+*.pyc
+.DS_Store
