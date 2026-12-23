@@ -1,6 +1,0 @@
-{
-  // Cloudflare Worker settings: serve the standalone app in the site/ folder as a plain website.
-  "name": "nc-inventory-tool",
-  "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" }
-}
