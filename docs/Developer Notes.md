@@ -137,6 +137,15 @@ else:
 - **Reports:** by email to gschmidt@walser.com, subject "New Car Inventory Tool problem (tab)". Check Status and Review need app Phase 2.
 - **Database changes from analysts:** they download an Audit with their edits and email it. You upload it in the developer version's Database tab.
 
+## Help search (built 12/23)
+- It searches every question, every Full Reference section ("Everything about …") and every Quick Start, through `fqIndex()`.
+- **Synonyms:** `FQ_SYN` in `index.src.html`, 31 groups that you approved. Searching any word in a group also finds the others. Edit that list to add words analysts use.
+- **Typo forgiveness:** words of 4+ letters match with one wrong letter, 7+ letters with two (same first letter). If nothing matches, it retries looser.
+- **Ranking:** results that match more of your words come first, then title matches over body text, and your own word over a synonym.
+- **Layout:** the Full Reference shows one "Best matches" list. A tab's Help shows that tab first, then "Other tabs". When you're not searching, both look the same as before.
+- **Highlights** show in the list and the answer, and the answer scrolls to the first one.
+- **No results:** "No exact match. These might help:" with the closest topics, plus **Can't find it? Report a Problem** (user version and app only), which opens the report with "Couldn't find in Help: [search]" filled in.
+
 ## What feeds what (replaces the File Map and Tab Map, removed 12/23)
 The tabs are hidden. Their code is still in `index.src.html` (renderMap, renderTabMap, ROUTES, tmLinks) and can be deleted later. The File Map's On/Off routes stay at their defaults, which is what every user build has always used.
 
@@ -171,5 +180,6 @@ Tekion also feeds File Upload's undefined-codes check. Older lease sheets give L
 - **v2.1 (12/22/2026):** the What's New button. User artifact version 1797956209-b47c (button restyled the same day, no version change); Database snapshot 817. The archived build is in release/builds/2.1. You can roll back to v2.0 (1797950471-d4fe).
 - **v2.2 (12/22/2026):** the How To Use guide, Full Reference window, Help buttons, new pop-up look and two text fixes. User artifact version 1797963755-895d (File Upload decluttered, then Database Upload and Audit choices for users the same day, no version change; the first v2.2 was 1797962193-2237); Database snapshot 817. The archived build is in release/builds/2.2. You can roll back to v2.1 (1797956209-b47c).
 - **v2.3 (12/22/2026):** + / × tabs, Audit choices and Upload for users, and What's New history. User artifact version 1797965022-ff2d; Database snapshot 817. The archived build is in release/builds/2.3. You can roll back to v2.2 (1797963755-895d).
+- **v2.5** (12/23/2026, released, not yet published): better Help search. Genesis is held back from the snapshot, and the user build only lists automakers that are in its snapshot. First release for the GitHub app.
 - **v2.4 touch-up** (12/23/2026): the app's Help explains email reports (no Check Status) and says settings are saved in this browser. The developer version dropped the File Map and Tab Map and got Open App ↗.
 - **v2.4** (12/22/2026): Report a Problem (Report Problem / Check Status) and the owner-only Review tab. db rules declared on the user version first. User version 1797971304-8ea4.

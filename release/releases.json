@@ -228,5 +228,23 @@
   "dealers": 80,
   "file": "release-2.4.json",
   "userVersion": "1797971304-8ea4"
+ },
+ {
+  "version": "2.5",
+  "date": "12/23/2026",
+  "live": false,
+  "notes": [
+   "Better Help search. It looks through every question, the Full Reference and the Quick Start steps, understands everyday words (for example \"print\" finds downloads) and small typos, shows the best matches first, and highlights your words. A tab's Help shows that tab's answers first. If nothing matches, it suggests topics and lets you report what you couldn't find."
+  ],
+  "added": [
+   "Better Help search. It looks through every question, the Full Reference and the Quick Start steps, understands everyday words (for example \"print\" finds downloads) and small typos, shows the best matches first, and highlights your words. A tab's Help shows that tab's answers first. If nothing matches, it suggests topics and lets you report what you couldn't find."
+  ],
+  "fixed": [
+   "Help now explains that Report a Problem opens an email, and that your settings save in this browser."
+  ],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-2.5.json",
+  "target": "app"
  }
 ]

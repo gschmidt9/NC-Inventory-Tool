@@ -76,8 +76,10 @@ What's next, what's decided, and what's already done. Last reorganized 12/22/202
     - **Models and trims:** by model year. A model or trim turns Yellow when it was last seen only on a model year two or more years old.
     - **Dealers:** not tracked, or a long 180-day window.
 
-### Better search in Help (added 12/23)
-- You want the search in the Help window (and Full Reference) to work better. Details still to plan.
+### Better search in Help – built 12/23 (goes out with the next Release)
+- Searches all questions, Full Reference sections and Quick Starts, with your approved synonym list, typo forgiveness, best match first and highlights.
+- A tab's Help searches that tab first, then other tabs.
+- No results shows the closest topics and **Can't find it? Report a Problem**, filled in with the search.
 
 ### Standalone app (started 12/23)
 - **Goal:** a usability test outside Claude, open to Walser employees with Walser Microsoft accounts.

@@ -55,6 +55,7 @@ button.primary{background:var(--navy2);color:#fff;border-color:transparent}butto
 @media (max-width:1599px){html{zoom:.9}}
 @media (max-width:1279px){html{zoom:.85}}
 .appx{display:none}html.ncapp .appx{display:inline}html.ncapp .noappx{display:none}
+.fqres{display:flex;flex-direction:column;gap:2px}.fqlab{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--mute)}.fqlab i{width:7px;height:7px;border-radius:50%;display:inline-block}.faq mark{background:#facc1540;color:#fef9c3;border-radius:3px;padding:0 1px}.fqnone{margin:6px 10px 4px;color:#fcd34d;font-size:13px;font-weight:600}.fqq.fqcant{margin-top:12px;border:1px dashed var(--line);color:#fca5a5}.fqq.fqcant b{color:#f87171}
 </style>
 </head>
 <body>
@@ -1119,34 +1120,118 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-gd]'
 // ---- Full Reference window: search, topics grouped by tab (each group's box opens that tab's full reference), answer on the right ----
 const FAQ_G = [['Start Here', 'Start Here', '#94a3b8'], ['File Upload', 'File Upload', '#3b82f6'], ['Dealer Comparison', 'Dealer Comparison', '#14b8a6'], ['Market Rarity', 'Market Rarity', '#a855f7'], ['Lease Sheets', 'Lease Sheets', '#f97316'], ['Age Report', 'Age Report', '#eab308'], ['Settings', 'Settings', '#22c55e'], ['Database', 'Database', '#f472b6'], ['Troubleshooting', "What's New", '#ef4444']];
 const fqCol = g => (FAQ_G.find(f => f[0] === g) || [])[2] || '#3b82f6';
-let FQ = { q: '', sel: null, only: null };
+let FQ = { q: '', sel: null, only: null, hl: [] };
 const fqGroups = () => FQ.only ? FAQ_G.filter(f => f[0] === FQ.only) : FAQ_G;
 function faqData() { const Q = [...$('#faqsrc').content.querySelectorAll('section[data-q]')].map((x, i) => ({ i, t: x.dataset.t, q: x.dataset.q, h: x.innerHTML, txt: (x.dataset.q + ' ' + x.textContent).toLowerCase() }));
   const R = [...$('#refsrc').content.querySelectorAll('section[data-g]')]; return { Q, ref: g => { const r = R.find(x => x.dataset.g.startsWith(FAQ_G.find(f => f[0] === g)[1])); return r ? r.innerHTML : ''; } }; }
-function faqOpen(only) { FQ = { q: '', sel: only ? 'g:' + only : null, only: only || null }; $('#mbox').classList.add('faqbox');
+function faqOpen(only) { FQ = { q: '', sel: only ? 'g:' + only : null, only: only || null, hl: [] }; $('#mbox').classList.add('faqbox');
   $('#mbox').innerHTML = `<div class="fqhead"><h3 id="mtitle" class="ptitle">${only ? 'Help: ' + esc(only) : 'Full Reference'}</h3><p class="saved" style="margin:4px 0 0">${only ? `Everything about ${esc(only)}, and its common questions. The full guide for every tab is under How To Use \u203a Full Reference.` : 'Search or pick a question. To read everything about one tab, pick it below.'}</p></div>
     <div class="fqtabs" id="fqtabs"${only ? ' hidden' : ''}></div>
     <div class="faq"><div class="faql"><input id="fqs" type="search" placeholder="Search, e.g. stock #, labels, PDF" aria-label="Search the Full Reference"><div id="fql"></div></div><div class="faqa" id="fqa"></div></div>
     <div class="acts">${only ? '<button class="qsbtn" id="fqquick">Quick Start</button>' : ''}<button id="mno">Close</button></div>`;
   modalGuard = null; $('#modal').hidden = false; $('#mno').onclick = () => { $('#mbox').classList.remove('faqbox'); closeModal(); };
   if (only) $('#fqquick').onclick = () => { FQ.sel = 'quick'; faqList(); faqShow(); };
-  $('#fqs').oninput = e => { FQ.q = e.target.value.trim().toLowerCase(); faqList(); }; faqList(); faqShow(); $('#fqs').focus(); }
+  $('#fqs').oninput = e => { FQ.q = e.target.value.trim().toLowerCase(); $('#fql').scrollTop = 0; faqList(); faqShow(true); }; faqList(); faqShow(); $('#fqs').focus(); }
+/* ---- Help search (12/23): searches every question, Full Reference section and Quick Start; synonyms, typo forgiveness, best match first, highlights ---- */
+const FQ_SYN = [
+  ['print', 'download', 'export', 'save', 'pdf', 'excel', 'powerpoint'],
+  ['car', 'vehicle', 'unit', 'vin', 'stock', 'stock number', 'stock #'],
+  ['price', 'pricing', 'msrp', 'internet price', 'online price'],
+  ['lease', 'payment', 'offer', 'finance', 'apr', 'monthly', 'dynamic payments'],
+  ['color', 'colour', 'paint', 'exterior', 'interior', 'color code'],
+  ['option', 'options', 'option code', 'package', 'pkg'],
+  ['missing', 'undefined', 'unknown', 'blank', 'not showing', 'left out'],
+  ['store', 'dealership', 'rooftop', 'location'],
+  ['dealer', 'competitor', 'competition', 'other dealer', 'group', 'market'],
+  ['rare', '1 of 1', 'one of one', 'unique', 'only one', 'market rarity'],
+  ['age', 'aged', 'days in stock', 'days on lot', 'old inventory', 'age report'],
+  ['upload', 'file', 'import', 'add file', 'drop'],
+  ['tekion', 'dms', 'vehicle inventory', 'inventory export'],
+  ['vauto', 'nc inventory tool', 'price audit'],
+  ['fullpath', 'dynamic payments', 'offers file'],
+  ['scrape', 'website', 'website file', 'pull', 'dealer file'],
+  ['trim', 'model', 'level', 'name'],
+  ['match', 'same name', 'similar names', 'rename', 'review'],
+  ['delete', 'remove', 'clear', 'reset', 'undo'],
+  ['settings', 'default', 'start', 'layout'],
+  ['database', 'list', 'codes list', 'trims list'],
+  ['tab', 'page', 'screen', 'window'],
+  ['lease sheet', 'split sheet', 'sheet'],
+  ['in transit', 'transit', 'pipeline', 'inbound', 'on the way', 'draft'],
+  ['error', 'broken', 'bug', 'wrong', 'not working', 'problem'],
+  ['watch list', 'watchlist', 'tracked'],
+  ['walser', 'our stores', 'our cars'],
+  ['domestic', 'gm', 'chevy', 'chevrolet', 'buick', 'gmc', 'ford', 'cjdr', 'jeep', 'ram', 'dodge', 'chrysler'],
+  ['import', 'hyundai', 'genesis', 'kia', 'toyota', 'honda', 'nissan', 'mazda', 'subaru'],
+  ['stock # starts with', 'stock prefix', 'prefix', 'store rule'],
+  ['pickup', 'truck', 'cab', 'bed']];
+const FQ_STOP = new Set(['a', 'an', 'the', 'is', 'are', 'to', 'of', 'for', 'in', 'on', 'my', 'i', 'it', 'do', 'does', 'how', 'what', 'why', 'where', 'when', 'can', 'and', 'or', 'with', 'from', 'this', 'that', 'be', 'not']);
+const fqNorm = s => String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ');
+const fqEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const fqRe = t => new RegExp('(^|[^a-z0-9])' + fqEsc(t).replace(/ /g, '\\s+'), 'i');
+function fqLev(a, b, max) { if (Math.abs(a.length - b.length) > max) return max + 1; let p = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const c = [i]; let lo = i; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (c[j] < lo) lo = c[j]; } if (lo > max) return max + 1; p = c; } return p[b.length]; }
+let FQ_IDX = null;
+function fqIndex() { if (FQ_IDX) return FQ_IDX; const { Q } = faqData(), items = [];
+  Q.forEach(x => items.push({ kind: 'q', t: x.t, title: x.q, sel: x.i, body: fqNorm(x.txt) }));
+  const R = [...$('#refsrc').content.querySelectorAll('section[data-g]')], G = [...$('#guidesrc').content.querySelectorAll('section[data-g]')];
+  FAQ_G.forEach(([g, start]) => { const r = R.find(x => x.dataset.g.startsWith(start)), k = G.find(x => x.dataset.g.startsWith(start));
+    if (r) items.push({ kind: 'ref', t: g, title: 'Everything about ' + g, sel: 'g:' + g, body: fqNorm(r.textContent) });
+    if (k) items.push({ kind: 'quick', t: g, title: 'Quick Start: ' + g, sel: 'k:' + g, body: fqNorm(k.textContent) }); });
+  items.forEach(it => { it.tl = fqNorm(it.title); it.words = [...new Set((it.tl + ' ' + it.body).match(/[a-z0-9#]+/g) || [])]; }); return (FQ_IDX = items); }
+function fqConcepts(q) { let s = ' ' + fqNorm(q).replace(/[^a-z0-9# ]/g, ' ') + ' '; const out = [];
+  FQ_SYN.forEach(gr => gr.filter(t => t.includes(' ')).sort((a, b) => b.length - a.length).forEach(t => { const re = new RegExp(' ' + fqEsc(t) + ' '); if (re.test(s)) { s = s.replace(re, ' '); out.push({ word: t, terms: gr.slice() }); } }));
+  s.split(' ').filter(w => w && !FQ_STOP.has(w)).forEach(w => { const gr = FQ_SYN.find(g2 => g2.includes(w) || (w.length > 3 && g2.includes(w.replace(/s$/, '')))); out.push({ word: w, terms: gr ? [...new Set([w].concat(gr))] : [w] }); });
+  return out; }
+function fqScore(it, C, loose) { let score = 0, hit = 0; const used = [];
+  C.forEach(c => { let best = 0;
+    c.terms.forEach(t => { const own = t === c.word, re = fqRe(t); if (re.test(it.tl)) { best = Math.max(best, own ? 3 : 2.2); used.push(t); } else if (re.test(it.body)) { best = Math.max(best, own ? 1 : 0.7); used.push(t); } });
+    if (!best && c.word.length >= (loose ? 3 : 4) && !/[0-9#]/.test(c.word)) { const max = loose ? 2 : c.word.length >= 7 ? 2 : 1;
+      const f = it.words.find(w => w.length > 2 && w[0] === c.word[0] && fqLev(c.word, w, max) <= max); if (f) { best = it.tl.includes(f) ? 1.5 : 0.5; used.push(f); } }
+    if (best) { hit++; score += best; } });
+  if (it.kind === 'q') score += 0.3; return { hit, score, used }; }
+function fqSearch(q, loose) { const C = fqConcepts(q); if (!C.length) return { C, R: [] };
+  const R = fqIndex().map(it => Object.assign({ it }, fqScore(it, C, loose))).filter(r => r.hit).sort((a, b) => b.hit - a.hit || b.score - a.score);
+  return { C, R }; }
+function fqMark(text, terms) { let h = esc(text); if (!terms.length) return h; const re = new RegExp('(' + [...new Set(terms)].sort((a, b) => b.length - a.length).map(t => fqEsc(esc(t)).replace(/ /g, '\\s+')).join('|') + ')', 'gi'); return h.replace(re, '<mark>$1</mark>'); }
+function fqHighlight(root, terms) { if (!root || !terms.length) return; const re = new RegExp('(^|[^a-z0-9])(' + [...new Set(terms)].sort((a, b) => b.length - a.length).map(t => fqEsc(t).replace(/ /g, '\\s+')).join('|') + ')', 'gi');
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+  nodes.forEach(n => { const v = n.nodeValue; re.lastIndex = 0; if (!re.test(v)) return; re.lastIndex = 0; const f = document.createDocumentFragment(); let last = 0, m;
+    while ((m = re.exec(v))) { const s0 = m.index + m[1].length; f.appendChild(document.createTextNode(v.slice(last, s0))); const mk = document.createElement('mark'); mk.textContent = m[2]; f.appendChild(mk); last = s0 + m[2].length; if (m[0].length === 0) re.lastIndex++; }
+    f.appendChild(document.createTextNode(v.slice(last))); n.parentNode.replaceChild(f, n); });
+  const first = root.querySelector('mark'); if (first) first.scrollIntoView({ block: 'center' }); }
+const FQ_KIND = { q: 'Question', ref: 'Reference', quick: 'Quick Start' };
+function fqResultBtn(r) { const it = r.it, on = FQ.sel === it.sel, attr = it.kind === 'q' ? `data-fqq="${it.sel}"` : it.kind === 'ref' ? `data-fqg="${esc(it.t)}"` : `data-fqk="${esc(it.t)}"`;
+  return `<button class="fqq fqres${on ? ' on' : ''}" style="--acc:${fqCol(it.t)}" ${attr}><span>${fqMark(it.title, r.used)}</span><span class="fqlab"><i style="background:${fqCol(it.t)}"></i>${esc(it.t)} · ${FQ_KIND[it.kind]}</span></button>`; }
+function fqSearchList() { let { R } = fqSearch(FQ.q), near = false;
+  if (!R.length) { R = fqSearch(FQ.q, true).R; near = true; }
+  FQ.hl = [...new Set(R.flatMap(r => r.used))];
+  const can = EDITION === 'user' ? `<button class="fqq fqcant" id="fqcant">Can't find it? <b>Report a Problem</b></button>` : '';
+  if (!R.length) { const sug = fqIndex().filter(it => it.kind === 'ref' && (FQ.only ? it.t === FQ.only : ['Start Here', 'Troubleshooting'].includes(it.t))).map(it => ({ it, used: [] }));
+    return `<p class="fqnone">No exact match. These might help:</p>${sug.map(fqResultBtn).join('')}${can}`; }
+  R = R.slice(0, 40); const head = near ? '<p class="fqnone">No exact match. These might help:</p>' : '';
+  if (FQ.only) { const mine = R.filter(r => r.it.t === FQ.only), other = R.filter(r => r.it.t !== FQ.only);
+    return head + (mine.length ? `<p class="fqgh">${esc(FQ.only)}</p>${mine.map(fqResultBtn).join('')}` : '') + (other.length ? `<p class="fqgh">Other tabs</p>${other.map(fqResultBtn).join('')}` : '') + can; }
+  return head + `<p class="fqgh">Best matches</p>${R.map(fqResultBtn).join('')}` + can; }
 function faqList() { const { Q } = faqData(), w = FQ.q.split(/\s+/).filter(Boolean), hit = x => w.every(k => x.txt.includes(k));
   const html = fqGroups().map(([g]) => { const qs = Q.filter(x => x.t === g && hit(x)), gm = w.length && w.every(k => g.toLowerCase().includes(k)); if (w.length && !qs.length && !gm) return '';
     const shown = (gm || FQ.only) && !qs.length && !w.length ? Q.filter(x => x.t === g) : gm && !qs.length ? Q.filter(x => x.t === g) : qs;
     return `<div class="fqg">${FQ.only ? `<button class="fqq fqall${FQ.sel === 'g:' + g ? ' on' : ''}" style="--acc:${fqCol(g)}" data-fqg="${esc(g)}">Everything about ${esc(g)}</button>` : ''}<p class="fqgh">${FQ.only ? 'Common questions' : esc(g)}</p>${shown.map(x => `<button class="fqq${FQ.sel === x.i ? ' on' : ''}" style="--acc:${fqCol(x.t)}" data-fqq="${x.i}">${esc(x.q)}</button>`).join('')}</div>`; }).join('');
   $('#fqtabs').innerHTML = fqGroups().map(([g, , c]) => `<button class="fqtab" style="--acc:${c}" data-fqg="${esc(g)}" aria-pressed="${FQ.sel === 'g:' + g}">${esc(g)}</button>`).join('');
-  const L = $('#fql'), top = L.scrollTop; L.innerHTML = html || '<p class="saved" style="padding:8px">No topics match. Try a shorter word.</p>'; L.scrollTop = top; }
-function faqShow() { const { Q, ref } = faqData(), a = $('#fqa'); if (!a) return;
+  const L = $('#fql'), top = L.scrollTop; if (FQ.q) { L.innerHTML = fqSearchList(); return; } FQ.hl = []; L.innerHTML = html; L.scrollTop = top; }
+function faqShow(keep) { const { Q, ref } = faqData(), a = $('#fqa'); if (!a) return; if (keep && FQ.sel == null) return;
   if (FQ.sel == null) { a.innerHTML = '<p class="saved">Pick a question on the left, or a tab button above for everything about that tab.</p>'; return; }
   const qb = $('#fqquick'); if (qb) qb.setAttribute('aria-pressed', FQ.sel === 'quick');
   if (FQ.sel === 'quick') { const G = [...$('#guidesrc').content.querySelectorAll('section[data-g]')].find(x => x.dataset.g.startsWith(FQ.only)); a.style.setProperty('--acc', fqCol(FQ.only));
     a.innerHTML = `<p class="fqt">Quick Start</p><h4 class="fqh">${esc(FQ.only)}</h4><div class="gdbody">${G ? G.innerHTML : ''}</div><p class="saved" style="margin-top:14px">This is the short version from How To Use. Pick <b>Everything about ${esc(FQ.only)}</b> on the left for the full reference.</p>`; a.scrollTop = 0; return; }
+  if (typeof FQ.sel === 'string' && FQ.sel.startsWith('k:')) { const g = FQ.sel.slice(2), G = [...$('#guidesrc').content.querySelectorAll('section[data-g]')].find(x => x.dataset.g.startsWith((FAQ_G.find(f => f[0] === g) || [g, g])[1])); a.style.setProperty('--acc', fqCol(g));
+    a.innerHTML = `<p class="fqt">Quick Start</p><h4 class="fqh">${esc(g)}</h4><div class="gdbody">${G ? G.innerHTML : ''}</div>`; a.scrollTop = 0; fqHighlight(a, FQ.q ? FQ.hl || [] : []); return; }
   if (typeof FQ.sel === 'string') { const g = FQ.sel.slice(2); a.style.setProperty('--acc', fqCol(g)); a.innerHTML = `<p class="fqt">Full reference</p><h4 class="fqh">${esc(g)}</h4><div class="gdbody">${ref(g)}</div>`; }
   else { const x = Q[FQ.sel]; a.style.setProperty('--acc', fqCol(x.t)); a.innerHTML = `<p class="fqt">${esc(x.t)}</p><h4 class="fqh">${esc(x.q)}</h4><div class="gdbody">${x.h}</div>`; }
-  a.scrollTop = 0; }
-document.addEventListener('click', e => { const g = e.target.closest('[data-fqg]'), q = e.target.closest('[data-fqq]'); if (!g && !q) return;
-  FQ.sel = g ? 'g:' + g.dataset.fqg : +q.dataset.fqq; faqList(); faqShow(); });
+  a.scrollTop = 0; if (FQ.q) fqHighlight(a, FQ.hl || []); }
+document.addEventListener('click', e => { if (e.target.closest('#fqcant')) { const q = $('#fqs') ? $('#fqs').value.trim() : ''; $('#mbox').classList.remove('faqbox'); modalGuard = null; $('#modal').hidden = false; rpForm(); const m = $('#rpmsg'); if (m) { m.value = "Couldn't find in Help: " + q + '\n\n'; m.focus(); } return; }
+  const g = e.target.closest('[data-fqg]'), q = e.target.closest('[data-fqq]'), k = e.target.closest('[data-fqk]'); if (!g && !q && !k) return;
+  FQ.sel = g ? 'g:' + g.dataset.fqg : k ? 'k:' + k.dataset.fqk : +q.dataset.fqq; faqList(); faqShow(); });
 // ---- What's New (user version only): this release's Added / Fixed notes, with a dot until the user opens it ----
 const wnKey = () => RELEASE ? RELEASE.version + '|' + RELEASE.date : '';
 // ---- Report a Problem (user version) and the owner-only Review tab ----
@@ -3571,6 +3656,8 @@ function finderPdf(t) {   // one dealer's 1 of 1s, or (t.rare) the Rare list for
 // ---- saved name matches (Settings) ----
 let svOpen = false, dlOpen = false, stOpen = false, ldOpen = false, skOpen = false, saveNote = '';   // Saved Name Matches starts collapsed each time Settings opens
 const AUTOMAKERS = ['Buick GMC', 'Chevrolet', 'CJDR', 'Ford', 'Genesis', 'Honda', 'Hyundai', 'Kia', 'Mazda', 'Nissan', 'Subaru', 'Toyota'];
+/* a release only lists the automakers its Database snapshot has (so an automaker held back from a release stays out of users' lists) */
+if (RELEASE && RELEASE.db) { const inRel = new Set([].concat(RELEASE.db.codeAutos || [], RELEASE.db.trimAutos || [], (RELEASE.db.walser || []).map(g => g[0]))); if (inRel.size) for (let i = AUTOMAKERS.length - 1; i >= 0; i--) if (!inRel.has(AUTOMAKERS[i])) AUTOMAKERS.splice(i, 1); }
 const mLines = t => String(t || '').split(/\r?\n/).map(x => x.trim()).filter(x => /:\s*".+?"\s*=\s*".+?"/.test(x) && !x.replace(/^[- ]+/, '').startsWith('['));
 function savedFor(brands) { const out = []; (brands || []).forEach(b => ((S.saved || {})[b] || []).forEach(l => { if (!out.includes(l)) out.push(l); })); return out; }
 function allMatches(brands) { const box = mLines(S.matches), sv = savedFor(brands).filter(l => !box.includes(l)); return sv.concat(box).join('\n'); }
