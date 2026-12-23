@@ -622,7 +622,7 @@ Each button shows how many cars it holds.</li>
 <li><b>Something broken?</b> Click the red <b>Report a Problem</b> button (top right, next to What's New):
 <ul>
 <li><b>Check Status</b> first. It lists every reviewed problem, open ones first, so you can see if yours is already there. Each shows <b>Open</b>, <b>Fixed</b> or <b>Unable to be fixed</b>; "Unable to be fixed" comes with a reason.</li>
-<li>If it's not there, click <b>Report Problem</b>, type your name and what went wrong, and click <b>Send</b>. The version, the tab you're on, your file names, stores and any errors are added for you. Your name is remembered on that computer. If it can't send, it offers to open an email instead.</li>
+<li>If it's not there, click <b>Report Problem</b>, type your name and what went wrong, and click <b>Send</b>. The version, the tab you're on, your file names, stores and any errors are added for you. If it can't send, it offers to open an email instead.</li>
 </ul></li>
 </ul>
 </section>
@@ -1254,7 +1254,7 @@ function rpOpen() {
     <div class="opts"><button class="opt" id="rpnew">Report Problem<small>Describe what went wrong. Details about what you were doing are added for you.</small></button><button class="opt" id="rpstat">Check Status<small>See every reported problem and whether it's been fixed.</small></button></div>
     <div class="acts"><button id="mno">Close</button></div></div>`;
   modalGuard = null; $('#modal').hidden = false; $('#mno').onclick = closeModal; $('#rpnew').onclick = rpForm; $('#rpstat').onclick = rpStatus; }
-function rpForm() { const x = rpCtx(); let nm = ''; try { nm = localStorage.getItem('ncit.reporterName') || ''; } catch (e) {}
+function rpForm() { const x = rpCtx(), nm = ''; try { localStorage.removeItem('ncit.reporterName'); } catch (e) {}   // name isn't remembered; clears any name saved by v2.6
   const li = (k, v) => `<li><b>${esc(k)}:</b> ${v.length ? esc(v.join(', ')) : '<span class="saved">none</span>'}</li>`;
   $('#mbox').innerHTML = `<div data-rp><h3 id="mtitle">Report Problem</h3>
     <label for="rpname">Your name</label><input id="rpname" type="text" value="${esc(nm)}" placeholder="First and last name" style="width:100%;box-sizing:border-box">
@@ -1264,7 +1264,6 @@ function rpForm() { const x = rpCtx(); let nm = ''; try { nm = localStorage.getI
   $('#mno').onclick = rpOpen; if (window.NCIT_APP && !window.NCIT_APP.w3fKey) $('#myes').textContent = 'Open email'; $('#rpname').focus();
   $('#myes').onclick = async () => { const name = $('#rpname').value.trim(), msg = $('#rpmsg').value.trim();
     if (!name) { $('#merr').textContent = 'Type your name.'; $('#rpname').focus(); return; } if (!msg) { $('#merr').textContent = 'Describe what went wrong.'; $('#rpmsg').focus(); return; }
-    try { localStorage.setItem('ncit.reporterName', name); } catch (e) {}
     $('#myes').disabled = true; $('#merr').textContent = 'Sending…';
     if (window.NCIT_APP) { const A = window.NCIT_APP, cut = (v, n) => { v = v.join(', '); return v.length > n ? v.slice(0, n) + '…' : v; };
       const subject = 'New Car Inventory Tool problem (' + x.tab + ')', details = 'Version: ' + x.ver + '\nTab: ' + x.tab + '\nFiles: ' + (cut(x.files, 300) || 'none') + '\nStores: ' + (cut(x.stores, 200) || 'none') + '\nErrors recorded: ' + (cut(x.errs, 400) || 'none');
@@ -2798,7 +2797,7 @@ const DOMESTIC_DEF = new Set(['Buick GMC', 'Chevrolet', 'CJDR', 'Ford']);
 const isDomestic = b => (S.brandType && S.brandType[b]) ? S.brandType[b] === 'Domestic' : DOMESTIC_DEF.has(b);
 const DOMESTIC = { has: isDomestic };
 const t3Open = new Set();   // Top 3 groups start collapsed
-let rvTab = null, rvOpen = false, resOpen = true, lvTab = 'L3', lvOpen = false;   // Similar names + Known Name Matches share one toggle (start collapsed); the results tabs have their own (start open)
+let rvTab = null, rvOpen = false, dpOpen = false, resOpen = true, lvTab = 'L3', lvOpen = false;   // Similar names + Known Name Matches share one toggle (start collapsed); the results tabs have their own (start open)
 let COMP = null, COMP_MR = null, COMP_ERR = '', CMP_BRAND = null, cmpT = null, cmpTab = 'summary', fTab = null, fView = 'fresh', cmpShow = {}, lastSig = '';
 function cmpInputs(k) {   // k: 'cmp' (Dealer Comparison) or 'mr' (Market Rarity); none = every compare file, for the brand
   const all = PULLS.filter(p => p.parsed), pulls = k ? all.filter(p => !p._rt || p._rt[k]) : all;
@@ -3175,6 +3174,7 @@ function breakup(R) {
       ${R.PKG ? tile(mbTrim ? esc(mbTrim) + ' Packages' : mbModel ? esc(mbModel) + ' Packages' : 'Packages', pk.length ? `<p class="saved" style="margin:4px 0 8px">${withPk} of ${tpick.length} cars list packages. Top 10 by how many cars have each package; common packages are left out.</p>${pk.slice(0, 10).map(([p, n]) => `<div class="mmbar"><span>${esc(p)}</span><div><i style="width:${Math.max(3, n / pkMax * 100)}%;background:${mmc(0)}"></i></div><b>${n}</b></div>`).join('')}${pk.length > 10 ? `<p class="saved" style="margin:6px 0 0">Top 10 of ${pk.length} packages.</p>` : ''}` : '<p class="saved">No packages listed for these cars.</p>', who, 'mbpk') : ''}
     </div>`;
 }
+$('#cmpout').addEventListener('click', e => { if (e.target.closest('#dpbtn')) { dpOpen = !dpOpen; renderCompare(); return; } });   // Data Notes: Review / Hide
 $('#cmpout').addEventListener('click', e => {
   if (cmpTab !== 'models') return; const b = e.target.closest('[data-mbb],[data-bm],[data-bt],#mbclear,#mbtclear'); if (!b) return;
   if (b.id === 'mbclear') { mbModel = null; mbTrim = null; } else if (b.id === 'mbtclear') mbTrim = null;
