@@ -86,9 +86,13 @@ What's next, what's decided, and what's already done. Last reorganized 12/22/202
 ### Better search in Help (added 12/23)
 - You want the search in the Help window (and Full Reference) to work better. Details still to plan.
 
-### Standalone app, decide later (12/23)
-- Goals: easier access for anyone, better search and saving, and reports that reach you. Saving and Report a Problem already work in the artifact for Contributors. The real reason to move would be people who don't have a Claude seat (rollout still to decide), plus notifications (email or Teams) when a report comes in.
-- A standalone app needs hosting, Walser login, a database and IT approval. Decide after the artifact version is finished. The code is in a git repository either way (12/23).
+### Standalone app (started 12/23)
+- **Goal:** a usability test outside Claude, open to Walser employees with Walser Microsoft accounts.
+- **Phase 1 – built 12/23:** the user version as its own app (`site/`), hosted on Cloudflare Pages from the GitHub repository and locked with Cloudflare Access to @walser.com (email code). Saving is per browser. Report a Problem emails gschmidt@walser.com. Setup steps are in `docs/App Setup.md`.
+- **Phase 2:** Walser Microsoft login (most likely needs IT to register the app once), a database (Supabase, Firebase or Azure) for settings that follow you, the shared Database, Report a Problem with Check Status, and the Review tab. Mention to IT that settings, Database edits and reports would be stored there; inventory files never leave the computer.
+- **Phase 3:** email alerts for new reports, and better Help search.
+- The Claude artifacts keep running the whole time.
+- Code is in GitHub at gschmidt9/NC-Inventory-Tool. Claude can't push to it, because the org hasn't turned on GitHub for members, so updates go out as a zip you upload.
 
 ## Open questions and risks
 - **v1.4 users' removed codes:** codes users hid in v1.4 should carry over, likely as removal requests once step 5 exists.

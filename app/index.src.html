@@ -1177,11 +1177,16 @@ function rpForm() { const x = rpCtx(); let nm = ''; try { nm = localStorage.getI
     <label for="rpmsg">What went wrong?</label><textarea id="rpmsg" rows="5" placeholder="What were you doing, and what did you expect to happen?" style="width:100%;box-sizing:border-box"></textarea>
     <p class="saved" style="margin:12px 0 4px">These details are sent with your report:</p><ul class="rpctx">${li('Version', [x.ver])}${li('Tab', [x.tab])}${li('Files', x.files)}${li('Stores', x.stores)}${li('Errors recorded', x.errs)}</ul>
     <p class="err" id="merr"></p><div class="acts"><button id="mno">Back</button><button class="primary" id="myes">Send</button></div></div>`;
-  $('#mno').onclick = rpOpen; $('#rpname').focus();
+  $('#mno').onclick = window.NCIT_APP ? closeModal : rpOpen; if (window.NCIT_APP) { $('#mno').textContent = 'Close'; $('#myes').textContent = 'Open email'; } $('#rpname').focus();
   $('#myes').onclick = async () => { const name = $('#rpname').value.trim(), msg = $('#rpmsg').value.trim();
     if (!name) { $('#merr').textContent = 'Type your name.'; $('#rpname').focus(); return; } if (!msg) { $('#merr').textContent = 'Describe what went wrong.'; $('#rpmsg').focus(); return; }
     try { localStorage.setItem('ncit.reporterName', name); } catch (e) {}
     $('#myes').disabled = true; $('#merr').textContent = 'Sending…';
+    if (window.NCIT_APP) { const A = window.NCIT_APP, cut = (v, n) => { v = v.join(', '); return v.length > n ? v.slice(0, n) + '…' : v; };
+      const body = 'From: ' + name + '\n\n' + msg.slice(0, 1200) + '\n\n----\nVersion: ' + x.ver + '\nTab: ' + x.tab + '\nFiles: ' + (cut(x.files, 300) || 'none') + '\nStores: ' + (cut(x.stores, 200) || 'none') + '\nErrors recorded: ' + (cut(x.errs, 400) || 'none');
+      location.href = 'mailto:' + A.reportTo + '?subject=' + encodeURIComponent('New Car Inventory Tool problem (' + x.tab + ')') + '&body=' + encodeURIComponent(body);
+      $('#mbox').innerHTML = `<div data-rp><h3 id="mtitle">Almost done</h3><p style="margin:8px 0 0">Your email app should have opened with the report filled in. Click <b>Send</b> there to finish.</p><p class="saved" style="margin:10px 0 0">Nothing opened? Email <b>${esc(A.reportTo)}</b> and describe the problem.</p><div class="acts"><button class="primary" id="mno">Close</button></div></div>`;
+      $('#mno').onclick = closeModal; return; }
     try { const c = await rpDb(); if (!c) throw new Error('none');
       const d = c.db.collection('reports').doc(c.id), snap = await d.get(), items = ((snap.exists && snap.data().items) || []).slice();
       items.push(Object.assign({ id: c.id.slice(-6) + '-' + Date.now().toString(36), name: name.slice(0, 80), msg: msg.slice(0, 4000), at: new Date().toISOString() }, x));
@@ -1211,7 +1216,7 @@ async function renderReview() { const L = $('#rvlist'); if (!L) return; L.innerH
       <div data-rvnote${k === 'unable' ? '' : ' hidden'}><label>Response (users see this)</label><textarea rows="2" style="width:100%;box-sizing:border-box" placeholder="Why it can't be fixed">${esc(st.note || '')}</textarea></div><p class="err" data-rverr></p></div>`; }).join('') : '<p class="saved">No problems reported yet.</p>'; }
 document.addEventListener('change', e => { const s = e.target.closest('[data-rvs]'); if (!s) return; const card = s.closest('.rvrep'); card.querySelector('[data-rvnote]').hidden = s.value !== 'unable'; });
 document.addEventListener('click', async e => {
-  if (e.target.id === 'rpbtn') { rpOpen(); return; }
+  if (e.target.id === 'rpbtn') { if (window.NCIT_APP) { modalGuard = null; $('#modal').hidden = false; rpForm(); } else rpOpen(); return; }
   if (e.target.id === 'rvrefresh') { renderReview(); return; }
   const b = e.target.closest('[data-rvsave]'); if (!b) return; const card = b.closest('.rvrep'), rid = card.dataset.rid, s = card.querySelector('[data-rvs]').value, note = (card.querySelector('[data-rvnote] textarea') || {}).value || '', err = card.querySelector('[data-rverr]');
   if (s === 'unable' && !note.trim()) { err.textContent = 'Add a response: users see it with "Unable to be fixed".'; return; }

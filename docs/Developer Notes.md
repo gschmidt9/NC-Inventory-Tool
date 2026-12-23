@@ -120,6 +120,14 @@ else:
 - Once it's on GitHub: commit after each change. On **Release**, commit and tag `vX.Y-release`; on **Publish**, tag `vX.Y`.
 - Saved data (settings, Database, reports) stays in the artifacts' storage. Release files keep a Database snapshot.
 
+## Standalone app (Phase 1, built 12/23)
+- `python3 app/build.py --user --app --release release/release-X.Y.json --out site/index.html`, then copy `app/dist/lib` to `site/lib`.
+- `--app` adds `app/app-shim.js` before the other scripts. It sets `window.NCIT_APP = { reportTo: 'gschmidt@walser.com' }` and stands in for Claude's downloads (a normal browser download). Without Claude storage, saving falls back to this browser (`leasedesk.settings`).
+- Report a Problem in the app goes straight to the form, and **Open email** builds a mailto: to reportTo with the details. Check Status and Review need Phase 2.
+- Code paths check `window.NCIT_APP`; it's undefined in the Claude versions, so they're unchanged.
+- Hosting: Cloudflare Pages from GitHub, output folder `site`, with Cloudflare Access (emails ending in @walser.com, one-time PIN). See `docs/App Setup.md`.
+- Rebuild `site/` on every Release and Publish.
+
 ## Restore points
 - **pre-phase2** (12/21/2026): the developer version before Phase 2 started.
   - Developer artifact version **1797891345-e91f**. Republish it by putting `/home/claude/restore/pre-phase2/dev-index.html` back as index.html. If that folder is gone, recover the page from version 1797891345-e91f.

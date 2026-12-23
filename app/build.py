@@ -14,8 +14,12 @@ if '--user' in args:
     u = re.sub(r'<!--DEV-->.*?<!--/DEV-->', '', s, flags=re.S)
     js = json.dumps(rel, ensure_ascii=False).replace('</', '<\\/')
     u = re.sub(r'/\*EDITION\*/.*?/\*/EDITION\*/', lambda m: "const EDITION = 'user', RELEASE = " + js + ";", u, count=1, flags=re.S)
+    if '--app' in args:
+        # standalone app (outside Claude): downloads save straight to the computer, reports go by email
+        shim = open(ROOT + '/app/app-shim.js').read()
+        u = u.replace('<script src="lib/papaparse.min.js"></script>', '<script>\n' + shim + '\n</script>\n<script src="lib/papaparse.min.js"></script>', 1)
     out = args[args.index('--out') + 1]
     open(out, 'w').write(assemble(u))
-    print('user build', out, len(u))
+    print('app build' if '--app' in args else 'user build', out, len(u))
 else:
     open(ROOT + '/app/dist/index.html','w').write(assemble(s))
