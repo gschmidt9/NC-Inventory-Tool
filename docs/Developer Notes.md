@@ -134,8 +134,16 @@ else:
 - **Retired 12/23, not deleted:** the Claude user version (b3c379f3…) and the User Preview (03a18b5d…). They're no longer updated, and neither was shared with anyone. They can be deleted later.
 - **Release:** Claude builds `site/` and the notes and sends a zip. You open `site/index.html` from it on your computer to check it; that's the preview.
 - **Publish:** you upload the zip's contents to GitHub, and the app updates in 1–2 minutes. Claude logs the release in `release/releases.json`.
+- **GitHub Releases (from 12/23):** after each Publish, make a Release on GitHub with tag `vX.Y`, the notes Claude gives you, and the version's zip attached (the .zip file itself). Releases so far: v2.4 (from the v2.4.3 zip) and v2.5.
+- **Rolling back:** Releases › download that version's zip › unzip › upload its contents to the repository. The app goes back to that version, Database snapshot included, in 1–2 minutes. Analysts' own edits stay in their browsers. Afterward, tell Claude, so the next build starts from the right place.
 - **Reports:** by email to gschmidt@walser.com, subject "New Car Inventory Tool problem (tab)". Check Status and Review need app Phase 2.
 - **Database changes from analysts:** they download an Audit with their edits and email it. You upload it in the developer version's Database tab.
+
+## Report a Problem, Check Status and Database Status (built 12/23, for v2.6)
+- **Sending:** `app/app-shim.js` holds `w3fKey` (the Web3Forms access key, public by design; free plan 250 reports a month, one recipient) and `repo`. With a key, **Send** posts to Web3Forms and the report arrives at the key's email. Without a key, or if sending fails, it offers **Open email** instead. A hidden checkbox catches bots.
+- **Check Status (app):** reads the public repository's **GitHub Issues**: open ones first, then ones closed in the last 60 days. Turn a real report into an Issue yourself. When you close it, add a label: **Fixed**, or **Unable to fix** (also matches "won't fix"). For "Unable to fix", your last comment shows as the response. No label on a closed Issue means Fixed. The list is cached for 2 minutes, and GitHub allows 60 lookups an hour per computer. Issue titles are public.
+- **Database Status** (top of the Database tab, user version and app): this update's counts per brand, what changed since the last release (from `changes` in the release file, worked out by `release/make_release.py`), and the person's own edits with **Download my edits**. That file has Audit-format sheets with only their changed rows, plus Removed and Dealer groups sheets. Upload it in the developer version; it skips sheets it doesn't know. The Settings tiles row is "Database Status" (starts collapsed).
+- **Making a release:** `python3 release/make_release.py X.Y MM/DD/YYYY notes.json <db_get file> --hold Genesis`, then the app build.
 
 ## Help search (built 12/23)
 - It searches every question, every Full Reference section ("Everything about …") and every Quick Start, through `fqIndex()`.
@@ -145,6 +153,20 @@ else:
 - **Layout:** the Full Reference shows one "Best matches" list. A tab's Help shows that tab first, then "Other tabs". When you're not searching, both look the same as before.
 - **Highlights** show in the list and the answer, and the answer scrolls to the first one.
 - **No results:** "No exact match. These might help:" with the closest topics, plus **Can't find it? Report a Problem** (user version and app only), which opens the report with "Couldn't find in Help: [search]" filled in.
+
+## Routing Map and Usage Map (developer version, built 12/23)
+- Both are drawn as trees by `treeSvg()`, in the style of vAuto's model tree.
+- **Routing Map:**
+  - **Files:** file → tab → what the tab takes. Click a tab box to turn that route On or Off (gray is Off, and locked routes show a lock). The developer version changes right away.
+  - **Database and Settings:** view-only.
+  - **Download routing file** saves `routing.json` with `routes` and `routeX`. Upload it to the repository's `site` folder. The app fetches `routing.json` when it opens: a 404 means standard routes, and when you're offline it keeps whatever it had. **Reset to standard** clears your changes, and then you'd delete `site/routing.json` on GitHub.
+- **Usage Map:**
+  - `learnUsage()` runs on every developer upload and records `S.usage` (saved with the developer settings):
+    - models and trims from Walser Tekion and vAuto rows (count, newest model year, last seen)
+    - every Tekion option and color code (`tekion.used`)
+    - other dealer files by dealer name
+  - Views: Models & Trims, Option & Color Codes, Dealers, one automaker at a time, with an "Idle only" filter.
+  - Idle means: trims not seen, or only on a model year two or more years old; codes not seen in 90 days; dealers not seen in 180 days.
 
 ## What feeds what (replaces the File Map and Tab Map, removed 12/23)
 The tabs are hidden. Their code is still in `index.src.html` (renderMap, renderTabMap, ROUTES, tmLinks) and can be deleted later. The File Map's On/Off routes stay at their defaults, which is what every user build has always used.
@@ -180,6 +202,7 @@ Tekion also feeds File Upload's undefined-codes check. Older lease sheets give L
 - **v2.1 (12/22/2026):** the What's New button. User artifact version 1797956209-b47c (button restyled the same day, no version change); Database snapshot 817. The archived build is in release/builds/2.1. You can roll back to v2.0 (1797950471-d4fe).
 - **v2.2 (12/22/2026):** the How To Use guide, Full Reference window, Help buttons, new pop-up look and two text fixes. User artifact version 1797963755-895d (File Upload decluttered, then Database Upload and Audit choices for users the same day, no version change; the first v2.2 was 1797962193-2237); Database snapshot 817. The archived build is in release/builds/2.2. You can roll back to v2.1 (1797956209-b47c).
 - **v2.3 (12/22/2026):** + / × tabs, Audit choices and Upload for users, and What's New history. User artifact version 1797965022-ff2d; Database snapshot 817. The archived build is in release/builds/2.3. You can roll back to v2.2 (1797963755-895d).
-- **v2.5** (12/23/2026, released, not yet published): better Help search. Genesis is held back from the snapshot, and the user build only lists automakers that are in its snapshot. First release for the GitHub app.
+- **v2.6** (12/23/2026, released, not yet published): Report a Problem sends with Web3Forms, Check Status from GitHub Issues, Database Status, and the app reads `site/routing.json`. Genesis is still held back.
+- **v2.5** (12/23/2026, published to the GitHub app): better Help search. Genesis is held back from the snapshot, and the user build only lists automakers that are in its snapshot. First release for the GitHub app.
 - **v2.4 touch-up** (12/23/2026): the app's Help explains email reports (no Check Status) and says settings are saved in this browser. The developer version dropped the File Map and Tab Map and got Open App ↗.
 - **v2.4** (12/22/2026): Report a Problem (Report Problem / Check Status) and the owner-only Review tab. db rules declared on the user version first. User version 1797971304-8ea4.

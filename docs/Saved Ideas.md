@@ -3,12 +3,22 @@
 What's next, what's decided, and what's already done. Last reorganized 12/22/2026.
 
 ## Where things stand
-- **Analysts use the GitHub app** (https://gschmidt9.github.io/NC-Inventory-Tool/site/), v2.4, decided 12/23. The Claude user version and User Preview are retired (kept, not updated).
+- **Analysts use the GitHub app** (https://gschmidt9.github.io/NC-Inventory-Tool/site/), v2.5 since 12/23 (Help search). Switched to the app 12/23. The Claude user version and User Preview are retired (kept, not updated).
 - **Developer version:** your workshop, the same as v2.4 plus the Genesis baseline. The File Map and Tab Map were removed 12/23.
 - **How updates reach users (updated 12/23):**
   - **"Release"** builds the update and the What's New notes, and sends a zip. You open `site/index.html` from it to preview.
   - **"Publish"** means you upload the zip to GitHub, and the app updates in 1–2 minutes.
 - **Version numbers:** a big step gets a new whole number (2.0). Smaller updates go up by a tenth (2.1, 2.2). Style-only touch-ups keep the same number.
+
+## Order from here (set 12/23)
+1. **New features (12/23):**
+   - **Built, going out in v2.6:** Report a Problem sends from the pop-up (Web3Forms), Check Status from GitHub Issues, Database Status on the Database tab.
+   - **Built, developer version:** Routing Map (tree style, On/Off, download a routing file for the app) and Usage Map (tree style, from your uploads).
+   - Walser Microsoft login was dropped for now: too many steps.
+2. **Cleanup:** delete the leftover File Map and Tab Map code, and the retired Claude artifacts once you're sure.
+3. **Genesis:** fill in models, trims and codes (needs a Genesis Tekion or vAuto file and the competitor dealers), then release it.
+4. **App Phase 2:** Walser login, shared saving, review board (needs IT).
+- **Dropped 12/23:** the "Using" line ("not imperative").
 
 ## Plan from here
 **Goal:** get the user version ready to use and show off first. The developer side can keep improving at its own pace after that.
@@ -64,7 +74,7 @@ What's next, what's decided, and what's already done. Last reorganized 12/22/202
 
 ### 7. Developer-only work, no deadline
 - **Tab Map and File Map – removed 12/23.** "What feeds what" is in the Developer Notes instead.
-- **"Using" line:** each tab in the developer version shows which files it's using, for example "Using: Bloomington offers, vAuto 12/16".
+- **"Using" line – dropped 12/23.**
 - **Full Review tab** (now in the user version, owner only; see Step 5):
   - Submissions grouped by brand or analyst, each with Accept, Decline (with a note) or Edit, then accept.
   - **Usage lights**, from the "last seen" date the user version records quietly at each upload:
@@ -76,7 +86,7 @@ What's next, what's decided, and what's already done. Last reorganized 12/22/202
     - **Models and trims:** by model year. A model or trim turns Yellow when it was last seen only on a model year two or more years old.
     - **Dealers:** not tracked, or a long 180-day window.
 
-### Better search in Help – built 12/23 (goes out with the next Release)
+### Better search in Help – Done (v2.5, 12/23)
 - Searches all questions, Full Reference sections and Quick Starts, with your approved synonym list, typo forgiveness, best match first and highlights.
 - A tab's Help searches that tab first, then other tabs.
 - No results shows the closest topics and **Can't find it? Report a Problem**, filled in with the search.

@@ -56,6 +56,9 @@ button.primary{background:var(--navy2);color:#fff;border-color:transparent}butto
 @media (max-width:1279px){html{zoom:.85}}
 .appx{display:none}html.ncapp .appx{display:inline}html.ncapp .noappx{display:none}
 .fqres{display:flex;flex-direction:column;gap:2px}.fqlab{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--mute)}.fqlab i{width:7px;height:7px;border-radius:50%;display:inline-block}.faq mark{background:#facc1540;color:#fef9c3;border-radius:3px;padding:0 1px}.fqnone{margin:6px 10px 4px;color:#fcd34d;font-size:13px;font-weight:600}.fqq.fqcant{margin-top:12px;border:1px dashed var(--line);color:#fca5a5}.fqq.fqcant b{color:#f87171}
+a.vhgh{display:inline-block;text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:#93c5fd;white-space:nowrap}a.vhgh:hover{border-color:#60a5fa;color:#dbeafe}
+.dbsth{margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.dbstd summary{cursor:pointer;color:#93c5fd;margin-top:6px;font-size:13.5px}
+.treewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;margin-bottom:16px}.treesvg{display:block;font-family:inherit}.tnode.tclick{cursor:pointer}.tnode.tclick:hover rect:first-of-type{stroke-width:2.5}
 </style>
 </head>
 <body>
@@ -346,8 +349,9 @@ input[type=text],input[type=number],.store select{padding-inline:8px!important;w
 <section data-t="Troubleshooting" data-q="My files are gone after I closed the page."><p>Files are never saved. Upload them again; your settings and edits are still there.</p></section>
 <section data-t="Troubleshooting" data-q="The results look wrong. What should I check?"><ul><li>Are all files from the <b>same day</b>?</li><li>Does every dealer on File Upload have the right <b>Group</b>, with Walser's stores in <b>Walser</b>?</li><li>Is <b>Similar Names to Review</b> done?</li><li>Does each store have the right <b>Stock # starts with</b>?</li><li>Are there <b>⚠ Undefined</b> codes on File Upload to name?</li></ul></section>
 <section data-t="Troubleshooting" data-q="What is the pink dot next to What's New?"><p>There's an update you haven't looked at yet. Click <b>What's New</b> to see what was added and fixed; the dot goes away.</p></section>
-<section data-t="Troubleshooting" data-q="What happens after I report a problem?"><p>Your report goes to the person who manages the tool by email. Fixes show up in <b>What's New</b> after the next update.</p></section>
-<section data-t="Troubleshooting" data-q="How do I report a problem?"><p>Click the red <b>Report a Problem</b> button at the top right, then <b>Report Problem</b>. Type your name and what went wrong, then click <b>Open email</b>. Your email app opens with the report filled in, including details about what you were doing; click <b>Send</b> there to finish.</p></section>
+<section data-t="Troubleshooting" data-q="What happens after I report a problem?"><p>Your report goes to the person who manages the tool. Once they've reviewed it, it shows under <b>Report a Problem › Check Status</b> as <b>Open</b>, and later as <b>Fixed</b> or <b>Unable to be fixed</b> (with a reason). Fixes also show up in <b>What's New</b> after the next update.</p></section>
+<section data-t="Troubleshooting" data-q="Has my problem already been reported?"><p>Click <b>Report a Problem</b>, then <b>Check Status</b>. It lists every reviewed problem: open ones first, then ones closed in the last 60 days. If yours is there, you don't need to report it again.</p></section>
+<section data-t="Troubleshooting" data-q="How do I report a problem?"><p>Click the red <b>Report a Problem</b> button at the top right, then <b>Report Problem</b>. Type your name and what went wrong, then click <b>Send</b>. Details about what you were doing are added for you. If it can't send (for example, you're offline), it offers to open an email instead. Check <b>Check Status</b> first to see if it's already been reported.</p></section>
 </template>
   <template id="refsrc">
 <section data-g="Start Here: What This Tool Does">
@@ -621,8 +625,8 @@ Each button shows how many cars it holds.</li>
 <li><b>Everything is gone after closing the page?</b> Files are never saved. Upload them again; your settings and edits are still there, on the same computer and browser.</li>
 <li><b>Something broken?</b> Click the red <b>Report a Problem</b> button (top right, next to What's New):
 <ul>
-<li>Type your name and what went wrong, and click <b>Open email</b>. The version, the tab you're on, your file names, stores and any errors are added for you. Your name is remembered on that computer.</li>
-<li>Your email app opens with the report filled in. Click <b>Send</b> there to finish. If nothing opens, email the person who manages the tool.</li>
+<li><b>Check Status</b> first. It lists every reviewed problem, open ones first, so you can see if yours is already there. Each shows <b>Open</b>, <b>Fixed</b> or <b>Unable to be fixed</b>; "Unable to be fixed" comes with a reason.</li>
+<li>If it's not there, click <b>Report Problem</b>, type your name and what went wrong, and click <b>Send</b>. The version, the tab you're on, your file names, stores and any errors are added for you. Your name is remembered on that computer. If it can't send, it offers to open an email instead.</li>
 </ul></li>
 </ul>
 </section>
@@ -774,7 +778,7 @@ button.small{min-height:34px;font-size:13px;padding:0 12px;white-space:nowrap;fl
   <div class="hrow" style="margin-bottom:16px;flex-wrap:nowrap;align-items:flex-start"><div style="flex:1;min-width:0"><h2 class="ptitle">Database</h2><p class="saved" style="margin:4px 0 0">Walser's saved reference data<!--DEV-->: dealers and stores, models and trims, name matches, and option and color codes<!--/DEV-->. The comparison, Market Rarity and lease sheets all read from here.</p></div><div class="row" style="gap:8px;flex-shrink:0;flex-wrap:nowrap"><button class="small gdref" data-help="Database">Help</button><button class="small" id="dbexp">Expand All</button><button class="small" id="dbcol">Collapse All</button><button class="small savebtn" id="dbaudit">Audit</button><button class="small primary" id="dbupload">Upload</button></div></div>
   <div class="sggrid">
     <div class="sgsec"><h3 class="sgroup">Dealers &amp; Stores</h3><div class="box" id="dealertile"></div><div class="box" id="storetile"></div><div class="box" id="stocktile"></div><!--DEV--><h3 class="sgroup">VIN Guide</h3><div class="box" id="vgtile"></div><!--/DEV--></div>
-    <div class="sgsec"><h3 class="sgroup">Models &amp; Trims</h3><div class="box" id="trimtile"></div><h3 class="sgroup">Option Codes</h3><div class="box" id="domtile"></div><div class="box" id="imptile"></div></div>
+    <div class="sgsec"><h3 class="sgroup" id="dbsthd">Database Status</h3><div class="box" id="dbsttile"></div><h3 class="sgroup">Models &amp; Trims</h3><div class="box" id="trimtile"></div><h3 class="sgroup">Option Codes</h3><div class="box" id="domtile"></div><div class="box" id="imptile"></div></div>
   </div>
 </section>
 <!--DEV--><section class="band" id="view-file-map" hidden>
@@ -790,9 +794,20 @@ button.small{min-height:34px;font-size:13px;padding:0 12px;white-space:nowrap;fl
   <div id="tmsvg" class="fmwrap"></div>
   <div id="tmlist" style="margin-top:16px"></div>
 </section><!--/DEV-->
+<section class="band" id="view-routing-map" hidden>
+  <div class="hrow"><div><h2 class="ptitle">Routing Map</h2><p class="saved" style="margin:4px 0 0">Which file feeds which tab, and what each tab takes from it. Click a tab box under a file to turn that route On or Off (gray is Off). The developer version changes right away. For the app, click <b>Download routing file</b> and upload it to the <code>site</code> folder on GitHub; the app picks it up in 1–2 minutes.</p></div>
+  <div class="row" style="gap:8px"><button class="small" id="rmreset">Reset to standard</button><button class="primary" id="rmdl">Download routing file</button></div></div>
+  <p class="saved" id="rmstate" style="margin:10px 0 0"></p><p class="saved" id="rmmsg"></p>
+  <div id="rmtree"></div>
+</section>
+<section class="band" id="view-usage-map" hidden>
+  <h2 class="ptitle">Usage Map</h2><p class="saved" style="margin:4px 0 12px">What your uploads in this developer version have used. Gray is Idle: a cleanup list, nothing is removed automatically. Hover a box for when it was last seen.</p>
+  <div class="row" id="umbar" style="gap:12px;align-items:center;margin-bottom:10px"></div><p id="umsum" style="margin:0 0 10px"></p>
+  <div id="umtree"></div>
+</section>
 <section class="band" id="view-versions" hidden>
   <h2 class="ptitle" style="margin-bottom:10px">Version History</h2>
-  <p class="saved" style="margin:0 0 14px">Every release of the user version, newest first. The live one is marked. To put the user version back to an earlier release, use Roll back and send the request to Claude in chat; the tool can't change the user version by itself.</p>
+  <p class="saved" style="margin:0 0 14px">Every release, newest first. The live one is marked. To put the app back to an earlier release, click <b>Roll back on GitHub</b>: it opens that release on GitHub. Download its zip, unzip it, and upload the contents to the repository. Releases before v2.4 were for the old Claude version and can't be rolled back to.</p>
   <div id="vhout"></div>
 </section><!--/DEV-->
 <section class="band" id="view-one-of-one-finder" hidden>
@@ -1000,9 +1015,11 @@ const TOOLS = [
   { id: 'settings', name: 'Settings' },
   { id: 'database', name: 'Database' },
   { id: 'review', name: 'Review', owner: true },
-  { id: 'versions', name: 'Version History' }].filter(x => EDITION === 'user' ? !['file-map', 'tab-map', 'versions'].includes(x.id) : !x.user);   // developer: no How To Use; user: no File Map or Version History
+  { id: 'routing-map', name: 'Routing Map' },
+  { id: 'usage-map', name: 'Usage Map' },
+  { id: 'versions', name: 'Version History' }].filter(x => EDITION === 'user' ? !['file-map', 'tab-map', 'routing-map', 'usage-map', 'versions'].includes(x.id) : !x.user);   // developer: no How To Use; user: no File Map or Version History
 function renderTabs() { const shown = TOOLS.filter(x => (x.id !== 'review' || (EDITION === 'user' && IS_OWNER)) && (EDITION !== 'user' || !WORK_TABS.includes(x.id) || OPEN_TABS.has(x.id)));
-  const TACC = { 'how-to-use': '#94a3b8', 'file-upload': '#3b82f6', 'dealer-comparison': '#14b8a6', 'one-of-one-finder': '#a855f7', 'lease-sheets': '#f97316', 'age-report': '#eab308', settings: '#22c55e', database: '#f472b6', review: '#f87171', 'file-map': '#a78bfa', 'tab-map': '#c084fc', versions: '#818cf8' };
+  const TACC = { 'routing-map': '#c084fc', 'usage-map': '#facc15', 'how-to-use': '#94a3b8', 'file-upload': '#3b82f6', 'dealer-comparison': '#14b8a6', 'one-of-one-finder': '#a855f7', 'lease-sheets': '#f97316', 'age-report': '#eab308', settings: '#22c55e', database: '#f472b6', review: '#f87171', 'file-map': '#a78bfa', 'tab-map': '#c084fc', versions: '#818cf8' };
   const UX = EDITION === 'user', tab = x => `<a href="#${x.id}" style="--acc:${TACC[x.id] || '#3b82f6'}" ${x.id === CUR ? 'aria-current="page"' : ''}${UX && WORK_TABS.includes(x.id) ? ' class="tclosable"' : ''}>${esc(x.name)}${x.id === 'review' && RP_OPEN ? `<small class="rvcount">${RP_OPEN}</small>` : ''}${x.soon ? `<small>(${esc(x.soon)})</small>` : ''}${UX && WORK_TABS.includes(x.id) ? `<span class="tx" data-tclose="${x.id}" role="button" title="Close ${esc(x.name)}" aria-label="Close ${esc(x.name)}">\u00d7</span>` : ''}</a>`, SETUP = EDITION === 'user' ? [] : ['file-map', 'tab-map', 'versions'];   // the color bar is for the developer tabs only
   const plus = UX && OPEN_TABS.size < WORK_TABS.length ? `<button class="tplus" id="tplus"${ALLF.length ? '' : ' disabled'} title="${ALLF.length ? 'Open a tab' : 'Upload a file to open tabs'}" aria-label="Open a tab">+</button>` : '', main = shown.filter(x => !SETUP.includes(x.id)), cut = main.findIndex(x => x.id === 'settings');
   $('#tabs').innerHTML = main.map(tab).join('') + plus + (shown.some(x => SETUP.includes(x.id)) ? `<span class="tgrp" title="${EDITION === 'user' ? 'Database (read-only)' : 'Developer: File Map, Tab Map and Version History'}">${shown.filter(x => SETUP.includes(x.id)).map(tab).join('')}</span>` : '');   /* Settings and Database share a bar */
@@ -1026,6 +1043,8 @@ function route() {
   $('#view-database').hidden = t.id !== 'database'; if (t.id === 'database') { svOpen = false; dlOpen = false; stOpen = false; skOpen = false; vgOpen = false; renderSettings(); }
   $('#view-file-map').hidden = t.id !== 'file-map'; if (t.id === 'file-map') renderMap();
   if ($('#view-tab-map')) { $('#view-tab-map').hidden = t.id !== 'tab-map'; if (t.id === 'tab-map') renderTabMap(); }
+  if ($('#view-routing-map')) { $('#view-routing-map').hidden = t.id !== 'routing-map'; if (t.id === 'routing-map') renderRoutingMap(); }
+  if ($('#view-usage-map')) { $('#view-usage-map').hidden = t.id !== 'usage-map'; if (t.id === 'usage-map') renderUsageMap(); }
   $('#view-versions').hidden = t.id !== 'versions'; if (t.id === 'versions') renderVersions();
   $('#mode').hidden = t.id !== 'lease-sheets';
   $('#view-soon').hidden = true;
@@ -1260,17 +1279,23 @@ function rpForm() { const x = rpCtx(); let nm = ''; try { nm = localStorage.getI
     <label for="rpname">Your name</label><input id="rpname" type="text" value="${esc(nm)}" placeholder="First and last name" style="width:100%;box-sizing:border-box">
     <label for="rpmsg">What went wrong?</label><textarea id="rpmsg" rows="5" placeholder="What were you doing, and what did you expect to happen?" style="width:100%;box-sizing:border-box"></textarea>
     <p class="saved" style="margin:12px 0 4px">These details are sent with your report:</p><ul class="rpctx">${li('Version', [x.ver])}${li('Tab', [x.tab])}${li('Files', x.files)}${li('Stores', x.stores)}${li('Errors recorded', x.errs)}</ul>
-    <p class="err" id="merr"></p><div class="acts"><button id="mno">Back</button><button class="primary" id="myes">Send</button></div></div>`;
-  $('#mno').onclick = window.NCIT_APP ? closeModal : rpOpen; if (window.NCIT_APP) { $('#mno').textContent = 'Close'; $('#myes').textContent = 'Open email'; } $('#rpname').focus();
+    <input id="rpbot" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0"><p class="err" id="merr"></p><div class="acts"><button id="mno">Back</button><button class="primary" id="myes">Send</button></div></div>`;
+  $('#mno').onclick = rpOpen; if (window.NCIT_APP && !window.NCIT_APP.w3fKey) $('#myes').textContent = 'Open email'; $('#rpname').focus();
   $('#myes').onclick = async () => { const name = $('#rpname').value.trim(), msg = $('#rpmsg').value.trim();
     if (!name) { $('#merr').textContent = 'Type your name.'; $('#rpname').focus(); return; } if (!msg) { $('#merr').textContent = 'Describe what went wrong.'; $('#rpmsg').focus(); return; }
     try { localStorage.setItem('ncit.reporterName', name); } catch (e) {}
     $('#myes').disabled = true; $('#merr').textContent = 'Sending…';
     if (window.NCIT_APP) { const A = window.NCIT_APP, cut = (v, n) => { v = v.join(', '); return v.length > n ? v.slice(0, n) + '…' : v; };
-      const body = 'From: ' + name + '\n\n' + msg.slice(0, 1200) + '\n\n----\nVersion: ' + x.ver + '\nTab: ' + x.tab + '\nFiles: ' + (cut(x.files, 300) || 'none') + '\nStores: ' + (cut(x.stores, 200) || 'none') + '\nErrors recorded: ' + (cut(x.errs, 400) || 'none');
-      location.href = 'mailto:' + A.reportTo + '?subject=' + encodeURIComponent('New Car Inventory Tool problem (' + x.tab + ')') + '&body=' + encodeURIComponent(body);
-      $('#mbox').innerHTML = `<div data-rp><h3 id="mtitle">Almost done</h3><p style="margin:8px 0 0">Your email app should have opened with the report filled in. Click <b>Send</b> there to finish.</p><p class="saved" style="margin:10px 0 0">Nothing opened? Email <b>${esc(A.reportTo)}</b> and describe the problem.</p><div class="acts"><button class="primary" id="mno">Close</button></div></div>`;
-      $('#mno').onclick = closeModal; return; }
+      const subject = 'New Car Inventory Tool problem (' + x.tab + ')', details = 'Version: ' + x.ver + '\nTab: ' + x.tab + '\nFiles: ' + (cut(x.files, 300) || 'none') + '\nStores: ' + (cut(x.stores, 200) || 'none') + '\nErrors recorded: ' + (cut(x.errs, 400) || 'none');
+      const mail = () => { location.href = 'mailto:' + A.reportTo + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('From: ' + name + '\n\n' + msg.slice(0, 1200) + '\n\n----\n' + details);
+        $('#mbox').innerHTML = `<div data-rp><h3 id="mtitle">Almost done</h3><p style="margin:8px 0 0">Your email app should have opened with the report filled in. Click <b>Send</b> there to finish.</p><p class="saved" style="margin:10px 0 0">Nothing opened? Email <b>${esc(A.reportTo)}</b> and describe the problem.</p><div class="acts"><button class="primary" id="mno">Close</button></div></div>`; $('#mno').onclick = closeModal; };
+      if (!A.w3fKey) { mail(); return; }
+      const done = () => { $('#mbox').innerHTML = `<div data-rp><h3 id="mtitle">Report sent</h3><p style="margin:8px 0 0">Thanks, ${esc(name)}. It went to the person who manages the tool. Once it's reviewed, it shows under <b>Check Status</b>.</p><div class="acts"><button id="rpstat">Check Status</button><button class="primary" id="mno">Close</button></div></div>`; $('#mno').onclick = closeModal; $('#rpstat').onclick = rpStatus; };
+      if ($('#rpbot') && $('#rpbot').checked) { done(); return; }
+      try { const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: A.w3fKey, subject, from_name: 'New Car Inventory Tool', name, message: msg.slice(0, 4000), details }) });
+        const j = await r.json().catch(() => ({})); if (!r.ok || j.success === false) throw new Error(j.message || 'failed'); done(); }
+      catch (e) { $('#myes').disabled = false; $('#myes').textContent = 'Try again'; $('#merr').innerHTML = `Couldn't send the report. Check your internet connection and try again, or <a href="#" id="rpmail">open it as an email instead</a>.`; $('#rpmail').onclick = ev => { ev.preventDefault(); mail(); }; }
+      return; }
     try { const c = await rpDb(); if (!c) throw new Error('none');
       const d = c.db.collection('reports').doc(c.id), snap = await d.get(), items = ((snap.exists && snap.data().items) || []).slice();
       items.push(Object.assign({ id: c.id.slice(-6) + '-' + Date.now().toString(36), name: name.slice(0, 80), msg: msg.slice(0, 4000), at: new Date().toISOString() }, x));
@@ -1278,7 +1303,23 @@ function rpForm() { const x = rpCtx(); let nm = ''; try { nm = localStorage.getI
       $('#mbox').innerHTML = `<div data-rp><h3 id="mtitle">Report sent</h3><p style="margin:8px 0 0">Thanks, ${esc(name)}. You can follow it under Check Status.</p><div class="acts"><button id="rpstat">Check Status</button><button class="primary" id="mno">Close</button></div></div>`;
       $('#mno').onclick = closeModal; $('#rpstat').onclick = rpStatus;
     } catch (e) { $('#myes').disabled = false; $('#merr').textContent = "Couldn't send the report. Your access to this tool may be view-only: ask the person who manages it to share it with you as a Contributor."; } }; }
+const GH_KIND = l => /unable|won.?t ?fix|wontfix/i.test(l) ? 'unable' : 'fixed';
+async function rpGithub() { const A = window.NCIT_APP || {}, key = 'ncit.tickets', now = Date.now();
+  try { const c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && now - c.at < 120000) return c.list; } catch (e) {}
+  const r = await fetch('https://api.github.com/repos/' + A.repo + '/issues?state=all&per_page=50&sort=updated', { headers: { Accept: 'application/vnd.github+json' } }); if (!r.ok) throw new Error('gh ' + r.status);
+  const cutoff = now - 60 * 864e5, list = (await r.json()).filter(i => !i.pull_request && (i.state === 'open' || new Date(i.closed_at).getTime() > cutoff)).map(i => { const labs = (i.labels || []).map(l => (l && l.name) || '').join(' ');
+    return { n: i.number, title: i.title, at: i.created_at, closed: i.closed_at, s: i.state === 'open' ? 'open' : GH_KIND(labs), comments: i.comments, curl: i.comments_url }; });
+  for (const t of list.filter(t => t.s === 'unable' && t.comments).slice(0, 8)) { try { const cr = await fetch(t.curl + '?per_page=100', { headers: { Accept: 'application/vnd.github+json' } }); if (cr.ok) { const cs = await cr.json(); t.note = (cs[cs.length - 1] || {}).body || ''; } } catch (e) {} delete t.curl; }
+  list.forEach(t => delete t.curl); list.sort((a, b) => (a.s === 'open' ? 0 : 1) - (b.s === 'open' ? 0 : 1) || String(b.closed || b.at).localeCompare(String(a.closed || a.at)));
+  try { sessionStorage.setItem(key, JSON.stringify({ at: now, list })); } catch (e) {} return list; }
 async function rpStatus() {
+  if (window.NCIT_APP && window.NCIT_APP.repo) { $('#mbox').innerHTML = `<div data-rp><h3 id="mtitle">Check Status</h3><p class="saved" style="margin:4px 0 10px">Problems that have been reviewed: open ones first, then ones closed in the last 60 days. A report you just sent shows here once it's been reviewed.</p><div id="rpst"><p class="saved">Loading…</p></div><div class="acts"><button id="mno">Back</button></div></div>`;
+    $('#mbox').classList.add('wide'); $('#modal').hidden = false; $('#mno').onclick = () => { $('#mbox').classList.remove('wide'); rpOpen(); };
+    let L = null; try { L = await rpGithub(); } catch (e) {} const box = $('#rpst'); if (!box) return;
+    if (!L) { box.innerHTML = '<p class="saved">Couldn\u2019t load the list right now. Try again in a few minutes.</p>'; return; }
+    box.innerHTML = L.length ? L.map(t => { const [lab, col] = RP_ST[t.s];
+      return `<div class="rpcard"><div class="row" style="justify-content:space-between;gap:8px;align-items:center"><span><b>${esc(t.title)}</b> <span class="saved">· #${t.n} · ${esc(rpDate(t.at))}</span></span><span class="rppill" style="--c:${col}">${lab}</span></div>${t.s === 'unable' && t.note ? `<p class="rpnote"><b>Response:</b> ${esc(t.note)}</p>` : ''}</div>`; }).join('') : '<p class="saved">No open problems. Nothing has been reported and reviewed yet, or everything\u2019s been fixed.</p>';
+    return; }
   $('#mbox').innerHTML = `<div data-rp><h3 id="mtitle">Check Status</h3><p class="saved" style="margin:4px 0 10px">Every reported problem, newest first. Check here before reporting something again.</p><div id="rpst"><p class="saved">Loading…</p></div><div class="acts"><button id="mno">Back</button></div></div>`;
   $('#mbox').classList.add('wide'); $('#mno').onclick = () => { $('#mbox').classList.remove('wide'); rpOpen(); };
   let R = null; try { R = await rpLoad(); } catch (e) {}
@@ -1300,7 +1341,7 @@ async function renderReview() { const L = $('#rvlist'); if (!L) return; L.innerH
       <div data-rvnote${k === 'unable' ? '' : ' hidden'}><label>Response (users see this)</label><textarea rows="2" style="width:100%;box-sizing:border-box" placeholder="Why it can't be fixed">${esc(st.note || '')}</textarea></div><p class="err" data-rverr></p></div>`; }).join('') : '<p class="saved">No problems reported yet.</p>'; }
 document.addEventListener('change', e => { const s = e.target.closest('[data-rvs]'); if (!s) return; const card = s.closest('.rvrep'); card.querySelector('[data-rvnote]').hidden = s.value !== 'unable'; });
 document.addEventListener('click', async e => {
-  if (e.target.id === 'rpbtn') { if (window.NCIT_APP) { modalGuard = null; $('#modal').hidden = false; rpForm(); } else rpOpen(); return; }
+  if (e.target.id === 'rpbtn') { rpOpen(); return; }
   if (e.target.id === 'rvrefresh') { renderReview(); return; }
   const b = e.target.closest('[data-rvsave]'); if (!b) return; const card = b.closest('.rvrep'), rid = card.dataset.rid, s = card.querySelector('[data-rvs]').value, note = (card.querySelector('[data-rvnote] textarea') || {}).value || '', err = card.querySelector('[data-rverr]');
   if (s === 'unable' && !note.trim()) { err.textContent = 'Add a response: users see it with "Unable to be fixed".'; return; }
@@ -1341,10 +1382,11 @@ let codesCleaned = false, hadSkipCodes = false;   // drop the old "Skipped, " pr
 for (const m of Object.values(S.codes || {})) for (const x of Object.values(m || {})) if (x && (x.t === 'Skip' || !x.t) && /^\s*Skipped\b/i.test(String(x.n || ''))) { x.n = String(x.n).replace(/^\s*Skipped\s*(,\s*)?/i, ''); codesCleaned = true; }
 function saveSettings() {
   try { trimOverlay(); codeOverlay(); } catch (e) {}
+  try { if (CUR === 'database') renderDbStatus(); } catch (e) {}
   clearTimeout(saveT); $('#saved').textContent = 'Saving…';
   saveT = setTimeout(async () => {
     try { localStorage.setItem('leasedesk.settings', JSON.stringify(S)); } catch (e) {}
-    if (dbDoc) { try { await dbDoc.set({ stores: S.stores, aged: S.aged, groups: S.groups || {}, oneofone: S.oneofone !== false, transit: S.transit !== false, mrDef: S.mrDef || null, layout: S.layout || null, cmpRules: S.cmpRules || null, pickup: S.pickup || { yes: [], no: [] }, matches: S.matches || '', notsame: S.notsame || [], settled: S.settled || [], distinct: S.distinct || [], saved: S.saved || {}, savedDistinct: S.savedDistinct || {}, dealers: S.dealers || null, walser: S.walser || null, leaseDef: S.leaseDef || null, boxes: boxCount(), stockRules: S.stockRules || {}, trims: S.trims || {}, trimAlt: S.trimAlt || {}, codes: S.codes || {}, codeBrands: S.codeBrands || {}, codeAutos: S.codeAutos || null, dealerAutos: S.dealerAutos || null, trimAutos: S.trimAutos || null, brandType: S.brandType || {}, ageDef: S.ageDef || null, ageStores: S.ageStores || null, aboxes: S.aboxes || 1, ageBands: S.ageBands || null, ageBandMode: S.ageBandMode || null, leaseOffers: S.leaseOffers || null, codeTrash: S.codeTrash || {}, vinGuide: S.vinGuide || null, vinPats: S.vinPats || {}, vinTrash: S.vinTrash || [], routes: S.routes || null, routeX: S.routeX || null, fileReq: S.fileReq || [], userAdds: S.userAdds || null, relSaved: S.relSaved || null, relSavedD: S.relSavedD || null, relVer: S.relVer || null, wnSeen: S.wnSeen || null }); $('#saved').textContent = 'Saved to your account'; } catch (e) { $('#saved').textContent = 'Saved in this browser only'; } }
+    if (dbDoc) { try { await dbDoc.set({ stores: S.stores, aged: S.aged, groups: S.groups || {}, oneofone: S.oneofone !== false, transit: S.transit !== false, mrDef: S.mrDef || null, layout: S.layout || null, cmpRules: S.cmpRules || null, pickup: S.pickup || { yes: [], no: [] }, matches: S.matches || '', notsame: S.notsame || [], settled: S.settled || [], distinct: S.distinct || [], saved: S.saved || {}, savedDistinct: S.savedDistinct || {}, dealers: S.dealers || null, walser: S.walser || null, leaseDef: S.leaseDef || null, boxes: boxCount(), stockRules: S.stockRules || {}, trims: S.trims || {}, trimAlt: S.trimAlt || {}, codes: S.codes || {}, codeBrands: S.codeBrands || {}, codeAutos: S.codeAutos || null, dealerAutos: S.dealerAutos || null, trimAutos: S.trimAutos || null, brandType: S.brandType || {}, ageDef: S.ageDef || null, ageStores: S.ageStores || null, aboxes: S.aboxes || 1, ageBands: S.ageBands || null, ageBandMode: S.ageBandMode || null, leaseOffers: S.leaseOffers || null, codeTrash: S.codeTrash || {}, vinGuide: S.vinGuide || null, vinPats: S.vinPats || {}, usage: S.usage || null, vinTrash: S.vinTrash || [], routes: S.routes || null, routeX: S.routeX || null, fileReq: S.fileReq || [], userAdds: S.userAdds || null, relSaved: S.relSaved || null, relSavedD: S.relSavedD || null, relVer: S.relVer || null, wnSeen: S.wnSeen || null }); $('#saved').textContent = 'Saved to your account'; } catch (e) { $('#saved').textContent = 'Saved in this browser only'; } }
     else $('#saved').textContent = 'Saved in this browser';
   }, 600);
 }
@@ -1355,7 +1397,7 @@ if (codesCleaned) saveSettings();
     const id = await user.id(); if (!id) return;
     const d = db.collection('data/users/' + id).doc('lease-settings');
     const snap = await d.get();
-    if (snap.exists) { const v = snap.data(); hadSkipCodes = !!JSON.stringify(v.codes || {}).match(/"n":"\s*Skipped/i); if (v && Array.isArray(v.stores)) { S = { stores: v.stores.map(x => ({ name: String(x.name || ''), rule: String(x.rule || ''), other: !!x.other })), aged: v.aged == null ? 100 : (+v.aged || 0), groups: (v.groups && typeof v.groups === 'object') ? Object.assign({}, v.groups) : {}, oneofone: v.oneofone !== false, transit: v.transit !== false, pickup: { yes: (v.pickup && Array.isArray(v.pickup.yes) ? v.pickup.yes : []).map(String), no: (v.pickup && Array.isArray(v.pickup.no) ? v.pickup.no : []).map(String) }, cmpRules: v.cmpRules && typeof v.cmpRules === 'object' ? { near: !!v.cmpRules.near, ignore: Array.isArray(v.cmpRules.ignore) ? v.cmpRules.ignore.map(String) : [] } : null, layout: v.layout && typeof v.layout === 'object' ? Object.fromEntries(Object.keys(v.layout).filter(k => /^[a-z]{1,10}$/.test(k) && typeof v.layout[k] === 'boolean').map(k => [k, v.layout[k]])) : null, ageDef: v.ageDef && typeof v.ageDef === 'object' ? v.ageDef : null, ageStores: Array.isArray(v.ageStores) ? v.ageStores.map(x => ({ name: String(x && x.name || ''), rule: String(x && x.rule || '') })) : undefined, aboxes: Math.min(3, Math.max(1, +v.aboxes || 1)), ageBands: v.ageBands && typeof v.ageBands === 'object' ? bandsFix(v.ageBands) : null, ageBandMode: v.ageBandMode === 'custom' || v.ageBandMode === 'std' ? v.ageBandMode : null, mrDef: v.mrDef && typeof v.mrDef === 'object' ? { cut: +v.mrDef.cut > 0 ? +v.mrDef.cut : 0, kind: ['rare', 'none'].includes(v.mrDef.kind) ? v.mrDef.kind : 'one', view: ['aged', 'none'].includes(v.mrDef.view) ? v.mrDef.view : 'fresh', old: +v.mrDef.old > 0 ? +v.mrDef.old : 0, smode: ['custom', 'std'].includes(v.mrDef.smode) ? v.mrDef.smode : 'none', smax: +v.mrDef.smax >= 4 && +v.mrDef.smax <= 50 ? Math.round(+v.mrDef.smax) : 0 } : null, matches: typeof v.matches === 'string' ? v.matches : '', notsame: Array.isArray(v.notsame) ? v.notsame.map(String) : [], settled: Array.isArray(v.settled) ? v.settled.map(String) : [], boxes: Math.min(3, Math.max(1, +v.boxes || 1)), codes: cleanCodes(v.codes), trims: cleanTrims(v.trims), trimAlt: v.trimAlt && typeof v.trimAlt === 'object' ? v.trimAlt : {}, codeAutos: Array.isArray(v.codeAutos) ? v.codeAutos.map(String) : null, dealerAutos: Array.isArray(v.dealerAutos) ? v.dealerAutos.map(String) : null, trimAutos: Array.isArray(v.trimAutos) ? v.trimAutos.map(String) : null, codeBrands: v.codeBrands && typeof v.codeBrands === 'object' ? Object.fromEntries(Object.entries(v.codeBrands).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.map(String)])) : {}, brandType: v.brandType && typeof v.brandType === 'object' ? Object.fromEntries(Object.entries(v.brandType).filter(([, x]) => x === 'Domestic' || x === 'Import')) : {}, stockRules: v.stockRules && typeof v.stockRules === 'object' ? Object.fromEntries(Object.entries(v.stockRules).map(([k, x]) => [String(k), String(x)])) : {}, walser: Array.isArray(v.walser) ? v.walser.filter(g => Array.isArray(g) && Array.isArray(g[1])).map(g => [String(g[0]), g[1].map(String)]) : null, leaseDef: v.leaseDef && typeof v.leaseDef === 'object' ? { oneofone: !!v.leaseDef.oneofone, transit: v.leaseDef.transit !== false, aged: +v.leaseDef.aged || 0, boxes: Math.min(3, Math.max(1, +v.leaseDef.boxes || 1)), stores: Array.isArray(v.leaseDef.stores) && v.leaseDef.stores.length ? v.leaseDef.stores.map(String) : [''], pdf: ['full', 'split'].includes(v.leaseDef.pdf) ? v.leaseDef.pdf : 'ask', offers: Array.isArray(v.leaseDef.offers) ? v.leaseDef.offers.map(String) : LDEF0.offers.slice(), miss: !!v.leaseDef.miss } : null, leaseOffers: Array.isArray(v.leaseOffers) ? v.leaseOffers.map(String) : null, codeTrash: trashFix(v.codeTrash), vinGuide: Array.isArray(v.vinGuide) ? v.vinGuide.filter(r => r && typeof r === 'object').map(r => ({ name: String(r.name || ''), wmi: String(r.wmi || ''), pos: String(r.pos || ''), trim: String(r.trim || ''), conf: String(r.conf || ''), src: String(r.src || '') })) : null, vinPats: v.vinPats && typeof v.vinPats === 'object' ? v.vinPats : {}, vinTrash: Array.isArray(v.vinTrash) ? v.vinTrash.filter(x => x && x.key) : [], routes: v.routes && typeof v.routes === 'object' ? Object.fromEntries(Object.entries(v.routes).map(([k, x]) => [String(k), !!x])) : null, fileReq: Array.isArray(v.fileReq) ? v.fileReq.filter(x => x && typeof x === 'object').map(x => ({ name: String(x.name || ''), note: String(x.note || ''), at: +x.at || 0 })) : [], routeX: v.routeX && typeof v.routeX === 'object' ? Object.fromEntries(Object.entries(v.routeX).filter(([, x]) => x === 'added' || x === 'removed')) : Array.isArray(v.routeReq) && v.routeReq.length ? Object.fromEntries(v.routeReq.filter(x => x && x.t && x.tab && ['cmp', 'lease', 'age', 'db'].includes(x.tab)).map(x => [String(x.t).replace(/^req/, 'ft') + '|' + x.tab, 'added'])) : null, userAdds: v.userAdds && typeof v.userAdds === 'object' ? { codes: v.userAdds.codes && typeof v.userAdds.codes === 'object' ? v.userAdds.codes : {}, dealers: Array.isArray(v.userAdds.dealers) ? v.userAdds.dealers.filter(Array.isArray).map(d => d.map(String)) : [], del: v.userAdds.del && typeof v.userAdds.del === 'object' ? Object.fromEntries(Object.entries(v.userAdds.del).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.map(String)])) : {} } : null, relSaved: v.relSaved && typeof v.relSaved === 'object' ? v.relSaved : null, relSavedD: v.relSavedD && typeof v.relSavedD === 'object' ? v.relSavedD : null, relVer: v.relVer || null, wnSeen: v.wnSeen || null, dealers: Array.isArray(v.dealers) ? v.dealers.filter(d => Array.isArray(d) && d.length === 3).map(d => d.map(String)) : null, savedDistinct: (v.savedDistinct && typeof v.savedDistinct === 'object') ? Object.fromEntries(Object.entries(v.savedDistinct).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [String(k), l.filter(d => d && typeof d === 'object').map(d => ({ field: String(d.field || ''), model: String(d.model || ''), a: String(d.a || ''), b: String(d.b || '') }))])) : {}, saved: (v.saved && typeof v.saved === 'object') ? Object.fromEntries(Object.entries(v.saved).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [String(k), l.map(String)])) : {}, distinct: Array.isArray(v.distinct) ? v.distinct.filter(d => d && typeof d === 'object').map(d => ({ field: String(d.field || ''), model: String(d.model || ''), a: String(d.a || ''), b: String(d.b || '') })) : [] }; if (EDITION === 'user') applyRelease(); wnSetup(); renderStores(); renderOoo(); run(); runPulls(); } }
+    if (snap.exists) { const v = snap.data(); hadSkipCodes = !!JSON.stringify(v.codes || {}).match(/"n":"\s*Skipped/i); if (v && Array.isArray(v.stores)) { S = { stores: v.stores.map(x => ({ name: String(x.name || ''), rule: String(x.rule || ''), other: !!x.other })), aged: v.aged == null ? 100 : (+v.aged || 0), groups: (v.groups && typeof v.groups === 'object') ? Object.assign({}, v.groups) : {}, oneofone: v.oneofone !== false, transit: v.transit !== false, pickup: { yes: (v.pickup && Array.isArray(v.pickup.yes) ? v.pickup.yes : []).map(String), no: (v.pickup && Array.isArray(v.pickup.no) ? v.pickup.no : []).map(String) }, cmpRules: v.cmpRules && typeof v.cmpRules === 'object' ? { near: !!v.cmpRules.near, ignore: Array.isArray(v.cmpRules.ignore) ? v.cmpRules.ignore.map(String) : [] } : null, layout: v.layout && typeof v.layout === 'object' ? Object.fromEntries(Object.keys(v.layout).filter(k => /^[a-z]{1,10}$/.test(k) && typeof v.layout[k] === 'boolean').map(k => [k, v.layout[k]])) : null, ageDef: v.ageDef && typeof v.ageDef === 'object' ? v.ageDef : null, ageStores: Array.isArray(v.ageStores) ? v.ageStores.map(x => ({ name: String(x && x.name || ''), rule: String(x && x.rule || '') })) : undefined, aboxes: Math.min(3, Math.max(1, +v.aboxes || 1)), ageBands: v.ageBands && typeof v.ageBands === 'object' ? bandsFix(v.ageBands) : null, ageBandMode: v.ageBandMode === 'custom' || v.ageBandMode === 'std' ? v.ageBandMode : null, mrDef: v.mrDef && typeof v.mrDef === 'object' ? { cut: +v.mrDef.cut > 0 ? +v.mrDef.cut : 0, kind: ['rare', 'none'].includes(v.mrDef.kind) ? v.mrDef.kind : 'one', view: ['aged', 'none'].includes(v.mrDef.view) ? v.mrDef.view : 'fresh', old: +v.mrDef.old > 0 ? +v.mrDef.old : 0, smode: ['custom', 'std'].includes(v.mrDef.smode) ? v.mrDef.smode : 'none', smax: +v.mrDef.smax >= 4 && +v.mrDef.smax <= 50 ? Math.round(+v.mrDef.smax) : 0 } : null, matches: typeof v.matches === 'string' ? v.matches : '', notsame: Array.isArray(v.notsame) ? v.notsame.map(String) : [], settled: Array.isArray(v.settled) ? v.settled.map(String) : [], boxes: Math.min(3, Math.max(1, +v.boxes || 1)), codes: cleanCodes(v.codes), trims: cleanTrims(v.trims), trimAlt: v.trimAlt && typeof v.trimAlt === 'object' ? v.trimAlt : {}, codeAutos: Array.isArray(v.codeAutos) ? v.codeAutos.map(String) : null, dealerAutos: Array.isArray(v.dealerAutos) ? v.dealerAutos.map(String) : null, trimAutos: Array.isArray(v.trimAutos) ? v.trimAutos.map(String) : null, codeBrands: v.codeBrands && typeof v.codeBrands === 'object' ? Object.fromEntries(Object.entries(v.codeBrands).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.map(String)])) : {}, brandType: v.brandType && typeof v.brandType === 'object' ? Object.fromEntries(Object.entries(v.brandType).filter(([, x]) => x === 'Domestic' || x === 'Import')) : {}, stockRules: v.stockRules && typeof v.stockRules === 'object' ? Object.fromEntries(Object.entries(v.stockRules).map(([k, x]) => [String(k), String(x)])) : {}, walser: Array.isArray(v.walser) ? v.walser.filter(g => Array.isArray(g) && Array.isArray(g[1])).map(g => [String(g[0]), g[1].map(String)]) : null, leaseDef: v.leaseDef && typeof v.leaseDef === 'object' ? { oneofone: !!v.leaseDef.oneofone, transit: v.leaseDef.transit !== false, aged: +v.leaseDef.aged || 0, boxes: Math.min(3, Math.max(1, +v.leaseDef.boxes || 1)), stores: Array.isArray(v.leaseDef.stores) && v.leaseDef.stores.length ? v.leaseDef.stores.map(String) : [''], pdf: ['full', 'split'].includes(v.leaseDef.pdf) ? v.leaseDef.pdf : 'ask', offers: Array.isArray(v.leaseDef.offers) ? v.leaseDef.offers.map(String) : LDEF0.offers.slice(), miss: !!v.leaseDef.miss } : null, leaseOffers: Array.isArray(v.leaseOffers) ? v.leaseOffers.map(String) : null, codeTrash: trashFix(v.codeTrash), vinGuide: Array.isArray(v.vinGuide) ? v.vinGuide.filter(r => r && typeof r === 'object').map(r => ({ name: String(r.name || ''), wmi: String(r.wmi || ''), pos: String(r.pos || ''), trim: String(r.trim || ''), conf: String(r.conf || ''), src: String(r.src || '') })) : null, vinPats: v.vinPats && typeof v.vinPats === 'object' ? v.vinPats : {}, usage: v.usage && typeof v.usage === 'object' ? v.usage : null, vinTrash: Array.isArray(v.vinTrash) ? v.vinTrash.filter(x => x && x.key) : [], routes: v.routes && typeof v.routes === 'object' ? Object.fromEntries(Object.entries(v.routes).map(([k, x]) => [String(k), !!x])) : null, fileReq: Array.isArray(v.fileReq) ? v.fileReq.filter(x => x && typeof x === 'object').map(x => ({ name: String(x.name || ''), note: String(x.note || ''), at: +x.at || 0 })) : [], routeX: v.routeX && typeof v.routeX === 'object' ? Object.fromEntries(Object.entries(v.routeX).filter(([, x]) => x === 'added' || x === 'removed')) : Array.isArray(v.routeReq) && v.routeReq.length ? Object.fromEntries(v.routeReq.filter(x => x && x.t && x.tab && ['cmp', 'lease', 'age', 'db'].includes(x.tab)).map(x => [String(x.t).replace(/^req/, 'ft') + '|' + x.tab, 'added'])) : null, userAdds: v.userAdds && typeof v.userAdds === 'object' ? { codes: v.userAdds.codes && typeof v.userAdds.codes === 'object' ? v.userAdds.codes : {}, dealers: Array.isArray(v.userAdds.dealers) ? v.userAdds.dealers.filter(Array.isArray).map(d => d.map(String)) : [], del: v.userAdds.del && typeof v.userAdds.del === 'object' ? Object.fromEntries(Object.entries(v.userAdds.del).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.map(String)])) : {} } : null, relSaved: v.relSaved && typeof v.relSaved === 'object' ? v.relSaved : null, relSavedD: v.relSavedD && typeof v.relSavedD === 'object' ? v.relSavedD : null, relVer: v.relVer || null, wnSeen: v.wnSeen || null, dealers: Array.isArray(v.dealers) ? v.dealers.filter(d => Array.isArray(d) && d.length === 3).map(d => d.map(String)) : null, savedDistinct: (v.savedDistinct && typeof v.savedDistinct === 'object') ? Object.fromEntries(Object.entries(v.savedDistinct).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [String(k), l.filter(d => d && typeof d === 'object').map(d => ({ field: String(d.field || ''), model: String(d.model || ''), a: String(d.a || ''), b: String(d.b || '') }))])) : {}, saved: (v.saved && typeof v.saved === 'object') ? Object.fromEntries(Object.entries(v.saved).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [String(k), l.map(String)])) : {}, distinct: Array.isArray(v.distinct) ? v.distinct.filter(d => d && typeof d === 'object').map(d => ({ field: String(d.field || ''), model: String(d.model || ''), a: String(d.a || ''), b: String(d.b || '') })) : [] }; if (EDITION === 'user') applyRelease(); wnSetup(); renderStores(); renderOoo(); run(); runPulls(); } }
     dbDoc = d; if (typeof hadSkipCodes !== 'undefined' && hadSkipCodes) saveSettings();
     try { histDoc = db.collection('data/users/' + id).doc('upload-history'); const h = await histDoc.get(); if (h.exists && Array.isArray((h.data() || {}).items)) { UPLH = h.data().items; try { localStorage.setItem('leasedesk.uploadHistory', JSON.stringify(UPLH)); } catch (e) {} } } catch (e) { histDoc = null; }
   } catch (e) {}
@@ -1521,14 +1563,102 @@ async function ingest(list) {
   distribute();
   { const L0 = ageList(), st = ageStores().filter(n => knownStores().includes(n)); if (L0.length === 1 && !L0[0].name && st.length === 1) { L0[0].name = st[0]; L0[0].rule = stockRule(st[0]); saveSettings(); } }
 }
+/* ---- Tree maps (developer version): Routing Map and Usage Map, drawn left to right like vAuto's model tree ---- */
+/* node: { id, label, n (count or null), sub (small text), off (gray), col (accent), attr (extra attributes), children } */
+function treeSvg(roots, opt) { opt = opt || {}; const RH = opt.rowH || 34, CW = opt.cols || [190, 230, 380], GAP = opt.gap || 90, BH = 26;
+  const X = []; CW.reduce((x, w, i) => { X[i] = x; return x + w + GAP; }, 10);
+  let row = 0; const nodes = [], links = [], maxN = Math.max(1, ...(function walk(l) { return l.flatMap(n => [n.n || 0].concat(walk(n.children || []))); })(roots));
+  const place = (n, d) => { const kids = n.children || []; if (!kids.length) { n.y = 18 + row * RH + RH / 2; row++; } else { kids.forEach(k => place(k, d + 1)); n.y = (kids[0].y + kids[kids.length - 1].y) / 2; }
+    n.d = d; nodes.push(n); kids.forEach(k => links.push([n, k])); };
+  roots.forEach(r => { place(r, 0); row += 0.6; });
+  const W = X[CW.length - 1] + CW[CW.length - 1] + 70, H = 18 + row * RH + 10;
+  const wOf = n => n.n == null ? 2.5 : 2 + 12 * Math.sqrt((n.n || 0) / maxN);
+  const path = (a, b) => { const x1 = X[a.d] + Math.min(CW[a.d], a.w || CW[a.d]), x2 = X[b.d], mx = (x1 + x2) / 2; return `M${x1},${a.y} C${mx},${a.y} ${mx},${b.y} ${x2},${b.y}`; };
+  nodes.forEach(n => { const txt = String(n.label || ''), bs = n.badge != null ? String(n.badge) : n.n == null ? '' : String((n.n || 0).toLocaleString()), cnt = bs ? bs.length * 7.6 + 18 : 0; n.w = Math.min(CW[n.d], Math.max(70, txt.length * 7.4 + 22 + cnt)); });
+  const svgLinks = links.map(([a, b]) => `<path d="${path(a, b)}" fill="none" stroke="${b.off ? '#475569' : (b.col || '#facc15')}" stroke-opacity="${b.off ? .55 : .38}" stroke-width="${b.off ? 1.4 : wOf(b)}"/>`).join('');
+  const svgNodes = nodes.map(n => { const x = X[n.d], y = n.y, w = n.w, c = n.col || '#facc15', cn = n.badge != null ? String(n.badge) : n.n == null ? '' : String((n.n || 0).toLocaleString()), cw = cn ? cn.length * 7.6 + 18 : 0, lab = String(n.label || ''), maxc = Math.floor((w - 16 - cw) / 7.2), show = lab.length > maxc ? lab.slice(0, Math.max(4, maxc - 1)) + '\u2026' : lab;
+    return `<g class="tnode${n.attr ? ' tclick' : ''}" ${n.attr || ''}><title>${esc(lab + (n.sub ? ' \u00b7 ' + n.sub : ''))}</title><rect x="${x}" y="${y - BH / 2}" width="${w}" height="${BH}" rx="6" fill="${n.off ? '#0f172a' : `color-mix(in srgb,${c} 22%,#0f172a)`}" stroke="${n.off ? '#475569' : c}" stroke-width="1.3"/>
+      <text x="${x + 9}" y="${y + 4.5}" fill="${n.off ? '#94a3b8' : '#f8fafc'}" font-size="13" font-weight="${n.d === 0 ? 700 : 500}">${esc(show)}</text>
+      ${cn ? `<rect x="${x + w - cw}" y="${y - BH / 2}" width="${cw}" height="${BH}" rx="6" fill="${n.off ? '#1e293b' : '#334155'}"/><text x="${x + w - cw / 2}" y="${y + 4.5}" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="700">${cn}</text>` : ''}
+      ${n.sub && !(n.children || []).length ? `<text x="${x + w + 8}" y="${y + 4}" fill="${n.off ? '#64748b' : '#94a3b8'}" font-size="11">${esc(n.sub)}</text>` : ''}</g>`; }).join('');
+  const heads = (opt.heads || []).map((h, i) => `<text x="${X[i]}" y="11" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing=".08em">${esc(h.toUpperCase())}</text>`).join('');
+  return `<svg class="treesvg" viewBox="0 0 ${W} ${H + 6}" width="${W}" height="${H + 6}" role="img" aria-label="${esc(opt.label || 'Tree')}">${heads}${svgLinks}${svgNodes}</svg>`; }
+const tSplit = s => { const out = []; let depth = 0, cur = ''; for (const ch of String(s || '')) { if (ch === '(') depth++; if (ch === ')') depth--; if ((ch === ',' || ch === ';') && depth === 0) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur);
+  return out.flatMap(x => x.split(/\s+and\s+(?![^(]*\))/)).map(x => x.trim()).filter(Boolean).map(x => x[0].toUpperCase() + x.slice(1)); };
+/* Routing Map: source -> tab -> what the tab takes. File routes switch On / Off; Database and Settings links are view-only */
+const RM_TABK = { cmp: 'Dealer Comparison', mr: 'Market Rarity', lease: 'Lease Sheets', age: 'Age Report', db: 'File Upload code check' };
+const RM_TC = { cmp: '#14b8a6', mr: '#a855f7', lease: '#f97316', age: '#eab308', db: '#f472b6' };
+function renderRoutingMap() { const host = $('#rmtree'); if (!host) return; const nOf = k => ALLF.filter(e => e.type === k).length;
+  const files = FM_FILES.map(f => { const col = TYPE_COL[f.k] || '#60a5fa';
+    const kids = ROUTES.filter(r => r[0] === f.k && routeHas(r[0], r[1])).map(([t, k, what]) => { const key = t + '|' + k, on = routeOn(t, k), lock = !!RT_LOCK[key];
+      return { label: RM_TABK[k] || k, col: RM_TC[k], off: !on, badge: lock ? '\ud83d\udd12 On' : on ? 'On' : 'Off', sub: lock ? 'Locked: can\u2019t be turned off' : on ? 'On: click to turn off' : 'Off: click to turn on', attr: `data-rt2="${key}"`,
+        children: tSplit(what).map(x => ({ label: x, col: RM_TC[k], off: !on })) }; });
+    return { label: f.name, n: nOf(f.k), sub: (nOf(f.k) || 'No') + ' file' + (nOf(f.k) === 1 ? '' : 's') + ' loaded', col, children: kids }; }).filter(f => f.children.length);
+  let links = []; try { links = tmLinks(); } catch (e) {}
+  const TN = { 'dealer-comparison': ['Dealer Comparison', '#14b8a6'], 'one-of-one-finder': ['Market Rarity', '#a855f7'], 'lease-sheets': ['Lease Sheets', '#f97316'], 'age-report': ['Age Report', '#eab308'] };
+  const dbRoots = links.map(l => ({ label: l.from, col: l.src === 'db' ? '#f472b6' : l.src === 'set' ? '#22c55e' : '#a855f7', badge: l.src === 'db' ? 'DB' : l.src === 'set' ? 'Set' : 'Tab', sub: l.src === 'db' ? 'Database' : l.src === 'set' ? 'Settings' : 'Tab', children: l.to.map(t => ({ label: (TN[t] || [t])[0], col: (TN[t] || [])[1], off: !l.live, children: [{ label: l.what, col: (TN[t] || [])[1], off: !l.live }] })) }));
+  const std = (t, k) => RT_LOCK[t + '|' + k] ? true : !!(RT0[t] || {})[k], changed = FM_FILES.some(f => Object.keys(RM_TABK).some(k => routeOn(f.k, k) !== std(f.k, k)));
+  $('#rmstate').innerHTML = changed ? `<b style="color:#fcd34d">Routes changed from standard.</b> Download the routing file and upload it to the app's <code>site</code> folder on GitHub for analysts to get them.` : 'All routes are standard. The app uses these unless you upload a routing file.';
+  host.innerHTML = `<h3 class="sgroup">Files</h3><div class="treewrap">${treeSvg(files, { heads: ['File', 'Tab', 'What it takes'], label: 'File routes' })}</div><h3 class="sgroup">Database and Settings (view only)</h3><div class="treewrap">${treeSvg(dbRoots, { heads: ['Source', 'Tab', 'What it does'], cols: [220, 200, 560], label: 'Database and Settings links' })}</div>`; }
+document.addEventListener('click', e => { if (CUR !== 'routing-map') return; const r = e.target.closest('[data-rt2]');
+  if (r) { const key = r.dataset.rt2; if (RT_LOCK[key]) { $('#mbox').innerHTML = `<h3>This route is locked</h3><p>${esc(RT_LOCK[key])}, so it can't be turned off.</p><div class="row" style="justify-content:flex-end"><button id="mno">OK</button></div>`; $('#modal').hidden = false; $('#mno').onclick = closeModal; return; }
+    const [t, k] = key.split('|'); setRoute(key, !routeOn(t, k)); saveSettings(); distribute(); renderRoutingMap(); return; }
+  if (e.target.id === 'rmreset') { S.routes = null; S.routeX = null; saveSettings(); distribute(); renderRoutingMap(); return; }
+  if (e.target.id === 'rmdl') { (async () => { const dl = await use('downloads'), msg = $('#rmmsg'); if (!dl) { msg.textContent = 'Downloads are not available in this view.'; return; }
+    const data = new Blob([JSON.stringify({ about: 'New Car Inventory Tool routing file. Upload to the site folder on GitHub; the app reads it when it opens.', saved: new Date().toISOString(), routes: S.routes || {}, routeX: S.routeX || {} }, null, 1)], { type: 'application/json' });
+    try { await dl.save({ filename: 'routing.json', data }); msg.textContent = 'Saved routing.json. Upload it to the site folder on GitHub.'; } catch (er) { msg.textContent = 'Could not save the file.'; } })(); } });
+/* Usage Map: what your own uploads have used. Recorded on every upload in the developer version */
+function learnUsage() { if (EDITION === 'user') return; const U = S.usage = S.usage || { mt: {}, codes: {}, dealers: {} }, today = new Date().toISOString().slice(0, 10), keyOf = (o, k) => Object.keys(o || {}).find(x => x.toLowerCase() === String(k).toLowerCase()) || k;
+  const seenM = {};
+  for (const e of ALLF) { if (e.type !== 'tek' && e.type !== 'va') continue; const t = (e.pull && e.pull.parsed) || (e.age && e.age.table) || (e.lease && e.lease.parsed); if (!t || !t.rows) continue;
+    const col = names => (t.columns || []).find(c => names.includes(String(c).replace(/\s+/g, ' ').trim().toLowerCase()));
+    const cMk = col(['make', 'brand']), cM = col(['model']), cT = col(['trim', 'series']), cY = col(['model year', 'year']); if (!cM) continue;
+    for (const r of t.rows) { const m = String(r[cM] || '').trim(); if (!m) continue; const mk0 = String(r[cMk] || '').trim(), mk = (mk0 && Object.keys(S.trims || {}).find(x => x.toLowerCase() === mk0.toLowerCase())) || Object.keys(S.trims || {}).find(x => Object.keys(S.trims[x] || {}).some(y => y.toLowerCase() === m.toLowerCase())) || mk0 || '?', tr = String(r[cT] || '').trim(), y = parseInt(String(r[cY] || ''), 10) || 0;
+      const M = ((seenM[mk] = seenM[mk] || {})[m] = seenM[mk][m] || { n: 0, y: 0, t: {} }); M.n++; M.y = Math.max(M.y, y); if (tr && !/^nan$/i.test(tr)) { const T = M.t[tr] = M.t[tr] || { n: 0, y: 0 }; T.n++; T.y = Math.max(T.y, y); } } }
+  for (const [mk, Ms] of Object.entries(seenM)) for (const [m, x] of Object.entries(Ms)) { const o = ((U.mt[mk] = U.mt[mk] || {})[m] = U.mt[mk][m] || { t: {} }); o.n = x.n; o.y = Math.max(o.y || 0, x.y); o.last = today;
+    for (const [tr, z] of Object.entries(x.t)) { const q = o.t[tr] = o.t[tr] || {}; q.n = z.n; q.y = Math.max(q.y || 0, z.y); q.last = today; } }
+  try { ALLF.filter(e => e.type === 'tek' && e.pull && e.pull.tekion).forEach(e => { const T = e.pull.tekion.used || {}; for (const [mk, M] of Object.entries(T)) { const k = keyOf(S.codes, mk); for (const [code, n] of Object.entries(M)) { const o = ((U.codes[k] = U.codes[k] || {})[code] = U.codes[k][code] || {}); o.n = n; o.last = today; } } }); } catch (er) {}
+  ALLF.filter(e => e.type === 'oth' && e.pull).forEach(e => { const nm = String((e.pull.info && e.pull.info.dealer) || '').trim(); if (!nm) return; const o = U.dealers[nm] = U.dealers[nm] || {}; o.n = ((e.pull.parsed && e.pull.parsed.rows) || []).length; o.last = today; });
+  S.usage = U; }
+let umView = 'mt', umAuto = null, umIdle = false;
+const umDays = d => d ? Math.floor((Date.now() - new Date(d + 'T12:00:00').getTime()) / 864e5) : null;
+const umFmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US') : '';
+function umIdleMT(o) { const yr = new Date().getFullYear(); return !o || !o.last || (o.y && o.y <= yr - 2); }
+function umIdleCode(o) { const d = o && umDays(o.last); return d == null || d > 90; }
+function umIdleDealer(o) { const d = o && umDays(o.last); return d == null || d > 180; }
+function renderUsageMap() { const host = $('#umtree'); if (!host) return; const U = S.usage || { mt: {}, codes: {}, dealers: {} };
+  const autos = umView === 'codes' ? Object.keys(S.codes || {}).sort((a, b) => a.localeCompare(b)) : umView === 'dealers' ? [...new Set((S.dealers || DEALERS_DEFAULT).map(r => r[0]))].sort((a, b) => a.localeCompare(b)) : Object.keys(S.trims || {}).sort((a, b) => a.localeCompare(b));
+  if (!autos.includes(umAuto)) umAuto = autos[0] || null;
+  $('#umbar').innerHTML = `<div class="seg">${[['mt', 'Models & Trims'], ['codes', 'Option & Color Codes'], ['dealers', 'Dealers']].map(([k, n]) => `<button data-umv="${k}" aria-pressed="${umView === k}">${n}</button>`).join('')}</div>
+    <select id="umauto" aria-label="Automaker">${autos.map(a => `<option${a === umAuto ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select>
+    <label class="row" style="gap:6px;align-items:center"><input type="checkbox" id="umidle"${umIdle ? ' checked' : ''}> Idle only</label>`;
+  let root = null, idle = 0, total = 0;
+  const sub = o => o && o.last ? `last seen ${umFmt(o.last)}${o.y ? ' \u00b7 MY ' + o.y : ''}` : 'not seen in your uploads';
+  if (umView === 'mt' && umAuto) { const T = (S.trims || {})[umAuto] || {}, Um = (U.mt || {})[umAuto] || {};
+    const ci = (O, k) => O ? O[Object.keys(O).find(x => x.toLowerCase() === String(k).toLowerCase())] : null;
+    const models = Object.keys(T).sort((a, b) => a.localeCompare(b)).map(m => { const o = ci(Um, m), trims = (T[m] || []).map(t => { const q = o && o.t ? ci(o.t, t) : null, off = umIdleMT(q); total++; if (off) idle++; return { label: t, n: q && q.last ? q.n : 0, off, sub: sub(q), col: '#facc15' }; }).filter(x => !umIdle || x.off);
+      return { label: m, n: o && o.last ? o.n : 0, off: umIdleMT(o), sub: '', col: '#facc15', children: trims }; }).filter(x => !umIdle || x.off || x.children.length);
+    root = { label: umAuto, n: models.reduce((a, m) => a + (m.n || 0), 0), col: '#facc15', children: models }; }
+  if (umView === 'codes' && umAuto) { const C = (S.codes || {})[umAuto] || {}, Uc = (U.codes || {})[umAuto] || {}, groups = {};
+    Object.entries(C).forEach(([code, x]) => { const o = Uc[code], off = umIdleCode(o); total++; if (off) idle++; if (umIdle && !off) return; (groups[(x && x.t) || 'Other'] = groups[(x && x.t) || 'Other'] || []).push({ label: code + ' \u00b7 ' + ((x && x.n) || ''), n: o && o.last ? o.n : 0, off, sub: sub(o), col: '#facc15' }); });
+    root = { label: umAuto, col: '#facc15', children: Object.keys(groups).sort().map(g => ({ label: g, n: groups[g].reduce((a, c) => a + (c.n || 0), 0), col: '#facc15', off: groups[g].every(c => c.off), children: groups[g].sort((a, b) => a.label.localeCompare(b.label)) })) }; }
+  if (umView === 'dealers' && umAuto) { const D = (S.dealers || DEALERS_DEFAULT).filter(r => r[0] === umAuto), Ud = U.dealers || {}, groups = {};
+    D.forEach(([, g, nm]) => { const o = Ud[nm], off = umIdleDealer(o); total++; if (off) idle++; if (umIdle && !off) return; (groups[g] = groups[g] || []).push({ label: nm, n: o && o.last ? o.n : 0, off, sub: o && o.last ? 'last seen ' + umFmt(o.last) : 'not seen in your uploads', col: '#facc15' }); });
+    root = { label: umAuto, col: '#facc15', children: Object.keys(groups).sort().map(g => ({ label: g, col: '#facc15', n: groups[g].reduce((a, c) => a + (c.n || 0), 0), off: groups[g].every(c => c.off), children: groups[g] })) }; }
+  const rule = umView === 'mt' ? 'Idle = not seen yet, or only seen on a model year two or more years old.' : umView === 'codes' ? 'Idle = not seen in 90 days.' : 'Idle = not seen in 180 days.';
+  $('#umsum').innerHTML = `${idle.toLocaleString()} of ${total.toLocaleString()} ${umView === 'mt' ? 'trims' : umView === 'codes' ? 'codes' : 'dealers'} idle for ${esc(umAuto || '')}. <span class="saved">${rule} Counts are from the last upload each was seen in. Only your uploads in this developer version count.</span>`;
+  host.innerHTML = root && (root.children || []).length ? `<div class="treewrap">${treeSvg([root], { heads: umView === 'mt' ? ['Automaker', 'Model', 'Trim'] : umView === 'codes' ? ['Brand', 'Code type', 'Code'] : ['Automaker', 'Group', 'Dealer'], cols: umView === 'codes' ? [150, 170, 330] : [150, 210, 260], rowH: 32, label: 'Usage' })}</div>` : '<p class="empty">Nothing to show.</p>'; }
+document.addEventListener('click', e => { if (CUR !== 'usage-map') return; const v = e.target.closest('[data-umv]'); if (v) { umView = v.dataset.umv; renderUsageMap(); } });
+document.addEventListener('change', e => { if (CUR !== 'usage-map') return; if (e.target.id === 'umauto') { umAuto = e.target.value; renderUsageMap(); } if (e.target.id === 'umidle') { umIdle = e.target.checked; renderUsageMap(); } });
 function distribute() {   // hand each tab the files its routes allow
   if (EDITION !== 'user') try { learnVins(); } catch (e) {}
+  if (EDITION !== 'user') try { learnUsage(); } catch (e) {}
   PULLS.length = 0; FILES.length = 0; AGEF.length = 0;
   ALLF.forEach(e => { if (e.pull) { e.pull._rt = { cmp: routeOn(e.type, 'cmp'), mr: routeOn(e.type, 'mr') }; if (e.pull._rt.cmp || e.pull._rt.mr) PULLS.push(e.pull); } if (e.lease && routeOn(e.type, 'lease')) FILES.push(e.lease); if (e.age && routeOn(e.type, 'age')) AGEF.push(e.age); });
   if (EDITION === 'user' && OPEN_TABS.size) { const gone = [...OPEN_TABS].filter(id => tabNeed(id).length);   /* a tab never stays open without its files */
     if (gone.length) { gone.forEach(id => OPEN_TABS.delete(id)); route();
       if ($('#ptabnote')) $('#ptabnote').textContent = ALLF.length ? gone.map(id => `${(TOOLS.find(x => x.id === id) || {}).name} closed: it needs ${TAB_NEEDS[id]}.`).join(' ') : ''; } }
-  tabBtn(); renderUploads(); run(); runPulls(); renderAge(); if (CUR === 'file-map') renderMap(); if (CUR === 'tab-map') renderTabMap();
+  tabBtn(); renderUploads(); run(); runPulls(); renderAge(); if (CUR === 'file-map') renderMap(); if (CUR === 'tab-map') renderTabMap(); if (CUR === 'routing-map') renderRoutingMap(); if (CUR === 'usage-map') renderUsageMap();
 }
 const TKDB = () => ALLF.filter(e => e.type === 'tek' && e.pull && routeOn('tek', 'db')).map(e => e.pull);   // Tekion reports checked for undefined codes
 async function rereadTekion() { for (const e of ALLF) if (e.type === 'tek' && e.file) { const r = await toPull(e.file); if (r.table) { if (e.pull) { e.pull.parsed = r.table; e.pull.tekion = r.tekion; e.pull.info = null; } if (e.age) { e.age.table = r.table; e.age.tekion = r.tekion; } } } }
@@ -1727,19 +1857,16 @@ document.addEventListener('click', e => { if (CUR !== 'file-map') return;
   if (e.target.id === 'fmreset') { S.routes = null; S.routeX = null; saveSettings(); distribute(); renderMap(); return; }
 });
 const RELEASE_LOG = /*RELLOG*/[]/*/RELLOG*/;   // filled in at build time from the release log
+/* releases from v2.4 on are on GitHub Releases (tag vX.Y), where each has its zip for rolling back */
+const vhOnGh = v => { const [a, b] = String(v).split('.').map(Number); return a > 2 || (a === 2 && b >= 4); };
 function renderVersions() {
   const L = RELEASE_LOG.slice().reverse(), live = L.find(r => r.live) || L[0];
   $('#vhout').innerHTML = !L.length ? '<p class="empty">No releases yet.</p>' : `<div class="dt"><table><thead><tr><th>Version</th><th>Released</th><th class="w">What changed</th><th>Database</th><th>Status</th><th></th></tr></thead><tbody>${L.map(r => `<tr>
     <td><b>v${esc(r.version)}</b></td><td>${esc(r.date)}</td><td class="w">${(r.notes || []).map(n => esc(n)).join('<br>')}</td>
     <td class="saved">${(r.codes || 0).toLocaleString()} codes · ${(r.dealers || 0).toLocaleString()} dealers</td>
     <td>${r === live ? '<b style="color:#2fbf71">● Live</b>' : '<span class="saved">Previous</span>'}</td>
-    <td>${r === live ? '' : `<button class="small" data-vrb="${esc(r.version)}">Roll back</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+    <td>${r === live ? '' : vhOnGh(r.version) ? `<a class="small vhgh" href="https://github.com/gschmidt9/NC-Inventory-Tool/releases/tag/v${esc(r.version)}" target="_blank" rel="noopener">Roll back on GitHub \u2197</a>` : '<span class="saved">Old Claude version</span>'}</td></tr>`).join('')}</tbody></table></div>`;
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-vrb]'); if (!b) return; const v = b.dataset.vrb, msg = `Roll back the user version to v${v}`;
-  $('#mbox').innerHTML = `<h3>Roll back to v${esc(v)}?</h3><p>The user version can only be changed through Claude. Send this in chat and Claude will put the user version back to v${esc(v)}, including that release's Database:</p>
-    <p style="font-weight:700;margin:10px 0">${esc(msg)}</p><p id="vrmsg" class="saved"></p><div class="row" style="justify-content:flex-end;gap:8px"><button id="mback">Back</button><button class="primary" id="vrcopy">Copy request</button></div>`;
-  $('#modal').hidden = false; $('#mback').onclick = closeModal;
-  $('#vrcopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); $('#vrmsg').textContent = 'Copied. Paste it in chat with Claude.'; } catch (e) { $('#vrmsg').textContent = 'Copy it from above and paste it in chat with Claude.'; } }; });
 function fileOfferTypes() {   // every sub_category in the offers files, whatever stores are picked: Lease first, then F&F, 10% MSRP, S&D, then A–Z
   const m = new Map(), ORD = ['first and fees', '10% msrp', 'sign and drive'];
   FILES.forEach(f => { const t = f.parsed; if (!t || !t.columns || !t.columns.includes('sub_category') || !t.columns.includes('category')) return;
@@ -1960,6 +2087,7 @@ function tekionPull(f, sh, head, body) {
   const C = S.codes || {}, codeOf = (make, code) => { for (const b of [make].concat(...AUTOMAKERS.filter(a => codeBrands(a).includes(make)).map(codeBrands))) { const c = (C[b] || {})[code]; if (c) return c; } return null; };
   const nameOf = c => String(c.n || '').replace(/^skipped,\s*/i, '').trim();
   const unknown = new Map(), byMake = {}, stat = { dropped: 0, transit: 0, paint: 0, why: {} }, seen = {}, hasCol = head.some(h => dKey(h) === dKey('Option Codes'));
+  const usedC = {}, useC = (mk, c) => { const u = usedC[mk] = usedC[mk] || {}; u[c] = (u[c] || 0) + 1; };   /* every code seen, for the developer's Usage Map */
   const seenC = {}, byMakeC = {}, hasC = head.some(h => ['Exterior Color Code', 'Interior Color Code'].map(dKey).includes(dKey(h)));
   const rows = [];
   for (const r of body) {
@@ -1979,7 +2107,7 @@ function tekionPull(f, sh, head, body) {
     const pk = [];
     for (const code of codes) {
       if (/^[*-]/.test(code)) continue;   // seat and interior trim codes: the Interior Color column already names them
-      (seen[make] = seen[make] || new Set()).add(code); const c = codeOf(make, code); if (!c) { unknown.set(code, (unknown.get(code) || 0) + 1); const bm = byMake[make] = byMake[make] || {}, u = bm[code] = bm[code] || { code, n: 0, models: new Set(), ex: '' }; u.n++; if (o.Model) u.models.add(o.Model); if (!u.ex) u.ex = stock; continue; }
+      (seen[make] = seen[make] || new Set()).add(code); useC(make, code); const c = codeOf(make, code); if (!c) { unknown.set(code, (unknown.get(code) || 0) + 1); const bm = byMake[make] = byMake[make] || {}, u = bm[code] = bm[code] || { code, n: 0, models: new Set(), ex: '' }; u.n++; if (o.Model) u.models.add(o.Model); if (!u.ex) u.ex = stock; continue; }
       if (c.m && o.Model && !c.m.toLowerCase().split(',').map(x => x.trim()).includes(o.Model.toLowerCase())) continue;
       if (c.t === 'Package') pk.push(nameOf(c));
       else if (c.t === 'Transmission') { if (!o.Transmission) o.Transmission = nameOf(c); }
@@ -1994,7 +2122,7 @@ function tekionPull(f, sh, head, body) {
       else if (c.t === 'Skip' && !o.Exterior && /^P[A-Z0-9]{2}$/.test(code) && !/minneapolis|metro|\bdaa\b|\bppa\b|tracking|order|emission/i.test(c.n)) { o.Exterior = nameOf(c); stat.paint++; }
     }
     for (const [side, col, nm] of [['Exterior', 'Exterior Color Code', o.Exterior], ['Interior', 'Interior Color Code', o.Interior]]) {   // color codes (imports)
-      const cc = get(r, col).toUpperCase(); if (!cc) continue; (seenC[make] = seenC[make] || new Set()).add(side + cc);
+      const cc = get(r, col).toUpperCase(); if (!cc) continue; (seenC[make] = seenC[make] || new Set()).add(side + cc); useC(make, cc);
       if (codeOf(make, cc)) continue; const bm = byMakeC[make] = byMakeC[make] || {}, u = bm[side + cc] = bm[side + cc] || { code: cc, side, nm: nm || '', n: 0, models: new Set(), ex: '' }; u.n++; if (o.Model) u.models.add(o.Model); if (!u.ex) u.ex = stock; }
     if (!o.Exterior) { const pc = get(r, 'Exterior Color Code'), c = pc && codeOf(make, pc.toUpperCase()); if (c) { o.Exterior = nameOf(c); stat.paint++; } }
     o.Packages = [...new Set(pk.filter(Boolean))].join('; ');
@@ -2004,7 +2132,7 @@ function tekionPull(f, sh, head, body) {
   const columns = STD.concat(['Online Price', 'MSRP', 'Status', 'Report', 'Transmission', 'Axle', 'Wheels / Tires', 'Roof / Top', 'Accessories']);
   rows.forEach(o => columns.forEach(c => { if (o[c] == null) o[c] = ''; }));
   const unk = [...unknown].sort((a, b) => b[1] - a[1]);
-  return { table: { name: f.name, kind: 'table', ext: sh.ext, columns, rows }, tekion: { colorCol: !!hasC, seenC: Object.fromEntries(Object.entries(seenC).map(([k, v]) => [k, v.size])),
+  return { table: { name: f.name, kind: 'table', ext: sh.ext, columns, rows }, tekion: { used: usedC, colorCol: !!hasC, seenC: Object.fromEntries(Object.entries(seenC).map(([k, v]) => [k, v.size])),
     byMakeC: Object.fromEntries(Object.entries(byMakeC).map(([m, bm]) => [m, Object.values(bm).map(u => ({ code: u.code, side: u.side, nm: u.nm, n: u.n, models: [...u.models].sort(), ex: u.ex })).sort((a, b) => a.side.localeCompare(b.side) || b.n - a.n || a.code.localeCompare(b.code))])),
     codeCol: !!hasCol, seen: Object.fromEntries(Object.entries(seen).map(([k, v]) => [k, v.size])), why: stat.why, dropped: stat.dropped, transit: stat.transit, paint: stat.paint, unknown: unk.length, unkTop: unk.slice(0, 8).map(x => x[0]), byMake: Object.fromEntries(Object.entries(byMake).map(([m, bm]) => [m, Object.values(bm).map(u => ({ code: u.code, n: u.n, models: [...u.models].sort(), ex: u.ex })).sort((a, b) => b.n - a.n || a.code.localeCompare(b.code))])) }, fromName: false };
 }
@@ -3688,8 +3816,57 @@ function saveMatches() {
   $('#modal').hidden = false; $('#mno').onclick = closeModal;
   $('#mbox').querySelectorAll('[data-sb]').forEach(x => x.onclick = () => { closeModal(); done(x.dataset.sb); });
 }
+/* ---- Database Status (user version and app): what's in this update, what changed since the last one, and this person's own edits ---- */
+let dbstOpen = null;
+const DB_COLOR = new Set(['Exterior', 'Interior']);
+function dbstCounts(db) { const T = (db && db.trims) || {}, C = (db && db.codes) || {}, rows = {};
+  const row = k => rows[k] = rows[k] || { models: 0, trims: 0, opt: 0, col: 0 };
+  Object.entries(T).forEach(([k, M]) => { const r = row(k); Object.values(M || {}).forEach(l => { r.models++; r.trims += (l || []).length; }); });
+  Object.entries(C).forEach(([k, M]) => { const r = row(k); Object.values(M || {}).forEach(x => { DB_COLOR.has((x || {}).t) ? r.col++ : r.opt++; }); });
+  return rows; }
+function dbstEdits() { const U = S.userAdds || {}, R = (RELEASE && RELEASE.db) || {}, RC = R.codes || {}, out = { codesAdd: [], codesEdit: [], codesDel: [], trims: [], dealers: [] };
+  Object.entries(U.codes || {}).forEach(([b, M]) => Object.entries(M || {}).forEach(([c, v]) => ((RC[b] || {})[c] ? out.codesEdit : out.codesAdd).push([b, c, (v || {}).n || '', (v || {}).t || ''])));
+  Object.entries(U.del || {}).forEach(([b, l]) => (l || []).forEach(c => out.codesDel.push([b, c, ((RC[b] || {})[c] || {}).n || '', ''])));
+  Object.entries(U.tr || {}).forEach(([a, M]) => Object.entries(M || {}).forEach(([m, x]) => { x = x || {};
+    if (x.gone) out.trims.push([a, m, 'Model removed']); (x.add || []).forEach(t => out.trims.push([a, m, 'Added trim: ' + t])); (x.del || []).forEach(t => out.trims.push([a, m, 'Removed trim: ' + t])); if (x.alt) out.trims.push([a, m, 'Other names changed']); }));
+  (U.dealers || []).forEach(d => out.dealers.push([d[0] || '', d[2] || '', d[1] || '']));
+  out.n = out.codesAdd.length + out.codesEdit.length + out.codesDel.length + out.trims.length + out.dealers.length; return out; }
+const dbstList = (rows, cols) => `<div class="dt" style="max-height:260px;overflow:auto;margin-top:6px"><table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(v => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function renderDbStatus() { const t = $('#dbsttile'); if (!t) return; if (EDITION !== 'user' || !RELEASE) { t.hidden = true; if ($('#dbsthd')) $('#dbsthd').hidden = true; return; }
+  if (dbstOpen == null) dbstOpen = !!lyCur().dbst;
+  const cnt = dbstCounts(RELEASE.db), keys = Object.keys(cnt).sort((a, b) => a.localeCompare(b)), tot = keys.reduce((a, k) => { const r = cnt[k]; a.m += r.models; a.t += r.trims; a.o += r.opt; a.c += r.col; return a; }, { m: 0, t: 0, o: 0, c: 0 });
+  const E = dbstEdits(), CH = RELEASE.changes || null, f = n => Number(n || 0).toLocaleString();
+  const chParts = CH ? [['codes', 'codes'], ['trims', 'trims'], ['models', 'models']].flatMap(([k, lab]) => { const x = CH[k] || {}; return [(x.added || []).length ? `${f(x.added.length)} ${x.added.length === 1 ? lab.slice(0, -1) : lab} added` : '', (x.removed || []).length ? `${f(x.removed.length)} ${x.removed.length === 1 ? lab.slice(0, -1) : lab} removed` : ''].filter(Boolean); }) : [];
+  const chRows = CH ? [['codes', 'Code'], ['trims', 'Trim'], ['models', 'Model']].flatMap(([k, lab]) => { const x = CH[k] || {}; return (x.added || []).map(r => ['Added', lab].concat(r)).concat((x.removed || []).map(r => ['Removed', lab].concat(r))); }) : [];
+  const sum = `v${esc(RELEASE.version)} · ${esc(RELEASE.date)} · ${f(tot.m)} models · ${f(tot.t)} trims · ${f(tot.o + tot.c)} codes · ${E.n ? `you've changed ${f(E.n)} item${E.n === 1 ? '' : 's'} (this computer only)` : 'no changes of your own'}`;
+  t.innerHTML = `<div class="rvhead"><h3>Database Status</h3><div class="row" style="gap:8px"><button id="dbsttoggle" class="arrow" aria-expanded="${dbstOpen}" aria-label="${dbstOpen ? 'Collapse' : 'Expand'}" title="${dbstOpen ? 'Collapse' : 'Expand'}">${dbstOpen ? '\u25b2' : '\u25bc'}</button></div></div>
+    ${dbstOpen ? '' : `<p class="saved" style="margin:8px 0 0">${sum}.</p>`}
+    <div${dbstOpen ? '' : ' hidden'}>
+      <p class="dbsth">This update: version ${esc(RELEASE.version)}, ${esc(RELEASE.date)}</p>
+      <div class="dt" style="max-height:300px;overflow:auto"><table><thead><tr><th>Automaker</th><th>Models</th><th>Trims</th><th>Option codes</th><th>Color codes</th></tr></thead><tbody>${keys.map(k => { const r = cnt[k]; return `<tr><td><b>${esc(k)}</b></td><td>${f(r.models)}</td><td>${f(r.trims)}</td><td>${f(r.opt)}</td><td>${f(r.col)}</td></tr>`; }).join('')}<tr><td><b>Total</b></td><td><b>${f(tot.m)}</b></td><td><b>${f(tot.t)}</b></td><td><b>${f(tot.o)}</b></td><td><b>${f(tot.c)}</b></td></tr></tbody></table></div>
+      <p class="dbsth">Changed since version ${esc(CH && CH.from ? CH.from : 'the last update')}</p>
+      ${!CH ? '<p class="saved">Not recorded for this update.</p>' : chParts.length ? `<p style="margin:0">${chParts.join(' · ')}.</p><details class="dbstd"><summary>Show the list</summary>${dbstList(chRows, ['Change', 'Kind', 'Automaker', 'Item', 'Detail'])}</details>` : '<p class="saved" style="margin:0">No Database changes in this update.</p>'}
+      <p class="dbsth">Your edits</p>
+      ${E.n ? `<p style="margin:0">${[[E.codesAdd, 'code', ' added'], [E.codesEdit, 'code', ' edited'], [E.codesDel, 'code', ' removed'], [E.trims, 'model / trim change', ''], [E.dealers, 'dealer group', ' set']].filter(x => x[0].length).map(x => `${f(x[0].length)} ${x[1]}${x[0].length === 1 ? '' : 's'}${x[2]}`).join(' · ')}. <span class="saved">Saved on this computer only. To share them, click <b>Download my edits</b> and email the file to the person who manages the tool.</span></p>
+        <details class="dbstd"><summary>Show the list</summary>${dbstList([].concat(E.codesAdd.map(r => ['Code added'].concat(r)), E.codesEdit.map(r => ['Code edited'].concat(r)), E.codesDel.map(r => ['Code removed'].concat(r)), E.trims.map(r => ['Model / Trim', r[0], r[1], r[2], '']), E.dealers.map(r => ['Dealer group', r[0], r[1], r[2], ''])), ['Change', 'Automaker / Brand', 'Item', 'Name / Detail', 'Type'])}</details>
+        <div class="row" style="margin-top:10px"><button class="small" id="dbstdl">Download my edits</button><span class="saved" id="dbstmsg"></span></div>` : '<p class="saved" style="margin:0">You haven\u2019t changed anything in the Database. Edits you make on the Models / Trims and Option Codes tiles show up here.</p>'}
+    </div>`; }
+async function dbstDownload() { const E = dbstEdits(), msg = $('#dbstmsg'); if (!E.n) return;
+  try { await loadScript('lib/xlsx.min.js'); } catch (e) { if (msg) msg.textContent = 'Could not load the Excel writer.'; return; }
+  const dl = await use('downloads'); if (!dl) { if (msg) msg.textContent = 'Downloads are not available in this view.'; return; }
+  const C = S.codes || {}, wb = XLSX.utils.book_new(), sheet = (name, rows) => { if (rows.length < 2) return; const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = rows[0].map((h, j) => ({ wch: Math.min(60, Math.max(h.length + 2, ...rows.slice(1).map(r => String(r[j] ?? '').length + 2))) })); XLSX.utils.book_append_sheet(wb, ws, name); };
+  const codeRows = kind => [['Automaker', 'Brand', 'Code', 'Type', 'Name', 'Only on models']].concat(E.codesAdd.concat(E.codesEdit).filter(r => brandKind(parentOf(r[0])) === kind).map(r => { const x = (C[r[0]] || {})[r[1]] || {}; return [parentOf(r[0]), r[0], r[1], x.t || '', x.n || '', x.m || '']; }));
+  sheet('Domestic Option Codes', codeRows('Domestic')); sheet('Import Option Codes', codeRows('Import'));
+  const T = S.trims || {}, A = S.trimAlt || {}, tr = [['Automaker', 'Model', 'Trim', 'Other names']];
+  [...new Set(E.trims.map(r => r[0] + '\u0001' + r[1]))].forEach(k => { const [a, m] = k.split('\u0001'); ((T[a] || {})[m] || []).forEach(t => tr.push([a, m, t, (((A[a] || {})[m] || {})[t] || []).join('; ')])); });
+  sheet('Models - Trims', tr);
+  sheet('Removed', [['Kind', 'Automaker / Brand', 'Item', 'Detail']].concat(E.codesDel.map(r => ['Code', r[0], r[1], r[2]]), E.trims.filter(r => /^Removed|Model removed/.test(r[2])).map(r => ['Model / Trim', r[0], r[1], r[2]])));
+  sheet('Dealer groups', [['Automaker', 'Dealer', 'Group']].concat(E.dealers));
+  const filename = `NC_Inventory_Tool_My_Edits_${dlDate()}.xlsx`, data = new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  try { await dl.save({ filename, data }); if (msg) msg.textContent = 'Saved ' + filename; } catch (e) { if (msg) msg.textContent = 'Could not save the file.'; } }
+document.addEventListener('click', e => { if (e.target.id === 'dbsttoggle') { dbstOpen = !dbstOpen; renderDbStatus(); } else if (e.target.id === 'dbstdl') dbstDownload(); });
 function renderSettings() {
-  renderDealerTile(); renderStoreTile(); renderLdefTile(); renderMrTile(); renderAgTile(); renderLyTile(); renderCrTile(); renderStockTile(); renderTrimTile(); renderCodeTiles(); renderVinTile();
+  renderDealerTile(); renderStoreTile(); renderLdefTile(); renderMrTile(); renderAgTile(); renderLyTile(); renderCrTile(); renderStockTile(); renderTrimTile(); renderCodeTiles(); renderVinTile(); renderDbStatus();
   const t = $('#savedtile'); if (!t) return; const sv = S.saved || {};
   const total = AUTOMAKERS.reduce((a, b) => a + memCount(b), 0), sd = S.savedDistinct || {};
   const open = svOpen;
@@ -4658,10 +4835,10 @@ $('#agdeftile').addEventListener('change', e => { if (bandEdit(e, () => agCur().
   agDraft = Object.assign({}, D, { psec: AGSEC.map(x => x[0]).filter(x => set.has(x)) }); renderAgTile(); });
 
 // ---- Tiles: Open or Collapsed (Settings): which collapsible sections start open when the page opens ----
-const LYDEF0 = Object.freeze({ ufl: true, rv: false, res: true, lv: false, dp: false, chk: false, fb: true, mbsum: true, mbmix: true, mbtrim: true, mbcc: true, mbpk: true, fbsum: true, fbmix: true, fbtrim: true, fbcc: true, arsum: true, arband: true, arstore: true, armodel: true, artrim: true, arwatch: true, arcars: true, lsw: false, htu: false });
+const LYDEF0 = Object.freeze({ ufl: true, rv: false, res: true, lv: false, dp: false, chk: false, fb: true, mbsum: true, mbmix: true, mbtrim: true, mbcc: true, mbpk: true, fbsum: true, fbmix: true, fbtrim: true, fbcc: true, arsum: true, arband: true, arstore: true, armodel: true, artrim: true, arwatch: true, arcars: true, lsw: false, htu: false, dbst: false });
 const LYROWS = [['File Upload', [['ufl', 'File list'], ['#', 'Dealer Comparison'], ['rv', 'Similar + Known Matches'], ['res', 'Comparison Results'], ['lv', 'Level Detail'], ['dp', 'Data Notes'], ['-', 'Model Breakup tiles'], ['mbsum', 'Summary', 1], ['mbmix', 'Model Mix', 1], ['mbtrim', 'Trims', 1], ['mbcc', 'Color Combos', 1], ['mbpk', 'Packages', 1]]],
   ['Market Rarity', [['chk', 'Check List'], ['fb', 'Model Breakup'], ['-', 'Model Breakup tiles'], ['fbsum', 'Summary', 1], ['fbmix', 'Model Mix', 1], ['fbtrim', 'Trims', 1], ['fbcc', 'Color Combos', 1],
-    ['#', 'Age Report'], ['arsum', 'Summary', 'a'], ['arband', 'Age Breakout', 'a'], ['arwatch', 'Watch List', 'a'], ['armodel', 'Model Aging', 'a'], ['arcars', 'Vehicle Report', 'a'], ['#', 'Lease Sheets'], ['lsw', 'Warnings']].concat(EDITION === 'user' ? [['#', 'How To Use'], ['htu', 'Guide sections']] : [])]];
+    ['#', 'Age Report'], ['arsum', 'Summary', 'a'], ['arband', 'Age Breakout', 'a'], ['arwatch', 'Watch List', 'a'], ['armodel', 'Model Aging', 'a'], ['arcars', 'Vehicle Report', 'a'], ['#', 'Lease Sheets'], ['lsw', 'Warnings']].concat(EDITION === 'user' ? [['#', 'How To Use'], ['htu', 'Guide sections'], ['#', 'Database'], ['dbst', 'Database Status']] : [])]];
 let lyDraft = null, lyOpen = false;
 const lyDef = () => Object.assign({}, LYDEF0, S.layout || {});
 const lyCur = () => lyDraft || lyDef();
@@ -4861,6 +5038,7 @@ async function previewSheet(list, dual) {
     $('#pvn').textContent = `${total} page${total === 1 ? '' : 's'}${many ? ` across ${list.length} files` : ''} · exactly what Download saves`; }
   catch (e) { $('#pvn').textContent = 'Could not draw the preview (' + e.message + ')'; }
 }
+if (EDITION === 'user' && window.NCIT_APP) fetch('routing.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : r.status === 404 ? {} : null).then(j => { if (!j) return; S.routes = j.routes && typeof j.routes === 'object' ? j.routes : null; S.routeX = j.routeX && typeof j.routeX === 'object' ? j.routeX : null; try { distribute(); run(); runPulls(); renderAge(); } catch (e) {} }).catch(() => {});
 if (EDITION === 'user') { applyRelease(); wnSetup(); renderStores(); $('#rpbtn').hidden = false; (async () => { try { const u = await use('user'); IS_OWNER = !!(u && await u.isOwner()); if (IS_OWNER) { renderTabs(); rvCount(); } } catch (e) {} })(); }
 route(); tabBtn(); run(); runPulls();
 window.__lease = { addFiles: ingest, get R() { return R; }, PULLS };

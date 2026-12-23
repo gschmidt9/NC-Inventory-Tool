@@ -232,7 +232,7 @@
  {
   "version": "2.5",
   "date": "12/23/2026",
-  "live": false,
+  "live": true,
   "notes": [
    "Better Help search. It looks through every question, the Full Reference and the Quick Start steps, understands everyday words (for example \"print\" finds downloads) and small typos, shows the best matches first, and highlights your words. A tab's Help shows that tab's answers first. If nothing matches, it suggests topics and lets you report what you couldn't find."
   ],
@@ -245,6 +245,27 @@
   "codes": 1255,
   "dealers": 80,
   "file": "release-2.5.json",
+  "target": "app",
+  "userVersion": "GitHub app"
+ },
+ {
+  "version": "2.6",
+  "date": "12/23/2026",
+  "live": false,
+  "notes": [
+   "Report a Problem now sends right from the window: type what went wrong and click Send. No email app needed.",
+   "Check Status shows problems that have been reviewed: open ones first, then ones fixed or closed in the last 60 days, with a reason when something can't be fixed.",
+   "Database Status at the top of the Database tab: what's in this update, what changed since the last one, and your own edits, with Download my edits to send them in."
+  ],
+  "added": [
+   "Report a Problem now sends right from the window: type what went wrong and click Send. No email app needed.",
+   "Check Status shows problems that have been reviewed: open ones first, then ones fixed or closed in the last 60 days, with a reason when something can't be fixed.",
+   "Database Status at the top of the Database tab: what's in this update, what changed since the last one, and your own edits, with Download my edits to send them in."
+  ],
+  "fixed": [],
+  "codes": 1255,
+  "dealers": 80,
+  "file": "release-2.6.json",
   "target": "app"
  }
 ]
